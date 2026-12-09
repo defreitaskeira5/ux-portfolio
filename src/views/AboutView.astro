@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import Placeholder from '../components/Placeholder.astro';
+import { site } from '../data/site';
+import { useTranslations, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+// Location notes come from Keira's own answers in docs/decisions.md. Drafts, to be reviewed.
+const places = {
+  en: [
+    { city: 'Madrid', note: "Where I'm doing my Master's in User Experience at UDIT, and my home base." },
+    { city: 'Leeuwarden', note: 'Where I studied my BSc in Communication & Multimedia Design at NHL Stenden.' },
+    { city: 'Copenhagen', note: 'My Erasmus exchange: a minor in Digital Product Development at EK.' },
+    { city: 'Amsterdam', note: 'My internship as a Visual Designer at KLM Engineering & Maintenance.' },
+  ],
+  es: [
+    { city: 'Madrid', note: 'Donde curso el Máster en Experiencia de Usuario en UDIT, y mi base.' },
+    { city: 'Leeuwarden', note: 'Donde estudié el grado en Communication & Multimedia Design en NHL Stenden.' },
+    { city: 'Copenhague', note: 'Mi Erasmus: un minor en Digital Product Development en EK.' },
+    { city: 'Ámsterdam', note: 'Mis prácticas como Visual Designer en KLM Engineering & Maintenance.' },
+  ],
+}[lang];
+---
+<Base title={t('about.title')}>
+  <section class="about-intro">
+    <Placeholder label="Portrait (studio photo, web version in stage 4)" tall />
+    <div>
+      <h1>{t('about.title')}</h1>
+      <p class="placeholder-text">[Short personal introduction: drafted from about-me.md in stage 9]</p>
+      <a class="button" href={site.cv} download>{t('about.cv')}</a>
+    </div>
+  </section>
+
+  <section class="journey" aria-labelledby="journey-title">
+    <h2 id="journey-title">{t('about.places')}</h2>
+    <Placeholder label="Interactive globe · prototyped in stage 9" />
+    <!-- The same information as the globe, always available without interaction. -->
+    <ul class="places">
+      {places.map((p) => <li><strong>{p.city}</strong> <span class="placeholder-text">[draft]</span> {p.note}</li>)}
+    </ul>
+  </section>
+</Base>

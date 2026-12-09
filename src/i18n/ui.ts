@@ -1,0 +1,103 @@
+// Interface text in both languages. English is the main language.
+export const languages = { en: 'English', es: 'Español' } as const;
+export type Lang = keyof typeof languages;
+export const defaultLang: Lang = 'en';
+
+export const ui = {
+  en: {
+    'skip': 'Skip to content',
+    'banner': 'Structure preview · no visual design yet',
+    'nav.work': 'Work',
+    'nav.about': 'About',
+    'nav.contact': 'Contact',
+    'nav.main': 'Main',
+    'nav.language': 'Language',
+    'home.label': 'home',
+    'motion': 'Reduce motion',
+    'hero.title': "I'm Keira, a UX/UI Designer interested in creating meaningful digital experiences.",
+    'hero.cta': 'Check out my work',
+    'latest.title': 'Latest work',
+    'readMore': 'Read more',
+    'readMoreAbout': 'Read more about',
+    'contact.title': "Let's talk",
+    'contact.button': 'Contact',
+    'work.title': 'Work',
+    'work.projects': 'Projects',
+    'case.discipline': 'Discipline',
+    'case.timeline': 'Timeline',
+    'case.role': 'Role',
+    'case.back': '← Back to Work',
+    'case.more': 'More projects',
+    'case.moreNav': 'More work',
+    'about.title': 'About',
+    'about.cv': 'Download CV (PDF)',
+    'about.places': 'Places that shaped me',
+    'contactPage.title': 'Contact',
+    'contactPage.email': 'Email',
+    'notFound.title': "This page doesn't exist",
+    'notFound.home': 'Go to the home page',
+    'notFound.or': 'or',
+    'notFound.work': 'see my work',
+    'placeholder': 'placeholder',
+    'comingSoon': 'coming January 2027',
+  },
+  es: {
+    'skip': 'Saltar al contenido',
+    'banner': 'Vista de estructura · aún sin diseño visual',
+    'nav.work': 'Trabajo',
+    'nav.about': 'Sobre mí',
+    'nav.contact': 'Contacto',
+    'nav.main': 'Principal',
+    'nav.language': 'Idioma',
+    'home.label': 'inicio',
+    'motion': 'Reducir movimiento',
+    'hero.title': 'Soy Keira, diseñadora UX/UI interesada en crear experiencias digitales con sentido.',
+    'hero.cta': 'Descubre mi trabajo',
+    'latest.title': 'Último proyecto',
+    'readMore': 'Leer más',
+    'readMoreAbout': 'Leer más sobre',
+    'contact.title': 'Hablemos',
+    'contact.button': 'Contacto',
+    'work.title': 'Trabajo',
+    'work.projects': 'Proyectos',
+    'case.discipline': 'Disciplina',
+    'case.timeline': 'Periodo',
+    'case.role': 'Rol',
+    'case.back': '← Volver a Trabajo',
+    'case.more': 'Más proyectos',
+    'case.moreNav': 'Más trabajo',
+    'about.title': 'Sobre mí',
+    'about.cv': 'Descargar CV (PDF)',
+    'about.places': 'Lugares que me han formado',
+    'contactPage.title': 'Contacto',
+    'contactPage.email': 'Correo',
+    'notFound.title': 'Esta página no existe',
+    'notFound.home': 'Ir a la página de inicio',
+    'notFound.or': 'o',
+    'notFound.work': 'ver mi trabajo',
+    'placeholder': 'provisional',
+    'comingSoon': 'llega en enero de 2027',
+  },
+} as const;
+
+export type UiKey = keyof (typeof ui)['en'];
+
+export function useTranslations(lang: Lang) {
+  return (key: UiKey): string => ui[lang][key] ?? ui[defaultLang][key];
+}
+
+// '/work' -> '/es/work' for Spanish, unchanged for English.
+export function localizePath(path: string, lang: Lang): string {
+  if (lang === defaultLang) return path;
+  return path === '/' ? '/es/' : `/es${path}`;
+}
+
+// The same page in the other language: '/es/work/shark/' <-> '/work/shark/'.
+export function switchLangPath(pathname: string, target: Lang): string {
+  const base = pathname.replace(/^\/es(?=\/|$)/, '') || '/';
+  return localizePath(base, target);
+}
+
+export function getLangFromUrl(url: URL): Lang {
+  return url.pathname === '/es' || url.pathname.startsWith('/es/') ? 'es' : 'en';
+}

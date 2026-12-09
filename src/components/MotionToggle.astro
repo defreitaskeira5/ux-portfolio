@@ -1,8 +1,10 @@
 ---
 // Site-wide "reduce motion" control required by docs/design-direction.md.
+import { getLangFromUrl, useTranslations } from '../i18n/ui';
+const t = useTranslations(getLangFromUrl(Astro.url));
 ---
 <button class="motion-toggle" type="button" aria-pressed="false" data-motion-toggle>
-  Reduce motion
+  {t('motion')}
 </button>
 <script>
   const button = document.querySelector<HTMLButtonElement>('[data-motion-toggle]');

@@ -2,10 +2,10 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-// One Markdown file per project in src/content/projects/.
-// Adding a project = adding one file; the Work page and routes update themselves.
+// One Markdown file per project and language: src/content/projects/en/<slug>.md and es/<slug>.md.
+// Adding a project = adding one file per language; the Work page and routes update themselves.
 const projects = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/projects' }),
+  loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
   schema: z.object({
     title: z.string(),
     // Manual order on the Work page (lowest first), per portfolio-structure.md.

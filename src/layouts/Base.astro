@@ -2,22 +2,32 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import MotionToggle from '../components/MotionToggle.astro';
+import { getLangFromUrl, switchLangPath, useTranslations } from '../i18n/ui';
 import '../styles/structure.css';
 
 interface Props {
   title: string;
   description?: string;
 }
-const { title, description = 'Portfolio of Keira de Freitas, UX/UI Designer in Madrid.' } = Astro.props;
-const fullTitle = title === 'Home' ? 'Keira de Freitas · UX/UI Designer' : `${title} · Keira de Freitas`;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const defaultDescription = lang === 'es'
+  ? 'Portfolio de Keira de Freitas, diseñadora UX/UI en Madrid.'
+  : 'Portfolio of Keira de Freitas, UX/UI Designer in Madrid.';
+const { title, description = defaultDescription } = Astro.props;
+const homeTitle = lang === 'es' ? 'Keira de Freitas · Diseñadora UX/UI' : 'Keira de Freitas · UX/UI Designer';
+const fullTitle = title === 'Home' ? homeTitle : `${title} · Keira de Freitas`;
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <!-- Tell search engines about the other language version of this page. -->
+    <link rel="alternate" hreflang="en" href={switchLangPath(Astro.url.pathname, 'en')} />
+    <link rel="alternate" hreflang="es" href={switchLangPath(Astro.url.pathname, 'es')} />
     <script is:inline>
       // Apply the visitor's saved motion choice before the page paints.
       try {
@@ -26,8 +36,8 @@ const fullTitle = title === 'Home' ? 'Keira de Freitas · UX/UI Designer' : `${t
     </script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <p class="stage-banner">Structure preview · no visual design yet</p>
+    <a class="skip-link" href="#main">{t('skip')}</a>
+    <p class="stage-banner">{t('banner')}</p>
     <Header />
     <main id="main">
       <slot />

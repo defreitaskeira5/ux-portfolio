@@ -4,7 +4,7 @@ Personal portfolio of Keira de Freitas, UX/UI designer based in Madrid. Work in 
 
 Built with [Astro](https://astro.build). To run it locally: `npm install`, then `npm run dev`. To build the static site: `npm run build` (output in `dist/`).
 
-Projects live in `src/content/projects/`, one Markdown file each. Shared facts (email, LinkedIn, featured project) live in `src/data/site.ts`.
+The site is in English (main, at `/`) and Spanish (at `/es/`). Interface text lives in `src/i18n/ui.ts`. Projects live in `src/content/projects/en/` and `src/content/projects/es/`, one Markdown file per project and language. Page layouts are shared in `src/views/`. Shared facts (email, LinkedIn, featured project) live in `src/data/site.ts`.
 
 - `CLAUDE.md`: instructions for Claude, including the order of authority between Keira's documents and the design skills.
 - `PRODUCT.md`: product context used by the Impeccable design skill.

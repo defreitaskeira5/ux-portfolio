@@ -1,0 +1,11 @@
+---
+import CaseStudyView from '../../../views/CaseStudyView.astro';
+import { getProjects, type Project } from '../../../i18n/projects';
+
+export async function getStaticPaths() {
+  const projects = (await getProjects('es')).filter((p) => !p.data.placeholder);
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+const { project } = Astro.props as { project: Project };
+---
+<CaseStudyView project={project} lang="es" />

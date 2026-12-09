@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectTile from '../components/ProjectTile.astro';
+import { getProjects } from '../i18n/projects';
+import { useTranslations, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const projects = await getProjects(lang);
+---
+<Base title={t('work.title')}>
+  <section class="page-intro">
+    <h1>{t('work.title')}</h1>
+    <p class="placeholder-text">[Optional one-line introduction: to be decided]</p>
+  </section>
+  <section class="work-grid" aria-label={t('work.projects')}>
+    {projects.map((project, i) => <ProjectTile project={project} size={i % 3 === 0 ? 'large' : 'medium'} />)}
+  </section>
+</Base>

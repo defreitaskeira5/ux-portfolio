@@ -1,21 +1,37 @@
 ---
 import { site } from '../data/site';
+import { getLangFromUrl, languages, localizePath, switchLangPath, useTranslations, type Lang } from '../i18n/ui';
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const langCodes = Object.keys(languages) as Lang[];
 ---
 <header class="site-header">
-  <a class="brand" href="/" aria-label={`${site.name}, home`}>
+  <a class="brand" href={localizePath('/', lang)} aria-label={`${site.name}, ${t('home.label')}`}>
     <!-- Brand mark undecided (docs/decisions.md). Name as placeholder. -->
     {site.name}
   </a>
-  <nav aria-label="Main">
+  <div class="header-right">
+  <nav aria-label={t('nav.main')}>
     <ul>
-      {site.nav.map((item) => (
-        <li>
-          <a href={item.href} aria-current={path === item.href || path.startsWith(item.href + '/') ? 'page' : undefined}>
-            {item.label}
-          </a>
-        </li>
-      ))}
+      {site.nav.map((item) => {
+        const href = localizePath(item.href, lang);
+        const current = path === href || path.startsWith(href + '/');
+        return <li><a href={href} aria-current={current ? 'page' : undefined}>{t(item.key)}</a></li>;
+      })}
     </ul>
   </nav>
+  <!-- EN | ES: goes to the same page in the other language. -->
+  <ul class="lang-switch" aria-label={t('nav.language')}>
+    {langCodes.map((code, i) => (
+      <li>
+        {i > 0 && <span aria-hidden="true">|</span>}
+        <a href={switchLangPath(Astro.url.pathname, code)} hreflang={code} lang={code}
+           aria-label={languages[code]} aria-current={code === lang ? 'true' : undefined}>
+          {code.toUpperCase()}
+        </a>
+      </li>
+    ))}
+  </ul>
+  </div>
 </header>

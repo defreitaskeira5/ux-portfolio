@@ -1,0 +1,43 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Placeholder from '../components/Placeholder.astro';
+import { getProjects, type Project } from '../i18n/projects';
+import { localizePath, useTranslations, type Lang } from '../i18n/ui';
+interface Props { project: Project; lang: Lang }
+const { project, lang } = Astro.props;
+const t = useTranslations(lang);
+const { Content, headings } = await render(project);
+const others = (await getProjects(lang)).filter((p) => p.slug !== project.slug && !p.data.placeholder);
+---
+<Base title={project.data.title} description={project.data.summary}>
+  <article class="case-study">
+    <header class="case-intro">
+      <h1>{project.data.title}</h1>
+      <p>{project.data.summary}</p>
+      <dl>
+        <dt>{t('case.discipline')}</dt><dd>{project.data.disciplines.join(' · ')}</dd>
+        <dt>{t('case.timeline')}</dt><dd>{project.data.period ?? project.data.year}</dd>
+        <dt>{t('case.role')}</dt><dd class="placeholder-text">[Written in stage 8]</dd>
+      </dl>
+      <Placeholder label="Opening project visual" tall />
+    </header>
+
+    <div class="case-body">
+      <Content />
+      {headings.length > 0 && (
+        <p class="placeholder-text">[Planned sections above. Text and visuals are written in stage 8.]</p>
+      )}
+    </div>
+
+    <nav class="case-nav" aria-label={t('case.moreNav')}>
+      <a href={localizePath('/work', lang)}>{t('case.back')}</a>
+      {others.length > 0 && (
+        <div>
+          <h2>{t('case.more')}</h2>
+          <ul>{others.map((p) => <li><a href={localizePath(`/work/${p.slug}`, lang)}>{p.data.title}</a></li>)}</ul>
+        </div>
+      )}
+    </nav>
+  </article>
+</Base>

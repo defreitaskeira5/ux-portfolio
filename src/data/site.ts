@@ -7,9 +7,10 @@ export const site = {
   cv: '/cv/keira-de-freitas-cv.pdf',
   // Which project the Home "Latest Work" feature shows. Independent of Work order.
   featuredProject: 'shark',
+  // Labels come from src/i18n/ui.ts so they switch with the language.
   nav: [
-    { label: 'Work', href: '/work' },
-    { label: 'About', href: '/about' },
-    { label: 'Contact', href: '/contact' },
-  ],
+    { key: 'nav.work', href: '/work' },
+    { key: 'nav.about', href: '/about' },
+    { key: 'nav.contact', href: '/contact' },
+  ] as const,
 };

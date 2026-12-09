@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import Placeholder from '../components/Placeholder.astro';
+import { site } from '../data/site';
+import { getProjects } from '../i18n/projects';
+import { localizePath, useTranslations, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const featured = (await getProjects(lang)).find((p) => p.slug === site.featuredProject);
+---
+<Base title="Home">
+  <section class="hero" aria-labelledby="hero-title">
+    <Placeholder label="Hero visual · medium and concept to be decided" tall />
+    <div class="hero-text">
+      <h1 id="hero-title">{t('hero.title')}</h1>
+      <p class="placeholder-text">[Draft wording from website-structure.md, to be refined]</p>
+      <a class="button primary" href={localizePath('/work', lang)}>{t('hero.cta')}</a>
+    </div>
+  </section>
+
+  {featured && (
+    <section class="latest-work" aria-labelledby="latest-title">
+      <h2 id="latest-title">{t('latest.title')}</h2>
+      <div class="feature">
+        <Placeholder label={`${featured.data.title} image`} />
+        <div>
+          <h3>{featured.data.title}</h3>
+          <p>{featured.data.summary}</p>
+          <a class="read-more" href={localizePath(`/work/${featured.slug}`, lang)}>{t('readMore')}</a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="contact-section" aria-labelledby="home-contact-title">
+    <h2 id="home-contact-title">{t('contact.title')}</h2>
+    <p class="placeholder-text">[Short, warm invitation: to be written]</p>
+    <p><a href={`mailto:${site.email}`}>{site.email}</a> · <a href={site.linkedin} rel="noopener">LinkedIn</a></p>
+    <a class="button" href={localizePath('/contact', lang)}>{t('contact.button')}</a>
+  </section>
+</Base>

@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+import { useTranslations, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<Base title={t('contactPage.title')}>
+  <section class="page-intro">
+    <h1>{t('contactPage.title')}</h1>
+    <p class="placeholder-text">[Short, warm invitation to get in touch: to be written]</p>
+    <ul class="contact-list">
+      <li>{t('contactPage.email')}: <a href={`mailto:${site.email}`}>{site.email}</a></li>
+      <li>LinkedIn: <a href={site.linkedin} rel="noopener">linkedin.com/in/keiradefreitas</a></li>
+    </ul>
+  </section>
+</Base>
