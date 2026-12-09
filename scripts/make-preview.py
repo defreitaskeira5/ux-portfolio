@@ -33,7 +33,7 @@ for dp, _, files in os.walk('.'):
         s = re.sub(r'(href|src)="(/[^"]*)"', lambda m: f'{m.group(1)}="{up}{target(m.group(2))}"', s)
         s = re.sub(r'srcset="([^"]*)"', lambda m: 'srcset="' + re.sub(r'(^|, ?)/', lambda n: n.group(1) + up, m.group(1)) + '"', s)
         s = re.sub(r'url\((["\']?)/(_astro/[^)"\']+)\1\)', lambda m: f'url({m.group(1)}{up}{m.group(2)}{m.group(1)})', s)
-        s = s.replace('</title>', '</title><meta name="claude:search" content="Work-in-progress preview of a bilingual English and Spanish UX/UI designer portfolio website: home, work overview, case studies, about and Contact links to the Let's talk section on Home.">', 1)
+        s = s.replace('</title>', '</title><meta name="claude:search" content="Work-in-progress preview of a bilingual English and Spanish UX/UI designer portfolio website: home, work overview, case studies and about; the Contact link goes to the contact section on Home.">', 1)
         open(fp, 'w').write(s)
 for f in glob.glob('_astro/*.css') + glob.glob('_astro/*.woff'): os.remove(f)
 # Preview hosts reserve names starting with "_", so the asset folder is renamed.
