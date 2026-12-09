@@ -1,0 +1,100 @@
+# Decisions
+
+Keira's answers to the documentation audit of 9 December 2026. Where this file conflicts with an older document in `docs/`, this file wins. Add new decisions at the bottom with a date.
+
+## Project labels and categories
+
+- Projects are never labelled or grouped as Academic, Professional or Personal. The context of a project (graduation project, studio project for a client) is explained in the case study introduction.
+- Each project shows small discipline labels describing the type of work, for example UX/UI Design, UX Strategy, UX Research. They show the range of skills across projects.
+- Labels are not pills or badges. They are small text in a different palette colour, sitting with the project information.
+- No filters on the Work page.
+- Label typography: normal letter-spacing, not wide-tracked uppercase. To be reviewed once Keira sees it on screen.
+
+Draft labels (Claude drafts, Keira approves on screen):
+
+- Shark: UX Research · UX/UI Design · Visual Identity
+- TroostOnline: UX Research · UX Design · Concept Development
+
+## Home page
+
+Follows `portfolio-structure.md`: immersive hero, Latest Work feature (Shark), contact section, global footer. No extra sections unless they clearly improve the page.
+
+## Work page tiles
+
+Follows `portfolio-structure.md`: image, project name always visible below it, discipline labels, a discreet Read more link, and on desktop hover a dark overlay with discipline and year (duration only if it fits). The whole tile is clickable. Information stays reachable on touch and keyboard.
+
+Tile imagery should be eye-catching. Explore flat screens, possibly with a subtle animation or an edited composition. Device mockups are fine as project imagery inside case studies. Case study pages stay calm and readable.
+
+## Timelines
+
+- TroostOnline: November 2025 to January 2026 (six-week design phase within the period).
+- Shark: February 2026 to June 2026.
+
+## About page
+
+- Portrait: the studio photo `Foto personal.JPG` is the portrait for now. It may be replaced later.
+- CV download: the updated CV (December 2026, email corrected).
+- Globe locations. Years are context for Claude and do not need to appear on the site.
+  - Leeuwarden, Netherlands: moved here in 2022 for the BSc Communication & Multimedia Design at NHL Stenden University.
+  - Copenhagen, Denmark: August to December 2024, Digital Product Development minor at EK (then called KEA), Business Academy Copenhagen, as an Erasmus exchange.
+  - Amsterdam, Netherlands: February to July 2025, Visual Designer Intern at KLM Engineering & Maintenance, at the airport.
+  - Madrid, Spain: Master's in User Experience for the Design of Digital Products and Services at UDIT, and current base. Madrid stays the base for the start of Keira's career. One marker covers both study and home.
+
+## Experience wording
+
+Use the CV job titles everywhere, so the portfolio, CV and LinkedIn match:
+
+- Social Media Content Creator · NHL Stenden University (December 2025 to July 2026)
+- Visual Designer Intern · KLM Engineering & Maintenance (February 2025 to July 2025)
+
+## Contact
+
+- Email: keira@defreitas.es
+- LinkedIn: linkedin.com/in/keiradefreitas
+
+## Colour values
+
+- Burgundy: #591627 is the main value, #641B2E for hover and active states.
+- Plum: #5B2A63 is the main value, #6E3577 for hover and active states.
+- To be reviewed on screen.
+
+## Undecided, use placeholders
+
+Hero concept, brand mark and footer phrase stay open until Keira can see the site. Use clearly marked placeholders and offer a few options. There is no moodboard and the work does not wait for one.
+
+## Naming people and links
+
+- Do not name colleagues, peers or experts. Describe them by role (for example "my colleague", "a childhood trauma expert", "a clinical psychology researcher specialising in social anxiety").
+- Name the client or institution: TroostOnline (foundation) and NHL Stenden University of Applied Sciences.
+- Exception: the Shark logo may credit Lucia Reinecke by name, only where the logo is shown or discussed.
+- Do not link to Figma files, prototypes or the live TroostOnline website. Show final results as images and video on the site.
+
+## Shark attribution
+
+- Keira did essentially the whole project herself: research, strategy, UX, UI, typography, colour palette and visual identity.
+- The only part she did not make is the logo, designed by Lucia Reinecke from Keira's brief. Mention this only where the logo appears or is discussed.
+- Do not mention the peer who gave occasional UI feedback. The UI options were Keira's.
+
+## TroostOnline attribution
+
+- Team of six students, split into three pairs: marketing (leave out of the case study), branding (colours, tone of voice, typography), and UX (Keira and one colleague).
+- Keira and her colleague designed the website's UX: sitemap, wireframes and the high-fidelity designs, using the branding pair's colours and typography.
+- Light a Star: the original idea was Keira's. The final concept combines Keira's and her colleague's ideas. Describe it as a joint effort of "my colleague and I". The UX work was roughly 50/50.
+- Keira's role in the team included pitching and defending the concept to the client. That was her assigned task because presenting is one of her strengths.
+- The high-fidelity Light a Star screens (folder "Light a star design") can be shown as Keira and her colleague's work.
+- The live troostonline.nl looks different. The team's designs were handed over as a starting point for a UX designer to refine and test further with children, because the student project only had six weeks. Keira does not know who designed the live site. Do not present the live site as Keira's work, and ask before using screenshots of it.
+- Research and testing that happened, without names: an interview with an expert in children's classroom dialogue, questions answered by a childhood trauma expert, a co-creation session with a social worker, a test session with a teacher-training student who had worked in a classroom that experienced loss, and a Kahoot test with a primary school class on 9 January 2026.
+- Correction to `projects-and-case-studies.md`: colour and typography came from the branding pair, not from Keira and her colleague. The later visual design was by an unknown designer, not "another designer" who took over the team's UI.
+
+## Future project
+
+Show a clearly marked placeholder tile for the project expected in January 2027, so Keira can see how the Work page looks with three projects.
+
+## Documents
+
+- `website-structure.md` was replaced by the full version Keira supplied on 9 December 2026. Its last line is cut off; `portfolio-structure.md` remains the authority for detailed structure.
+- The single Notion export was split into separate files in `docs/`.
+
+## Skills
+
+Installed in `.claude/skills/` and ranked in `CLAUDE.md`: Keira's documents, then Impeccable, then frontend-design, then Taste Skill (on request only).
