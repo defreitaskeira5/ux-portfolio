@@ -166,3 +166,4 @@ Written product-first, like Shark, with Light a Star as the focus and the wider 
 - New dependencies: d3-geo, topojson-client, world-atlas (plus their type definitions for development).
 - About intro (Keira): dropped the line saying her earlier roles were not UX jobs (not relevant), and the junior-to-product-designer path (UX designers are often called product designers now). The last paragraph now says she wants to start her career in a collaborative team, learning from experienced designers.
 - About portrait frame (Keira): the offset frame looked misaligned, so it is now centred around the photo with an even 12px gap.
+- Globe zoomed in 3x on western Europe (Keira: Leeuwarden was hidden behind Amsterdam). It is seen through a round window, still curved and draggable; the sway is now a gentle 9 degrees.
