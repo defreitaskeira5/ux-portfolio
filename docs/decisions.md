@@ -136,3 +136,10 @@ Installed in `.claude/skills/` and ranked in `CLAUDE.md`: Keira's documents, the
 - Footer (Keira chose option C after comparing three): no large name; "Thanks for stopping by." in the serif (24px, burgundy), "Let's make something thoughtful." in the sans serif (15px, taupe), contact links 14px, copyright 12px, compact spacing (Keira asked for it much smaller). Spanish: "Gracias por pasarte." / "Creemos algo con sentido."
 - Work page: each project has a museum-style placard beside the image in the open space with the one or two sentence summary from the project file. No dates on the placard (Keira): they are in the hover overlay. On phones it sits under the project.
 - No "·" separators anywhere (Keira finds them AI-looking). Items such as discipline labels are separated by open space only. Page titles use "|".
+
+## Stage 8: Shark case study (9 December 2026)
+
+- Case studies are written as page files in `src/case-studies/<lang>/<slug>.astro`, built from shared blocks in `src/components/case/` (chapter, figure, gallery, pulled quote, film). Project facts (role, context, timeline, disciplines) stay in the project file.
+- Shark text follows the agreed credits: experts by role only, logo credited to Lucia Reinecke, no peer named, no prototype links, outcome described as a tested prototype, not a launched app. Test scores shown as documented (4 participants, 6/7 appeal, 5/7 likelihood of use).
+- The Shark film never plays on its own; visitors press play.
+- Spanish text is a draft for Keira to review.

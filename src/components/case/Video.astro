@@ -1,0 +1,11 @@
+---
+// A product film. Never autoplays: motion stays in the Home hero (docs/decisions.md).
+interface Props { src: string; poster: string; caption?: string; label: string }
+const { src, poster, caption, label } = Astro.props;
+---
+<figure class="cs-figure cs-figure-wide cs-video">
+  <video controls preload="none" playsinline poster={poster} aria-label={label}>
+    <source src={src} type="video/mp4" />
+  </video>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

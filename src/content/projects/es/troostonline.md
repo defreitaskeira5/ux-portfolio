@@ -9,23 +9,3 @@ cover: "../../../assets/projects/troostonline/design/light-a-star-03-cover.webp"
 coverAlt: "Pantalla de Light a Star: un cielo estrellado con mensajes que niñas y niños han escrito a personas que echan de menos."
 coverPosition: "center"
 ---
-
-<!-- Etapa 3: solo estructura. El caso de estudio se escribe en la etapa 8. -->
-
-## Resumen
-
-## Contexto y reto
-
-## Mi rol y el equipo
-
-## Investigación
-
-## Hallazgos clave
-
-## Concepto: Light a Star
-
-## Diseño y testeo
-
-## Resultado y entrega
-
-## Lo que aprendí

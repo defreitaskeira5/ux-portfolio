@@ -1,0 +1,9 @@
+---
+// A case-study chapter: title on the left, text on the right, like a magazine spread.
+interface Props { title: string; id?: string }
+const { title, id } = Astro.props;
+---
+<section class="cs-section" id={id} aria-labelledby={id ? `${id}-title` : undefined}>
+  <h2 class="cs-section-title" id={id ? `${id}-title` : undefined}>{title}</h2>
+  <div class="cs-prose"><slot /></div>
+</section>

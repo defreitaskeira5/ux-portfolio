@@ -1,0 +1,9 @@
+---
+// A pulled line: a participant's words or a guiding statement.
+interface Props { cite?: string }
+const { cite } = Astro.props;
+---
+<figure class="cs-quote">
+  <blockquote><p><slot /></p></blockquote>
+  {cite && <figcaption>{cite}</figcaption>}
+</figure>

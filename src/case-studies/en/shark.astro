@@ -1,0 +1,173 @@
+---
+// Shark case study (English). Sources: docs/projects-and-case-studies.md, the graduation report and
+// concept-testing reports, docs/decisions.md (experts by role, logo credit, no prototype links).
+import Section from '../../components/case/Section.astro';
+import Figure from '../../components/case/Figure.astro';
+import Gallery from '../../components/case/Gallery.astro';
+import Quote from '../../components/case/Quote.astro';
+import Video from '../../components/case/Video.astro';
+
+import opening from '../../assets/projects/shark/mockups/mockup-07.webp';
+import journey from '../../assets/projects/shark/research/user-journey.webp';
+import mvp3 from '../../assets/projects/shark/mvp/mvp-03.webp';
+import mvp4 from '../../assets/projects/shark/mvp/mvp-04.webp';
+import mvp5 from '../../assets/projects/shark/mvp/mvp-05.webp';
+import it1Step1 from '../../assets/projects/shark/wireframes-1/wireframe-02.webp';
+import it1Step2 from '../../assets/projects/shark/wireframes-1/wireframe-03.webp';
+import it1Step3 from '../../assets/projects/shark/wireframes-1/wireframe-04.webp';
+import it1Reflect from '../../assets/projects/shark/wireframes-1/wireframe-06.webp';
+import it2Onboarding from '../../assets/projects/shark/wireframes-2/wireframe-10.webp';
+import it2Home from '../../assets/projects/shark/wireframes-2/wireframe-01.webp';
+import it2Menu from '../../assets/projects/shark/wireframes-2/wireframe-08.webp';
+import it2Reflect from '../../assets/projects/shark/wireframes-2/wireframe-06.webp';
+import palette from '../../assets/projects/shark/research/color-palette.webp';
+import flatlay from '../../assets/projects/shark/mockups/mockup-02.webp';
+import onboarding from '../../assets/projects/shark/final/onboarding.webp';
+import creation from '../../assets/projects/shark/final/home-and-card-creation.webp';
+import prompts from '../../assets/projects/shark/final/coping-card-prompts.webp';
+import reflection from '../../assets/projects/shark/final/reflection.webp';
+import widget from '../../assets/projects/shark/final/home-screen-widget.webp';
+---
+<Figure size="full" src={opening} class="cs-opening"
+  alt="Shark's first onboarding screen, 'Keep moving forward, even in deep waters', on a phone lying in dark rippling water." />
+
+<Section title="The challenge" id="challenge">
+  <p>Starting university means a lot of new social situations at once: meeting classmates, speaking up in class, working in groups, presenting in front of people. For students with social anxiety, these moments can feel much bigger than they look.</p>
+  <p>The problem I ended up designing for is not simply feeling nervous. Anxiety can cause cognitive overload: in the moment, it becomes hard to organise your thoughts, remember what you wanted to say or answer naturally. Your mind goes blank. Students then start avoiding these situations, which makes the next one feel even more threatening, and their learning and participation suffer.</p>
+  <p>Shark is my answer to that cycle: a tool that helps students prepare their own coping strategies before a stressful academic moment, and have them at hand when they need them.</p>
+</Section>
+
+<Section title="My role" id="role">
+  <p>Shark was my individual graduation project for Communication & Multimedia Design at NHL Stenden University of Applied Sciences. I led the whole process myself: the research direction and problem definition, desk research and interviews, the analysis, personas and user journey, concept exploration and testing, the UX flows and interface in Figma, clickable prototypes built with Claude Code, and the visual identity.</p>
+  <p>Two external experts checked the thinking behind it: a clinical psychology researcher specialising in social anxiety and Cognitive Behavioural Therapy (CBT), and a researcher from NHL Stenden's Healthcare and Wellbeing research group. Turning their feedback, and that of students and tutors, into design decisions was my responsibility.</p>
+</Section>
+
+<Section title="Research" id="research">
+  <p>I started with one broad question: <em>how might I help first-year university students manage social anxiety during academic social situations?</em></p>
+  <p>Desk research gave me the theory to build on. Clark and Wells' cognitive model explains how self-focused attention and "safety behaviours" keep social anxiety going. CBT offered concrete techniques, especially coping cards (short, personal scripts written in a calm moment for when anxiety peaks) and behavioural experiments. Implementation intentions, self-efficacy and Fogg's behaviour model helped me think about how a new habit could actually stick.</p>
+  <p>I then ran six semi-structured interviews with first-year students from different programmes: five one-to-one conversations and one small focus group of three. I asked how they experienced the start of university, how they felt before, during and after social situations, which moments triggered the most anxiety and how they coped.</p>
+  <p>At my midterm assessment, my tutors were clear: the research was too broad and I had no defined problem yet. Instead of starting over, I went back to the six interviews and reread them looking for patterns across participants rather than isolated problems. That turned out to be the turning point of the project.</p>
+</Section>
+
+<Section title="What I found" id="insights">
+  <ul class="cs-points">
+    <li><h3>Fear of being judged</h3><p>Participants worried about how others saw them: not being liked, disappointing people, looking incompetent.</p></li>
+    <li><h3>Cognitive overload</h3><p>The most consistent pattern. Minds going blank, words not coming out, clear thinking disappearing in the moment.</p></li>
+    <li><h3>Avoidance</h3><p>Students avoided situations that mattered for their studies, like asking questions in class or contacting the university.</p></li>
+  </ul>
+  <p>The second insight mattered most, because it pointed to a specific moment where a product could actually help.</p>
+</Section>
+
+<Quote cite="A participant, describing a moment in class">"I just didn't have words in my mouth."</Quote>
+
+<Figure size="wide" src={journey}
+  alt="User journey of the persona Alicia across four phases, from the build-up before speaking to rumination afterwards, with her thoughts, emotions and pain points on sticky notes."
+  caption="Alicia's journey: the build-up before speaking, the panic just before, the blank during the interaction, and the rumination and avoidance afterwards." />
+
+<Section title="Defining the problem" id="problem">
+  <p>The research led to a much sharper problem: first-year students with social anxiety can experience cognitive overload in academic social situations, causing their minds to go blank. This makes participation difficult and feeds avoidance and fear of the next interaction.</p>
+  <p>To make it tangible, I created Alicia, a 19-year-old first-year student, and mapped her experience in four phases. Seeing the whole journey showed me where the pain points were and where a design could step in: before the situation, and right at the moment the blank happens.</p>
+</Section>
+
+<Section title="Exploring concepts" id="concepts">
+  <p>My very first idea had been a digital journal for the study start weeks. With the problem now defined, I explored three new directions: a physical booklet with personal scripts, a digital tool with personalised coping cards, and a grounding object to hold during stressful moments.</p>
+  <p>I tested these early ideas with three students. The grounding object got the strongest reaction, because it asked for almost no thinking. But all three also described the same missing piece: something to help when their mind actually goes blank. A low-key cheat sheet.</p>
+  <p>Then the clinical expert changed my direction. She explained that a tool which only makes someone feel calmer can become a safety behaviour: it suggests the situation really is dangerous and that you need protection to get through it. Social anxiety is reduced by facing situations, not by avoiding the discomfort. So instead of designing for comfort, I grounded Shark in CBT: students predict what they fear will happen, go into the situation, and compare their prediction with what actually happened.</p>
+  <p>After talking it through with my second supervisor, the final concept became a digital tool for preparing personal coping cards, kept within reach as a widget on the phone's home screen. I also explored a textured phone case as a complement, but the coping-card experience became the focus.</p>
+</Section>
+
+<Section title="Designing Shark" id="design">
+  <p>The name comes from the expression "shark mentality": you keep moving forward, even when a situation feels uncomfortable. I wrote a six-word story to check every design decision against:</p>
+</Section>
+
+<Quote>Keep moving forward, even in deep water.</Quote>
+
+<Section title="Three steps and a reflection" id="flow">
+  <p>Shark is built around three steps:</p>
+  <ol>
+    <li><strong>Create a card.</strong> Choose the kind of situation (a presentation, group work, a class) and when it happens.</li>
+    <li><strong>Check in.</strong> Write down what you expect and fear, and rate how anxious you expect to feel. This is the prediction of the behavioural experiment.</li>
+    <li><strong>Write the coping card.</strong> Complete three if-then prompts, such as "If my mind goes blank, I will say…". Suggested answers help when finding words is exactly the hard part.</li>
+  </ol>
+  <p>After the event, students come back to the card and reflect: what actually happened, compared with what they predicted. Over time, that builds evidence against their anxious predictions.</p>
+  <p>I sketched low-fidelity screens in Figma and used Claude Code to turn them into a clickable web app, so I could test the idea before spending time on visual polish.</p>
+</Section>
+
+<Gallery columns={3} images={[
+  { src: mvp3, alt: "Early screen: card preparation step 1, 'If my mind goes blank during the situation, I will say or do', with a large text field." },
+  { src: mvp4, alt: "Early screen: card preparation step for 'If I feel myself panicking'." },
+  { src: mvp5, alt: "Early screen: card preparation step for 'If someone asks me something I cannot answer', with a Save card button." },
+]} caption="An early version: one prompt per screen." />
+
+<Gallery columns={4} images={[
+  { src: it1Step1, alt: "Iteration 1, step 1: pick a category, name the card and set a date." },
+  { src: it1Step2, alt: "Iteration 1, step 2: check in with what you think will happen and how anxious you feel." },
+  { src: it1Step3, alt: "Iteration 1, step 3: three if-then prompts with links to answer suggestions." },
+  { src: it1Reflect, alt: "Iteration 1, reflection: what you predicted next to what actually happened." },
+]} caption="Iteration 1, the version I tested: the three steps and the reflection." />
+
+<Section title="Testing and iteration" id="testing">
+  <p>I ran individual concept tests with four first-year students at NHL Stenden. The goal was not to check whether the app worked, but whether the idea did: did they understand preparing a card in advance, did the reflection make sense, could they see themselves using it?</p>
+  <div class="cs-results">
+    <div><strong>6/7</strong><span>average appeal of the concept</span></div>
+    <div><strong>5/7</strong><span>average likelihood of using it</span></div>
+  </div>
+  <p>Students understood the concept and valued the prediction and reflection steps. But three of the four found the first step confusing, because they did not know what to name their card. The answer suggestions needed a clearer visual cue. And two worried they would simply forget to open the app when they needed it, which explains the gap between the two scores.</p>
+  <p>Iteration 2 focused on reducing that friction:</p>
+  <ul>
+    <li>Three short onboarding screens and an example card, so the idea is clear before you start.</li>
+    <li>No more naming: cards are sorted by date and filtered by status, so an unfinished card reminds you to come back and reflect.</li>
+    <li>Sliders instead of numbers for anxiety, and visible icons for answer suggestions.</li>
+    <li>Using the COM-B model of behaviour change, the coping card lives as a widget on the home screen, so students don't have to remember to open an app: unlocking their phone already takes them there.</li>
+  </ul>
+  <p>I sent this iteration to the clinical expert for a second validation. She pointed out that the reflection had to compare the original prediction with what actually happened explicitly, so I redesigned it to put the two side by side.</p>
+</Section>
+
+<Gallery columns={4} images={[
+  { src: it2Onboarding, alt: "Iteration 2 onboarding screen explaining that Shark helps you write a script for what is coming up." },
+  { src: it2Home, alt: "Iteration 2 home screen with cards filtered by status and date." },
+  { src: it2Menu, alt: "Iteration 2 card menu with options to pin the card, edit it or make it into a widget." },
+  { src: it2Reflect, alt: "Iteration 2 reflection screen with the original prediction shown above the anxiety sliders." },
+]} caption="Iteration 2: onboarding, cards by status, the widget option and the redesigned reflection." />
+
+<Section title="Visual identity" id="identity">
+  <p>I wanted Shark to feel like a quiet, non-judgemental space, where you sense before reading a word that nobody is rushing you or asking you to perform. Green is the colour of mental health awareness and blue tends to feel calm, so I built the palette from shades of the ocean seen from above, with warm clay reserved for the emotional, personal moments.</p>
+  <p>I tested palettes by asking students around me what they felt like, without context. The vibrant mint I loved made it feel like a tech company, and it failed contrast checks as a brand colour. So Dusk Teal became the main colour, with mint as an accent. Gohan, rounded but strong, sets the name and headings, and Inter Tight keeps the interface easy to read.</p>
+  <p>The logo was designed by Lucia Reinecke from my brief: a wordmark in Gohan with a fin cutting forward, like the six-word story.</p>
+</Section>
+
+<Figure size="text" src={palette}
+  alt="The Shark colour palette: Dusk Teal, Soft Bondi, Sea Glass Mint, Paper, Clear Skies and Warm Clay, with their colour codes." />
+
+<Figure size="wide" src={flatlay}
+  alt="Several phones on a mint background showing Shark's card creation, check-in, coping card and reflection screens." />
+
+<Section title="The final design" id="solution">
+  <p>The outcome is a high-fidelity product concept, backed by research and two rounds of prototypes: the Shark identity, the structure for creating and managing coping cards, the three-step creation flow with if-then prompts, the prediction check-in, the reflection based on behavioural experiments, and the home-screen widget.</p>
+  <p>Shark reached the stage of a developed and tested interactive prototype. It is not a launched app.</p>
+</Section>
+
+<Figure size="wide" surface src={onboarding}
+  alt="Three final onboarding screens introducing Shark, how it works, and a glimpse of what your cards could look like." caption="Onboarding." />
+
+<Figure size="wide" surface src={creation}
+  alt="Final screens: the empty home screen with an example card, an open coping card, and the steps for choosing an event and its time." caption="From the home screen into creating a card." />
+
+<Figure size="wide" surface src={prompts}
+  alt="Final screens of the three if-then prompts being filled in, ending with a confirmation that the card is ready." caption="Writing the coping card, with suggested answers." />
+
+<Gallery columns={2} size="text" images={[
+  { src: reflection, alt: "Final reflection screen: the prediction made before the event, whether it came true, and what to take into a similar situation." },
+  { src: widget, alt: "A phone home screen with the Shark widget showing a coping card: if I feel myself panicking, breathe and look for a familiar face." },
+]} caption="The reflection after the event, and the coping card as a home-screen widget." />
+
+<Video src="/media/shark/shark-film.mp4" poster="/media/shark/shark-film-poster.webp" label="A short film walking through the Shark app"
+  caption="A 56-second walkthrough of Shark." />
+
+<Section title="What I learned" id="learning">
+  <p>Shark taught me to narrow a problem down before jumping into solutions. I started out wanting to help students with anxiety in general, which made the research too broad and the direction unclear. Rereading the interviews for patterns, instead of trying to validate my first idea, is what gave the project its focus. Research is not only collecting information; it is interpreting it until you find the problem worth solving.</p>
+  <p>It also taught me the responsibility of designing for mental health. Something that feels comforting is not necessarily good for someone in the long run, and working with experts challenged my assumptions in exactly the right places.</p>
+  <p>And I learned to test before polishing. Quick prototypes with Figma and Claude Code let me find usability problems early and iterate faster.</p>
+  <p>If I continued, the next step would be the test an NHL Stenden researcher recommended: a simulated presentation where students receive coping cards in advance, to see whether they actually reach for them when anxiety peaks. Four participants in a calm setting gave me direction, not proof. After that, Shark would fit best when offered through university student support services rather than as an app people find on their own.</p>
+  <p>Above all, this project made me more confident owning a whole design process, from research to validation, and it confirmed how much I enjoy work where UX, psychology and behaviour change meet.</p>
+</Section>

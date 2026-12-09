@@ -15,6 +15,9 @@ const projects = defineCollection({
     year: z.string(),
     period: z.string().optional(),
     summary: z.string(),
+    // Shown at the top of the case study.
+    role: z.string().optional(),
+    context: z.string().optional(),
     // Cover image for the Work tile and the Home feature, with a description for screen readers.
     cover: image().optional(),
     coverAlt: z.string().optional(),
