@@ -37,7 +37,7 @@ Total: about 6.5 MB for everything, compared with about 330 MB of originals.
 
 Film: `public/media/shark/shark-film.mp4` (56 seconds, product walkthrough) with poster frame `shark-film-poster.webp`.
 
-Note: the design rationale poster contains a "Try Shark yourself" QR code that probably leads to the prototype. Decision pending: crop it out, or keep it (docs/decisions.md says no prototype links).
+The "Try Shark yourself" QR code was removed from the web version of the design rationale poster (Keira, 9 December 2026), because the portfolio does not link to prototypes.
 
 ## TroostOnline: `src/assets/projects/troostonline/`
 
