@@ -134,7 +134,6 @@
 
 /* Museum-style placard beside each project on the Work page. */
 .tile-placard { display: grid; gap: var(--space-2xs); max-width: 30ch; }
-.placard-year { font-size: var(--text-label); font-weight: 500; color: var(--color-plum); }
 .placard-text { font-size: var(--text-small); line-height: 1.55; color: var(--color-ink); }
 .tile-placeholder .tile-placard p { font-size: var(--text-small); font-style: italic; color: var(--color-taupe); }
 

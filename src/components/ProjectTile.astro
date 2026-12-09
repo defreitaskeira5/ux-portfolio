@@ -40,9 +40,8 @@ const href = localizePath(`/work/${project.slug}`, lang);
       </ul>
       {coverAlt && <p class="visually-hidden">{coverAlt}</p>}
     </div>
-    <!-- Museum-style label beside the work: when and what, in a sentence or two. -->
+    <!-- Museum-style label beside the work: what it is, in a sentence or two. Dates live in the hover overlay. -->
     <div class="tile-placard">
-      <p class="placard-year">{period ?? year}</p>
       <p class="placard-text">{summary}</p>
     </div>
   </article>

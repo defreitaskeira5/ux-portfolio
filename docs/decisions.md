@@ -134,5 +134,5 @@ Installed in `.claude/skills/` and ranked in `CLAUDE.md`: Keira's documents, the
 ## Feedback after stage 7 (9 December 2026)
 
 - Footer sizes (Keira): name 32px, phrase 24px, contact links 16px.
-- Work page: each project has a museum-style placard beside the image in the open space: dates and the one or two sentence summary from the project file. On phones it sits under the project.
+- Work page: each project has a museum-style placard beside the image in the open space with the one or two sentence summary from the project file. No dates on the placard (Keira): they are in the hover overlay. On phones it sits under the project.
 - No "·" separators anywhere (Keira finds them AI-looking). Items such as discipline labels are separated by open space only. Page titles use "|".

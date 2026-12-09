@@ -1,0 +1,58 @@
+---
+// Temporary comparison page for the footer (stage 7 feedback). Delete once Keira chooses.
+import SystemLayout from '../layouts/SystemLayout.astro';
+const email = 'keira@defreitas.es';
+const year = new Date().getFullYear();
+---
+<SystemLayout title="Footer options">
+  <div class="intro container">
+    <h1>Footer options</h1>
+    <p class="lead">Three centred versions without your name as a big headline (it is already at the top of every page). Each is shown exactly as it would sit at the bottom of the site.</p>
+  </div>
+
+  <section class="option">
+    <p class="option-label container">A. Signature: one line, in the serif</p>
+    <footer class="f f-a">
+      <p class="phrase">Thanks for stopping by. Let's make something thoughtful.</p>
+      <ul class="contact"><li><a href={`mailto:${email}`}>{email}</a></li><li><a href="#">LinkedIn</a></li></ul>
+      <p class="legal">© {year} Keira de Freitas. All rights reserved.</p>
+    </footer>
+  </section>
+
+  <section class="option">
+    <p class="option-label container">B. Quiet: one line, in the sans serif</p>
+    <footer class="f f-b">
+      <p class="phrase">Thanks for stopping by. Let's make something thoughtful.</p>
+      <ul class="contact"><li><a href={`mailto:${email}`}>{email}</a></li><li><a href="#">LinkedIn</a></li></ul>
+      <p class="legal">© {year} Keira de Freitas. All rights reserved.</p>
+    </footer>
+  </section>
+
+  <section class="option">
+    <p class="option-label container">C. Two voices: the thanks in the serif, the invitation in the sans serif</p>
+    <footer class="f f-c">
+      <p class="phrase">Thanks for stopping by.</p>
+      <p class="sub">Let's make something thoughtful.</p>
+      <ul class="contact"><li><a href={`mailto:${email}`}>{email}</a></li><li><a href="#">LinkedIn</a></li></ul>
+      <p class="legal">© {year} Keira de Freitas. All rights reserved.</p>
+    </footer>
+  </section>
+</SystemLayout>
+
+<style>
+  .intro { padding-block: var(--space-2xl) var(--space-xl); }
+  .intro h1 { font-size: var(--text-h1); margin-bottom: var(--space-s); }
+  .option { padding-top: var(--space-2xl); }
+  .option-label { font-size: var(--text-small); font-weight: 500; color: var(--color-plum); margin-bottom: var(--space-s); max-width: none; }
+
+  .f { display: grid; justify-items: center; text-align: center; gap: var(--space-s); padding: clamp(64px, 7vw, 96px) var(--page-margin) var(--space-l); background: var(--color-alabaster); }
+  .f p { max-width: none; }
+  .contact { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2xs) var(--space-l); margin: var(--space-xs) 0 0; padding: 0; list-style: none; }
+  .contact a { display: inline-block; padding-block: var(--space-2xs); font-size: 1rem; font-weight: 500; }
+  .legal { margin-top: var(--space-xl); font-size: var(--text-label); color: var(--color-taupe); }
+
+  .f-a .phrase { font-family: var(--font-serif); font-weight: var(--serif-weight); font-size: 2rem; line-height: 1.15; color: var(--color-burgundy); text-wrap: balance; }
+  .f-b .phrase { font-size: 1.5rem; line-height: 1.35; color: var(--color-ink); text-wrap: balance; }
+  .f-c .phrase { font-family: var(--font-serif); font-weight: var(--serif-weight); font-size: 2.5rem; line-height: 1.1; color: var(--color-burgundy); }
+  .f-c .sub { font-size: 1.125rem; color: var(--color-taupe); margin-top: calc(-1 * var(--space-2xs)); }
+</style>
