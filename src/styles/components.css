@@ -145,3 +145,6 @@
 .tile-title a:hover { color: var(--color-burgundy); }
 .tile-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 var(--space-m); }
 .tile-footer .text-link { min-height: 40px; }
+
+/* Back links under the header (Work, About, Contact, case studies) */
+.back-home { padding-top: var(--space-l); font-size: var(--text-small); }

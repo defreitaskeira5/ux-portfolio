@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import BackHome from '../components/BackHome.astro';
 import Placeholder from '../components/Placeholder.astro';
 import { site } from '../data/site';
 import { useTranslations, type Lang } from '../i18n/ui';
@@ -24,6 +25,7 @@ const places = {
 }[lang];
 ---
 <Base title={t('about.title')}>
+  <BackHome lang={lang} />
   <section class="about-intro">
     <Placeholder label="Portrait (studio photo, web version in stage 4)" tall />
     <div>

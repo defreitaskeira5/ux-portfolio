@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import BackHome from '../components/BackHome.astro';
 import { site } from '../data/site';
 import { useTranslations, type Lang } from '../i18n/ui';
 interface Props { lang: Lang }
@@ -7,6 +8,7 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 ---
 <Base title={t('contactPage.title')}>
+  <BackHome lang={lang} />
   <section class="page-intro">
     <h1>{t('contactPage.title')}</h1>
     <p class="placeholder-text">[Short, warm invitation to get in touch: to be written]</p>

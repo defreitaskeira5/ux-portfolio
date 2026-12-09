@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProjectTile from '../components/ProjectTile.astro';
+import BackHome from '../components/BackHome.astro';
 import { getProjects } from '../i18n/projects';
 import { useTranslations, type Lang } from '../i18n/ui';
 interface Props { lang: Lang }
@@ -9,6 +10,7 @@ const t = useTranslations(lang);
 const projects = await getProjects(lang);
 ---
 <Base title={t('work.title')}>
+  <BackHome lang={lang} />
   <div class="work container">
     <h1 class="work-title">{t('work.title')}</h1>
     <!-- Each project gets a row: the work on one side, its placard beside it, like a gallery wall.
@@ -20,7 +22,7 @@ const projects = await getProjects(lang);
 </Base>
 
 <style>
-  .work { padding-block: clamp(56px, 7vw, 112px) var(--space-section); }
+  .work { padding-block: clamp(32px, 4.5vw, 72px) var(--space-section); }
   .work-title { font-size: var(--text-display); margin-bottom: clamp(48px, 7vw, 112px); }
 
   .work-list {

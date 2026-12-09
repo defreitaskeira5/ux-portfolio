@@ -5,6 +5,7 @@
 */
 
 main > section, main > article { padding-inline: var(--page-margin); padding-block: var(--space-section); max-width: calc(var(--content-max) + 2 * var(--page-margin)); margin-inline: auto; }
+main > .back-home + section { padding-top: var(--space-xl); }
 main h1 { margin-bottom: var(--space-m); }
 main h2 { margin-bottom: var(--space-m); }
 main p + p, main p + .button, main p + a { margin-top: var(--space-s); }

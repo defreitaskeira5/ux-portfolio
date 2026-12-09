@@ -1,0 +1,8 @@
+---
+// "Back to Home" link, top left under the header, on Work, About and Contact.
+import { localizePath, useTranslations, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<div class="back-home container"><a class="text-link" href={localizePath('/', lang)}>{t('page.backHome')}</a></div>
