@@ -39,6 +39,5 @@ const featured = (await getProjects(lang)).find((p) => p.slug === site.featuredP
     <h2 id="home-contact-title">{t('contact.title')}</h2>
     <p class="placeholder-text">[Short, warm invitation: to be written]</p>
     <p class="contact-links"><a href={`mailto:${site.email}`}>{site.email}</a> <a href={site.linkedin} rel="noopener">LinkedIn</a></p>
-    <a class="button button-secondary" href={localizePath('/contact', lang)}>{t('contact.button')}</a>
   </section>
 </Base>
