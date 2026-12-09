@@ -155,3 +155,4 @@ Written product-first, like Shark, with Light a Star as the focus and the wider 
 - Every case study now has a "Back to Work" link at the top left, under the header, as well as the one at the end.
 - TroostOnline revision (Keira, 9 December 2026): Light a Star, the feature Keira designed with her colleague, is live on the TroostOnline website, even though the rest of the team's designs were a starting point. The case study says so, without a link. The sitemap and the screens overview were removed (focus on the feature), and so was the paragraph about the client asking for another concept; the role section still says she defended the concept.
 - Work, About and Contact have a "Back to Home" link at the top left, under the header.
+- Wording (Keira, 9 December 2026): call the UX partner "my teammate", not "my colleague", since both were students on a school project. Spanish: "mi compañera de equipo" on first mention, then "mi compañera".
