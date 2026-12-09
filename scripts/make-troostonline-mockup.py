@@ -1,10 +1,10 @@
-# Builds the TroostOnline opening mockup (two browser windows on alabaster) from the Light a Star screens.
+# Builds the TroostOnline opening mockup (two browser windows on plum) from the Light a Star screens.
 # Run: python3 scripts/make-troostonline-mockup.py
 from PIL import Image, ImageDraw, ImageFilter
 S=2  # supersample
 W,H=2400*S,1500*S
 A='/home/claude/ux-portfolio/src/assets/projects/troostonline/design/'
-bg=Image.new('RGB',(W,H),(243,239,232))  # alabaster
+bg=Image.new('RGB',(W,H),(91,42,99))  # plum, --color-plum
 def window(img, width):
     w=width; scale=w/img.width; h=int(img.height*scale); bar=int(w*0.035)
     r=int(w*0.012)
