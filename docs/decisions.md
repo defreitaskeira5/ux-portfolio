@@ -147,3 +147,7 @@ Installed in `.claude/skills/` and ranked in `CLAUDE.md`: Keira's documents, the
 ### Shark case study, revision (9 December 2026)
 
 Keira: the content is right, but the page should sell the final version of Shark, not document the academic process. The page now leads with the product (each step shown beside its final screens), with research and testing as short supporting chapters. The pre-midterm exploration (first journal idea, three early concepts, the midterm itself) is left out. Unused final mockups 01, 03, 04 and 05 are now on the page; the early MVP and iteration 2 galleries were removed. Figma frame labels were cropped from the onboarding and card-creation strips.
+
+### TroostOnline case study (9 December 2026)
+
+Written product-first, like Shark, with Light a Star as the focus and the wider website as a supporting chapter. Sources: projects-and-case-studies.md, the period documentation PDF and the team's design rationale, read with the attribution rules above. New web images taken from the documentation: sitemap, feelings check-in, an early body-map sketch and the board of high-fidelity screens. Left out: the classroom photo from the Kahoot session (children are visible), the persona (stock photo), video and parent pages (placeholder images and text), and the live website. Light a Star screens and wireframes were cropped to remove the site footer and Figma labels. Experts are named by role only; the colleague is "my colleague". Spanish is a draft for Keira to review.

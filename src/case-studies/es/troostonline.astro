@@ -1,0 +1,97 @@
+---
+// TroostOnline case study (Spanish draft for Keira to review). Sources: docs/projects-and-case-studies.md, docs/decisions.md
+// (attribution, experts by role, no live-site screenshots or links), Keira's period documentation
+// and the team's design rationale. Product-first, like Shark. Focus: Light a Star.
+import Section from '../../components/case/Section.astro';
+import Figure from '../../components/case/Figure.astro';
+import Gallery from '../../components/case/Gallery.astro';
+import Feature from '../../components/case/Feature.astro';
+import Quote from '../../components/case/Quote.astro';
+
+import opening from '../../assets/projects/troostonline/design/light-a-star-03-cover.webp';
+import write from '../../assets/projects/troostonline/design/light-a-star-01-crop.webp';
+import lit from '../../assets/projects/troostonline/design/light-a-star-02-crop.webp';
+import others from '../../assets/projects/troostonline/design/light-a-star-03-crop.webp';
+import wf1 from '../../assets/projects/troostonline/wireframes/wireframe-01.webp';
+import wf2 from '../../assets/projects/troostonline/wireframes/wireframe-02.webp';
+import wf3 from '../../assets/projects/troostonline/wireframes/wireframe-03.webp';
+import wf4 from '../../assets/projects/troostonline/wireframes/wireframe-04.webp';
+import sitemap from '../../assets/projects/troostonline/research/sitemap.webp';
+import checkIn from '../../assets/projects/troostonline/website/feelings-check-in.webp';
+import bodyMap from '../../assets/projects/troostonline/website/feelings-body-map.webp';
+import board from '../../assets/projects/troostonline/website/final-screens-board.webp';
+---
+<Figure size="full" src={opening} class="cs-opening"
+  alt="Light a Star: un cielo nocturno lleno de estrellas, con mensajes que niñas y niños han escrito a personas que echan de menos flotando entre ellas." />
+
+<Section title="El reto" id="challenge">
+  <p>A niñas y niños de 9 a 13 años que pierden a alguien a menudo les cuesta poner su duelo en palabras. Muchos no quieren hablar de ello, por miedo a ser una carga o porque no saben si lo que sienten está permitido. Y apenas hay espacios adecuados para su edad a los que acudir.</p>
+  <p>La fundación TroostOnline pidió a nuestro equipo de estudiantes que ayudara a dar forma a su web: un espacio seguro para estos niños y los adultos que les rodean. Light a Star es la funcionalidad de la que más orgullosa estoy. Les da una forma tranquila de escribir a alguien a quien echan de menos, sin tener que hablar con nadie.</p>
+</Section>
+
+<Section title="Mi rol" id="role">
+  <p>Éramos un equipo de seis, trabajando por parejas. Mi compañera y yo éramos la pareja de UX: hicimos la investigación para la web y diseñamos el mapa del sitio, los wireframes y las pantallas de alta fidelidad, con los colores y la tipografía de la pareja de branding.</p>
+  <p>Light a Star empezó como idea mía y tomó su forma final junto a mi compañera. Presentar es uno de mis puntos fuertes, así que fui yo quien presentó el concepto al cliente y lo defendió cuando pidieron alternativas.</p>
+</Section>
+
+<Section title="Cómo funciona Light a Star" id="product">
+  <p>Una estrella es una forma conocida de hablar de alguien que ha muerto, así que los niños reconocen la idea enseguida. Cada mensaje se convierte en una estrella en un cielo nocturno compartido.</p>
+</Section>
+
+<Quote cite="La invitación de la tarjeta de Light a Star. En español: si hay algo que te gustaría poder decir, puedes escribirlo aquí.">"If there's something you wish you could say, you can write it here."</Quote>
+
+<Feature step="Primero" title="Leer otras estrellas" src={others}
+  alt="El cielo nocturno con mensajes de otros niños, como 'Mamá, tengo mucho miedo de que no estés en mi cumpleaños', y botones para encender una estrella o leer otras.">
+  <p>Pueden leer lo que han escrito otros antes de escribir nada. Nadie está obligado a compartir, y ver otros mensajes les muestra que no son los únicos.</p>
+</Feature>
+
+<Feature step="Después" title="Escribir a quien echas de menos" src={write}
+  alt="Una pequeña tarjeta en el cielo nocturno con campos para el nombre de la persona a la que quieres recordar y un mensaje, y un botón para encender una estrella.">
+  <p>Un nombre, un mensaje y un botón. Sin cuentas ni inicios de sesión: al diseñar para niños, el anonimato va primero. Un contador muestra cuántas personas han encendido ya una estrella, para que sumarse resulte seguro.</p>
+</Feature>
+
+<Feature step="Al final" title="Una estrella propia" src={lit}
+  alt="Tarjeta de confirmación con el texto 'Tu estrella está encendida. Te estaré esperando aquí, siempre', con las coordenadas de la estrella, bajo el mensaje en el cielo.">
+  <p>Al enviar el mensaje, la estrella recibe sus propias coordenadas. Pueden buscarlas y volver a su estrella siempre que lo necesiten. Personal, pero anónimo.</p>
+</Feature>
+
+<Section title="Por qué funciona así" id="why">
+  <p>La investigación mostró que a algunos niños les gusta pensar o hablar cada día de la persona que perdieron, y sienten que su pérdida se está olvidando. Quería darles un lugar donde decir lo que les gustaría poder contarles todavía, inspirado en The Unsent Project, una colección de mensajes que nunca se enviaron.</p>
+  <p>Los expertos dieron forma a los detalles. Un experto en diálogo infantil en el aula y una experta en trauma infantil insistieron en un tono empático pero directo, y en que los niños necesitan marcar su propio ritmo. Por eso leer va antes que escribir. También nos propusieron estrellas privadas, pero eso habría requerido cuentas, así que lo descartamos para que cada niño siguiera siendo anónimo.</p>
+  <p>Al final del proyecto, el cliente pidió otro concepto porque le preocupaba que Light a Star se pareciera demasiado a una web existente. Seguí desarrollándolo y lo volví a presentar, explicando cómo funcionaba y por qué lo necesitaban los niños. El cliente decidió seguir adelante con él.</p>
+</Section>
+
+<Gallery columns={4} images={[
+  { src: wf1, alt: "Wireframe: la página de Light a Star con un formulario para un nombre y un mensaje." },
+  { src: wf2, alt: "Wireframe: un mensaje publicado, 'Para Sara, te echo de menos. Feliz cumpleaños', con opciones de público y privado en el formulario." },
+  { src: wf3, alt: "Wireframe: el mensaje publicado con un icono para compartir." },
+  { src: wf4, alt: "Wireframe: un panel para compartir tu estrella con amigos." },
+]} caption="Los primeros wireframes, que todavía incluían una opción privada." />
+
+<Section title="Testeado con niños" id="testing">
+  <p>Con los diseños terminados, nuestro equipo testeó Light a Star y la sección de vídeos con una clase de primaria el 9 de enero de 2026, mediante un Kahoot. Preguntamos si escribirían a alguien a quien echan de menos, si volverían a buscar su estrella y qué les parecía que otros niños también encendieran estrellas.</p>
+  <p>Las respuestas indicaban que usarían Light a Star siempre que vieran que no son los únicos. Eso confirmó que leer otras estrellas fuera la puerta de entrada. La misma sesión ayudó a fijar los colores finales y mostró que los vídeos necesitaban una breve descripción bajo cada miniatura.</p>
+</Section>
+
+<Section title="La web completa" id="website">
+  <p>Alrededor de Light a Star, mi compañera y yo estructuramos toda la web. Las secciones para niños están a la izquierda de la navegación y las páginas para adultos a la derecha, con etiquetas que dicen exactamente qué hay detrás, para que los niños no acaben donde no deben.</p>
+  <p>La página de inicio empieza con un check-in de emociones, en el que una mascota amable pregunta cómo te sientes y dónde lo notas en el cuerpo, siempre con la opción "No lo sé". La idea surgió de una sesión de co-creación con un profesional del trabajo social, en la que los niños proyectaban sus sentimientos en un peluche. Una estudiante de magisterio que había trabajado con una clase que vivió una pérdida testeó las secciones para adultos.</p>
+</Section>
+
+<Figure size="wide" surface src={sitemap}
+  alt="El mapa del sitio: Homepage, TroostGame, Videos, Light a star y You're not alone para niños, y después About us, Grown ups y Contact para adultos."
+  caption="El mapa del sitio: primero las páginas para niños, al final las de adultos." />
+
+<Gallery columns={2} images={[
+  { src: checkIn, alt: "Check-in de emociones: una mascota con forma de estrella pregunta '¿Cómo te sientes hoy?' rodeada de botones de emociones como preocupado, triste, confundido y asustado." },
+  { src: bodyMap, alt: "Boceto inicial de un paso del check-in: un personaje pregunta '¿Dónde sientes esta emoción en tu cuerpo?', con puntos en la cabeza, la cara y las piernas." },
+]} caption="El check-in de emociones de la página de inicio, y un boceto inicial del paso que pregunta dónde sientes una emoción." />
+
+<Figure size="wide" src={board}
+  alt="Vista general de las pantallas de alta fidelidad de cada página de la web, organizadas en columnas."
+  caption="Las pantallas de alta fidelidad de cada página de la web." />
+
+<Section title="En qué punto está" id="next">
+  <p>Entregamos nuestros diseños a TroostOnline como punto de partida. El proyecto duró seis semanas, así que un diseñador UX los afinaría y los testearía más con niños. La web actual la ha diseñado otra persona y no aparece aquí. Como toda la plataforma, Light a Star está pensado para acompañar a los niños, no para sustituir la ayuda profesional.</p>
+  <p>Este proyecto me enseñó a diseñar para cómo se siente la gente, no solo para lo que necesita hacer: algo sencillo puede resultar abrumador en el momento equivocado. La próxima vez implicaría a los niños mucho antes, en lugar de apoyarme sobre todo en expertos. Y presentar Light a Star me enseñó a defender una idea con razones claras cuando un cliente tiene dudas.</p>
+</Section>
