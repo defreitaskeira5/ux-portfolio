@@ -133,6 +133,6 @@ Installed in `.claude/skills/` and ranked in `CLAUDE.md`: Keira's documents, the
 
 ## Feedback after stage 7 (9 December 2026)
 
-- Footer (Keira chose option C after comparing three): no large name; "Thanks for stopping by." in the serif (40px, burgundy), "Let's make something thoughtful." in the sans serif (18px, taupe), contact links 16px, copyright with her name. Spanish: "Gracias por pasarte." / "Creemos algo con sentido."
+- Footer (Keira chose option C after comparing three): no large name; "Thanks for stopping by." in the serif (24px, burgundy), "Let's make something thoughtful." in the sans serif (15px, taupe), contact links 14px, copyright 12px, compact spacing (Keira asked for it much smaller). Spanish: "Gracias por pasarte." / "Creemos algo con sentido."
 - Work page: each project has a museum-style placard beside the image in the open space with the one or two sentence summary from the project file. No dates on the placard (Keira): they are in the hover overlay. On phones it sits under the project.
 - No "·" separators anywhere (Keira finds them AI-looking). Items such as discipline labels are separated by open space only. Page titles use "|".

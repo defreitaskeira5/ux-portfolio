@@ -23,32 +23,31 @@ const year = new Date().getFullYear();
   .footer-inner {
     display: grid;
     justify-items: center;
-    gap: var(--space-s);
+    gap: var(--space-2xs);
     text-align: center;
     max-width: calc(var(--content-max) + 2 * var(--page-margin));
     margin-inline: auto;
-    padding: clamp(64px, 7vw, 96px) var(--page-margin) var(--space-l);
+    padding: var(--space-l) var(--page-margin) var(--space-m);
   }
   .footer-inner p { max-width: none; }
   .footer-thanks {
     font-family: var(--font-serif);
     font-weight: var(--serif-weight);
-    font-size: 2.5rem;
-    line-height: 1.1;
+    font-size: 1.5rem; /* 24px */
+    line-height: 1.15;
     color: var(--color-burgundy);
   }
-  .footer-invite { font-size: 1.125rem; color: var(--color-taupe); margin-top: calc(-1 * var(--space-2xs)); }
+  .footer-invite { font-size: 0.9375rem; color: var(--color-taupe); }
   .footer-contact {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: var(--space-2xs) var(--space-l);
-    margin: var(--space-xs) 0 0;
+    gap: 0 var(--space-m);
+    margin: var(--space-2xs) 0 0;
     padding: 0;
     list-style: none;
   }
-  .footer-contact a { display: inline-block; padding-block: var(--space-2xs); font-size: 1rem; font-weight: 500; }
-  .footer-legal { margin-top: var(--space-xl); font-size: var(--text-label); line-height: 1.5; color: var(--color-taupe); }
+  .footer-contact a { display: inline-block; padding-block: 10px; font-size: 0.875rem; font-weight: 500; }
+  .footer-legal { margin-top: var(--space-s); font-size: 0.75rem; line-height: 1.5; color: var(--color-taupe); }
 
-  @media (max-width: 640px) { .footer-thanks { font-size: 2.125rem; } }
 </style>
