@@ -2,8 +2,11 @@
 
 main > article.cs { padding-block: 0 var(--space-section); }
 
+/* Back link, top left under the header */
+.cs-back { display: inline-block; margin-top: var(--space-l); font-size: var(--text-small); }
+
 /* Opening */
-.cs-intro { display: grid; gap: var(--space-l); padding-block: clamp(56px, 7vw, 112px) var(--space-xl); }
+.cs-intro { display: grid; gap: var(--space-l); padding-block: clamp(32px, 4.5vw, 72px) var(--space-xl); }
 .cs-intro h1 { font-size: var(--text-display); }
 .cs-intro .lead { max-width: 40ch; font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem); line-height: 1.45; }
 .cs-meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-m) var(--gutter); margin: 0; padding-top: var(--space-m); }

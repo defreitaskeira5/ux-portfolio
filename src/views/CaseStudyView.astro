@@ -17,6 +17,7 @@ const others = (await getProjects(lang)).filter((p) => p.slug !== project.slug &
 ---
 <Base title={title} description={summary}>
   <article class="cs container">
+    <a class="cs-back text-link" href={localizePath('/work', lang)}>{t('case.back')}</a>
     <header class="cs-intro">
       <h1>{title}</h1>
       <p class="lead">{summary}</p>
