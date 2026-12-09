@@ -1,0 +1,48 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Placeholder from '../../components/Placeholder.astro';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects')).filter((p) => !p.data.placeholder);
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+
+interface Props { project: CollectionEntry<'projects'> }
+const { project } = Astro.props;
+const { Content, headings } = await render(project);
+const others = (await getCollection('projects'))
+  .filter((p) => p.id !== project.id && !p.data.placeholder)
+  .sort((a, b) => a.data.order - b.data.order);
+---
+<Base title={project.data.title} description={project.data.summary}>
+  <article class="case-study">
+    <header class="case-intro">
+      <h1>{project.data.title}</h1>
+      <p>{project.data.summary}</p>
+      <dl>
+        <dt>Discipline</dt><dd>{project.data.disciplines.join(' · ')}</dd>
+        <dt>Timeline</dt><dd>{project.data.period ?? project.data.year}</dd>
+        <dt>Role</dt><dd class="placeholder-text">[Written in stage 8]</dd>
+      </dl>
+      <Placeholder label="Opening project visual" tall />
+    </header>
+
+    <div class="case-body">
+      <Content />
+      {headings.length > 0 && (
+        <p class="placeholder-text">[Planned sections above. Text and visuals are written in stage 8.]</p>
+      )}
+    </div>
+
+    <nav class="case-nav" aria-label="More work">
+      <a href="/work">← Back to Work</a>
+      {others.length > 0 && (
+        <div>
+          <h2>More projects</h2>
+          <ul>{others.map((p) => <li><a href={`/work/${p.id}`}>{p.data.title}</a></li>)}</ul>
+        </div>
+      )}
+    </nav>
+  </article>
+</Base>

@@ -1,0 +1,13 @@
+---
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <p class="brand">{site.name}</p>
+  <p class="placeholder-text">[Footer phrase: to be decided]</p>
+  <ul>
+    <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+    <li><a href={site.linkedin} rel="noopener">LinkedIn</a></li>
+  </ul>
+  <p><small>© {year} {site.name}</small></p>
+</footer>

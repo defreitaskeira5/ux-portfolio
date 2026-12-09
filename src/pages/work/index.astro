@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProjectTile from '../../components/ProjectTile.astro';
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Work">
+  <section class="page-intro">
+    <h1>Work</h1>
+    <p class="placeholder-text">[Optional one-line introduction: to be decided]</p>
+  </section>
+  <section class="work-grid" aria-label="Projects">
+    {projects.map((project, i) => <ProjectTile project={project} size={i % 3 === 0 ? 'large' : 'medium'} />)}
+  </section>
+</Base>

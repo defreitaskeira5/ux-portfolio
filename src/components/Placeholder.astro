@@ -1,0 +1,8 @@
+---
+// A clearly marked stand-in for content or media that is not decided yet.
+interface Props { label: string; tall?: boolean }
+const { label, tall = false } = Astro.props;
+---
+<div class:list={['placeholder', { tall }]} role="img" aria-label={`Placeholder: ${label}`}>
+  <span>{label}</span>
+</div>

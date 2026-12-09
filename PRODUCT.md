@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-delegated: Keira left the technical choice to Claude ("can't you code it and back it up on GitHub?"). Claude recommends Astro: separate static pages with their own URLs, one content file per project, JavaScript only where needed (globe, hero), no database or CMS, free hosting. Final confirmation happens at the framework stage (roadmap stage 3). Code lives in the GitHub repository defreitaskeira5/ux-portfolio.
+delegated: Keira left the technical choice to Claude. Claude chose Astro (static pages with their own URLs, one content file per project, JavaScript only where needed, no database or CMS, free hosting). Set up in stage 3. Code lives in the GitHub repository defreitaskeira5/ux-portfolio.
 
 ## Users
 

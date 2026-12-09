@@ -1,0 +1,38 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MotionToggle from '../components/MotionToggle.astro';
+import '../styles/structure.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = 'Portfolio of Keira de Freitas, UX/UI Designer in Madrid.' } = Astro.props;
+const fullTitle = title === 'Home' ? 'Keira de Freitas · UX/UI Designer' : `${title} · Keira de Freitas`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <script is:inline>
+      // Apply the visitor's saved motion choice before the page paints.
+      try {
+        if (localStorage.getItem('motion') === 'reduced') document.documentElement.dataset.motion = 'reduced';
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <p class="stage-banner">Structure preview · no visual design yet</p>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <MotionToggle />
+  </body>
+</html>

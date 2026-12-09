@@ -17,3 +17,4 @@ dist/
 **/.impeccable/live/previews/
 **/.impeccable/live/annotations/
 **/.impeccable/live/cache/
+.astro/

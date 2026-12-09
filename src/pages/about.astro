@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Placeholder from '../components/Placeholder.astro';
+import { site } from '../data/site';
+
+// Location notes come from Keira's own answers in docs/decisions.md.
+const places = [
+  { city: 'Madrid', note: "Where I'm doing my Master's in User Experience at UDIT, and my home base." },
+  { city: 'Leeuwarden', note: 'Where I studied my BSc in Communication & Multimedia Design at NHL Stenden.' },
+  { city: 'Copenhagen', note: 'My Erasmus exchange: a minor in Digital Product Development at EK.' },
+  { city: 'Amsterdam', note: 'My internship as a Visual Designer at KLM Engineering & Maintenance.' },
+];
+---
+<Base title="About">
+  <section class="about-intro">
+    <Placeholder label="Portrait (studio photo, web version in stage 4)" tall />
+    <div>
+      <h1>About</h1>
+      <p class="placeholder-text">[Short personal introduction: drafted from about-me.md in stage 9]</p>
+      <a class="button" href={site.cv} download>Download CV (PDF)</a>
+    </div>
+  </section>
+
+  <section class="journey" aria-labelledby="journey-title">
+    <h2 id="journey-title">Places that shaped me</h2>
+    <Placeholder label="Interactive globe · prototyped in stage 9" />
+    <!-- The same information as the globe, always available without interaction. -->
+    <ul class="places">
+      {places.map((p) => <li><strong>{p.city}</strong> <span class="placeholder-text">[draft]</span> {p.note}</li>)}
+    </ul>
+  </section>
+</Base>

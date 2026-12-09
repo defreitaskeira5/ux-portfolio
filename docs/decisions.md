@@ -98,3 +98,8 @@ Show a clearly marked placeholder tile for the project expected in January 2027,
 ## Skills
 
 Installed in `.claude/skills/` and ranked in `CLAUDE.md`: Keira's documents, then Impeccable, then frontend-design, then Taste Skill (on request only).
+
+## Stage 3 (9 December 2026)
+
+- Framework: Astro, chosen by Claude after Keira delegated the technical choice.
+- The site currently uses neutral wireframe styling (`src/styles/structure.css`) until the design system is built in stage 5.

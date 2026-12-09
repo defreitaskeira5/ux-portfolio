@@ -1,0 +1,21 @@
+---
+import { site } from '../data/site';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+<header class="site-header">
+  <a class="brand" href="/" aria-label={`${site.name}, home`}>
+    <!-- Brand mark undecided (docs/decisions.md). Name as placeholder. -->
+    {site.name}
+  </a>
+  <nav aria-label="Main">
+    <ul>
+      {site.nav.map((item) => (
+        <li>
+          <a href={item.href} aria-current={path === item.href || path.startsWith(item.href + '/') ? 'page' : undefined}>
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>
