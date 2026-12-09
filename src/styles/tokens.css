@@ -17,10 +17,11 @@
   --color-taupe: #5e5356;      /* captions and metadata, 6.9:1 */
   --color-overlay: rgb(35 27 30 / 0.74); /* project tile overlay (ink) */
 
-  /* Type families. The review page can swap the pairing. */
-  --font-serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif;
-  --serif-scale: 1; /* optical correction for serifs with a small x-height */
+  /* Type families: Cormorant Garamond + DM Sans (Keira's choice, pairing B). */
+  --font-serif: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'DM Sans Variable', 'DM Sans', system-ui, sans-serif;
+  --serif-weight: 500;
+  --serif-scale: 1.12; /* Cormorant has a small x-height, so serif sizes run slightly larger */
 
   /* Type scale: fluid between small phones and wide desktops. */
   --text-label: 0.8125rem;                                   /* 13px */
@@ -34,7 +35,7 @@
 
   --leading-body: 1.6;
   --leading-display: 1.1;
-  --measure: 60ch; /* about 70 to 75 characters in Plus Jakarta Sans */
+  --measure: 58ch; /* about 70 to 75 characters in DM Sans */
 
   /* Layout: 12 columns on desktop, 8 on tablet, 1 on mobile. */
   --page-margin: clamp(20px, 7vw, 120px);
@@ -53,8 +54,8 @@
   --space-section: clamp(80px, 10vw, 160px);
 
   /* Architectural geometry */
-  --chamfer: 10px;   /* cut corner of primary buttons, the Madrid tile nod */
-  --radius: 0;       /* everything else stays sharp */
+  --chamfer: 10px;   /* cut corner of primary buttons (medium, chosen by Keira), the Madrid tile nod */
+  --radius: 0;       /* everything else stays sharp, project tiles included */
 
   /* Motion: unhurried, like a theatre curtain opening. */
   --ease-curtain: cubic-bezier(0.65, 0, 0.35, 1);

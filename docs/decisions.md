@@ -113,6 +113,7 @@ Installed in `.claude/skills/` and ranked in `CLAUDE.md`: Keira's documents, the
 
 ## Stage 5: design system (9 December 2026)
 
-- The visual world is pinned by `docs/design-direction.md`, so Impeccable's direction roll was not used. Its detector flags the cream background and the italic serif headline as common patterns; both are kept because Keira's brief asks for them.
+- The visual world is pinned by `docs/design-direction.md`, so Impeccable's direction roll was not used. Its detector flags the cream background as a common pattern; it is kept because Keira's brief asks for it. Italic headlines were dropped after the detector flagged them.
 - Tokens live in `src/styles/tokens.css`, base styles in `src/styles/base.css`, shared components in `src/styles/components.css`. Fonts are self-hosted.
-- Review page: `/design-system` (not linked, not indexed). Open choices: font pairing, cut-corner size, tile corners.
+- Review page: `/design-system` (not linked, not indexed).
+- Keira's choices (9 December 2026): fonts Cormorant Garamond (display and section titles, weight 500) with DM Sans (everything else); no italic in headlines; primary button cut corners medium (10px); project tiles with sharp corners.

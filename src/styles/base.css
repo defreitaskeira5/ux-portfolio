@@ -42,7 +42,7 @@ h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
 
 h1, h2, .display {
   font-family: var(--font-serif);
-  font-weight: 400;
+  font-weight: var(--serif-weight);
   line-height: var(--leading-display);
   letter-spacing: -0.01em;
   color: var(--color-burgundy);
@@ -50,7 +50,8 @@ h1, h2, .display {
 .display { font-size: var(--text-display); }
 h1 { font-size: var(--text-h1); }
 h2 { font-size: var(--text-h2); }
-h1 em, h2 em, .display em { font-style: italic; }
+/* No italic display type (Keira, stage 5): emphasis inside headings stays upright. */
+h1 em, h2 em, .display em { font-style: normal; }
 
 h3, h4 {
   font-family: var(--font-sans);

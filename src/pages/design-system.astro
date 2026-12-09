@@ -19,26 +19,14 @@ const colours = [
 ---
 <SystemLayout title="Design system">
   <header class="container section ds-intro">
-    <h1 class="display">Design <em>system</em></h1>
-    <p class="lead">Every colour, font, button and detail of the portfolio, in one place, before any real page uses them. Everything here comes from your design direction. Where your documents left a choice open, both options are shown side by side.</p>
-
-    <div class="pairing">
-      <p class="caption" id="pairing-label">Font pairing to compare:</p>
-      <div class="pairing-options" role="group" aria-labelledby="pairing-label">
-      <button type="button" class="pairing-option" data-pairing="a" aria-pressed="true">
-        <span class="pairing-name">A · Instrument Serif + Plus Jakarta Sans</span>
-      </button>
-      <button type="button" class="pairing-option" data-pairing="b" aria-pressed="false">
-        <span class="pairing-name">B · Cormorant Garamond + DM Sans</span>
-      </button>
-      </div>
-    </div>
+    <h1 class="display">Design system</h1>
+    <p class="lead">Every colour, font, button and detail of the portfolio, in one place, before any real page uses them. Everything here comes from your design direction. Your choices from the first review are applied: Cormorant Garamond with DM Sans, medium cut corners, sharp tiles and no italic headlines.</p>
   </header>
 
   <section class="container section" aria-labelledby="type-title">
     <h2 id="type-title">Typography</h2>
     <div class="specimen">
-      <p class="display" data-reveal>I'm Keira, a UX/UI Designer interested in creating <em>meaningful</em> digital experiences.</p>
+      <p class="display" data-reveal>I'm Keira, a UX/UI Designer interested in creating meaningful digital experiences.</p>
       <div class="specimen-grid">
         <div>
           <p class="caption">Page title · serif</p>
@@ -82,7 +70,7 @@ const colours = [
     <h2 id="actions-title">Buttons and links</h2>
     <div class="actions-grid">
       <div class="action-demo">
-        <p class="caption">Primary · cut corners, burgundy, plum on hover</p>
+        <p class="caption">Primary · medium cut corners, burgundy, plum on hover</p>
         <a class="button button-primary" href="#actions-title">Check out my work <span class="arrow" aria-hidden="true">→</span></a>
       </div>
       <div class="action-demo">
@@ -99,13 +87,6 @@ const colours = [
       </div>
     </div>
 
-    <h3 class="sub">Cut-corner size to choose</h3>
-    <p class="caption">Your direction leaves the corner sharpness open. Three sizes of the same button:</p>
-    <div class="chamfer-row">
-      <div><a class="button button-primary" style="--chamfer: 6px" href="#actions-title">Subtle · 6px</a></div>
-      <div><a class="button button-primary" style="--chamfer: 10px" href="#actions-title">Medium · 10px</a></div>
-      <div><a class="button button-primary" style="--chamfer: 14px" href="#actions-title">Strong · 14px</a></div>
-    </div>
   </section>
 
   <section class="section surface" aria-labelledby="tiles-title">
@@ -124,7 +105,7 @@ const colours = [
           </div>
           <ul class="labels"><li>UX Research</li><li>UX/UI Design</li><li>Visual Identity</li></ul>
         </article>
-        <article class="tile tile-chamfered">
+        <article class="tile">
           <a class="tile-media" href="#tiles-title" tabindex="-1" aria-hidden="true">
             <Image src={troostCover} alt="" widths={[480, 800, 1200]} sizes="(max-width: 640px) 100vw, 50vw" />
             <span class="tile-overlay"><span class="meta">UX Research · UX Design · Concept Development</span><span>2025–2026</span></span>
@@ -136,7 +117,6 @@ const colours = [
           <ul class="labels"><li>UX Research</li><li>UX Design</li><li>Concept Development</li></ul>
         </article>
       </div>
-      <p class="caption tiles-note">Corner sharpness to choose: Shark shows a sharp tile, TroostOnline a tile with one cut corner, echoing the buttons.</p>
     </div>
   </section>
 
@@ -179,12 +159,12 @@ const colours = [
 
   <section class="section surface" aria-labelledby="open-title">
     <div class="container">
-      <h2 id="open-title">Your choices</h2>
+      <h2 id="open-title">Decided</h2>
       <ul class="choices">
-        <li><strong>Font pairing:</strong> A (Instrument Serif + Plus Jakarta Sans) or B (Cormorant Garamond + DM Sans).</li>
-        <li><strong>Cut-corner size</strong> on primary buttons: subtle, medium or strong.</li>
-        <li><strong>Project tile corners:</strong> sharp, or one cut corner.</li>
-        <li><strong>Colours:</strong> anything that feels off on your screen.</li>
+        <li><strong>Fonts:</strong> Cormorant Garamond for display and section titles, DM Sans for everything else.</li>
+        <li><strong>Headlines:</strong> upright, no italic.</li>
+        <li><strong>Primary button:</strong> medium cut corners (10px).</li>
+        <li><strong>Project tiles:</strong> sharp corners.</li>
       </ul>
     </div>
   </section>
@@ -192,16 +172,6 @@ const colours = [
 
 <style>
   .ds-intro { display: grid; gap: var(--space-l); padding-bottom: var(--space-xl); }
-  .pairing { display: grid; gap: var(--space-xs); }
-  .pairing-options { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
-  .pairing-option {
-    min-height: 48px; padding: var(--space-xs) var(--space-m);
-    font: 500 var(--text-small) / 1.3 var(--font-sans); color: var(--color-ink);
-    background: transparent; border: 1.5px solid var(--color-taupe); cursor: pointer;
-    transition: background-color var(--duration-quick) var(--ease-out), color var(--duration-quick) var(--ease-out);
-  }
-  .pairing-option:hover { border-color: var(--color-plum); color: var(--color-plum); }
-  .pairing-option[aria-pressed='true'] { background: var(--color-plum); border-color: var(--color-plum); color: var(--color-cream); }
 
   section > h2, .container > h2 { margin-bottom: var(--space-m); }
   .lead { margin-bottom: var(--space-xl); }
@@ -209,8 +179,8 @@ const colours = [
   .specimen { display: grid; gap: var(--space-xl); margin-top: var(--space-l); }
   .specimen .display { max-width: 18ch; }
   .specimen-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); align-items: end; }
-  .h1-sample { font: 400 var(--text-h1) / var(--leading-display) var(--font-serif); color: var(--color-burgundy); }
-  .h2-sample { font: 400 var(--text-h2) / var(--leading-display) var(--font-serif); color: var(--color-burgundy); }
+  .h1-sample { font: var(--serif-weight) var(--text-h1) / var(--leading-display) var(--font-serif); color: var(--color-burgundy); }
+  .h2-sample { font: var(--serif-weight) var(--text-h2) / var(--leading-display) var(--font-serif); color: var(--color-burgundy); }
   .h3-sample { font: 600 var(--text-h3) / 1.3 var(--font-sans); }
   .specimen-grid .caption, .body-sample .caption { margin-bottom: var(--space-xs); }
   .body-sample { display: grid; gap: var(--space-s); }
@@ -222,16 +192,12 @@ const colours = [
 
   .actions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-xl) var(--gutter); align-items: start; }
   .action-demo { display: grid; gap: var(--space-s); justify-items: start; }
-  .sub { margin: var(--space-2xl) 0 var(--space-2xs); }
-  .chamfer-row { display: flex; flex-wrap: wrap; gap: var(--space-m); margin-top: var(--space-m); }
 
   .tiles-demo { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--gutter); align-items: start; }
   .tiles-demo .tile:nth-child(1) .tile-media { aspect-ratio: 4 / 3; }
   .tiles-demo .tile:nth-child(2) { margin-top: clamp(40px, 9vw, 140px); }
   .tiles-demo .tile:nth-child(2) .tile-media { aspect-ratio: 5 / 4; }
   .tiles-demo .tile:nth-child(2) img { object-position: top; }
-  .tile-chamfered .tile-media { clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 0 100%); }
-  .tiles-note { margin-top: var(--space-xl); }
 
   .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--gutter); }
   .detail-card { display: grid; gap: var(--space-2xs); align-content: end; min-height: 220px; padding: var(--space-l); }
@@ -256,13 +222,7 @@ const colours = [
 </style>
 
 <script>
-  // Font pairing comparison.
   const root = document.documentElement;
-  const options = document.querySelectorAll<HTMLButtonElement>('[data-pairing]');
-  options.forEach((option) => option.addEventListener('click', () => {
-    root.dataset.pairing = option.dataset.pairing;
-    options.forEach((o) => o.setAttribute('aria-pressed', String(o === option)));
-  }));
 
   // Reveal on scroll: content is visible by default; motion is added only when JavaScript runs.
   root.classList.add('reveal-ready');
@@ -285,10 +245,3 @@ const colours = [
   if (curtain) curtainObserver.observe(curtain);
 </script>
 
-<style is:global>
-  :root[data-pairing='b'] {
-    --font-serif: 'Cormorant Garamond', Georgia, serif;
-    --font-sans: 'DM Sans Variable', system-ui, sans-serif;
-    --serif-scale: 1.12;
-  }
-</style>
