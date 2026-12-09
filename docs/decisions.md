@@ -168,3 +168,8 @@ Written product-first, like Shark, with Light a Star as the focus and the wider 
 - About portrait frame (Keira): the offset frame looked misaligned, so it is now centred around the photo with an even 12px gap.
 - Globe zoom tried and undone (Keira): back to the whole globe. Amsterdam and Leeuwarden overlap there, which is fine because the list beside the globe names every city.
 - Spanish (Keira): use Spanish from Spain (castellano de España). For experiences that still shape her, use the present perfect ("me ha enseñado"), as people in Spain would.
+
+## Stage 10: Contact page (9 December 2026)
+
+- Large serif title, a short invitation (draft for Keira), then a list under a fine gold rule: email (with a small "Copy" text button), LinkedIn, and "Based in Madrid, Spain". No form, as agreed. Contact details come only from src/data/site.ts.
+- The Home contact section is designed with the Home page (stage 11).
