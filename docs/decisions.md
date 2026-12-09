@@ -109,3 +109,4 @@ Installed in `.claude/skills/` and ranked in `CLAUDE.md`: Keira's documents, the
 - The site is bilingual: English (main language) and Spanish.
 - An EN | ES toggle sits in the top navigation on every page and switches to the same page in the other language.
 - English stays the default for visitors and for the docs in `docs/`.
+- Visual note (Keira): the EN | ES switch is smaller than the main menu links and sits clearly apart from them, so it reads as a separate control.
