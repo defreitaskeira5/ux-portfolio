@@ -117,3 +117,9 @@ Installed in `.claude/skills/` and ranked in `CLAUDE.md`: Keira's documents, the
 - Tokens live in `src/styles/tokens.css`, base styles in `src/styles/base.css`, shared components in `src/styles/components.css`. Fonts are self-hosted.
 - Review page: `/design-system` (not linked, not indexed).
 - Keira's choices (9 December 2026): fonts Cormorant Garamond (display and section titles, weight 500) with DM Sans (everything else); no italic in headlines; primary button cut corners medium (10px); project tiles with sharp corners.
+
+## Stage 6: navigation and footer (9 December 2026)
+
+- Header: sticky, translucent cream; name as a wordmark placeholder (brand mark still open); Work, About, Contact; EN | ES set apart. On phones a "Menu" button opens a full-height menu that slides down like a curtain.
+- Footer on alabaster: name, phrase, email, LinkedIn, copyright. Draft phrase: "Designed and built with care in Madrid." / "Diseñado y construido con cariño en Madrid." (marked [draft] until Keira chooses).
+- Pages not designed yet use temporary styles in `src/styles/wip.css`; the stage 3 wireframe styles were removed.

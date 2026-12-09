@@ -15,7 +15,7 @@ const featured = (await getProjects(lang)).find((p) => p.slug === site.featuredP
     <div class="hero-text">
       <h1 id="hero-title">{t('hero.title')}</h1>
       <p class="placeholder-text">[Draft wording from website-structure.md, to be refined]</p>
-      <a class="button primary" href={localizePath('/work', lang)}>{t('hero.cta')}</a>
+      <a class="button button-primary" href={localizePath('/work', lang)}>{t('hero.cta')}</a>
     </div>
   </section>
 
@@ -37,6 +37,6 @@ const featured = (await getProjects(lang)).find((p) => p.slug === site.featuredP
     <h2 id="home-contact-title">{t('contact.title')}</h2>
     <p class="placeholder-text">[Short, warm invitation: to be written]</p>
     <p><a href={`mailto:${site.email}`}>{site.email}</a> · <a href={site.linkedin} rel="noopener">LinkedIn</a></p>
-    <a class="button" href={localizePath('/contact', lang)}>{t('contact.button')}</a>
+    <a class="button button-secondary" href={localizePath('/contact', lang)}>{t('contact.button')}</a>
   </section>
 </Base>

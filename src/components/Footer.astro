@@ -1,13 +1,56 @@
 ---
 import { site } from '../data/site';
+import { getLangFromUrl, localizePath, useTranslations } from '../i18n/ui';
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
-  <p class="brand">{site.name}</p>
-  <p class="placeholder-text">[Footer phrase: to be decided]</p>
-  <ul>
-    <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-    <li><a href={site.linkedin} rel="noopener">LinkedIn</a></li>
-  </ul>
-  <p><small>© {year} {site.name}</small></p>
+  <div class="footer-inner">
+    <div class="footer-sign">
+      <a class="footer-wordmark" href={localizePath('/', lang)}>{site.name}</a>
+      <!-- Footer phrase undecided (docs/decisions.md): draft wording, marked until Keira chooses. -->
+      <p class="footer-phrase">{t('footer.phrase')} <span class="draft-mark">[draft]</span></p>
+    </div>
+    <ul class="footer-contact">
+      <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+      <li><a href={site.linkedin} rel="noopener">LinkedIn</a></li>
+    </ul>
+    <p class="footer-legal"><small>© {year} {site.name}. {t('footer.rights')}</small></p>
+  </div>
 </footer>
+
+<style>
+  .site-footer { background: var(--color-alabaster); }
+  .footer-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-xl) var(--gutter);
+    align-items: end;
+    max-width: calc(var(--content-max) + 2 * var(--page-margin));
+    margin-inline: auto;
+    padding: clamp(64px, 8vw, 112px) var(--page-margin) var(--space-l);
+  }
+  .footer-sign { display: grid; gap: var(--space-s); }
+  .footer-wordmark {
+    font-family: var(--font-serif);
+    font-weight: var(--serif-weight);
+    font-size: calc(clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem) * var(--serif-scale));
+    line-height: 1;
+    color: var(--color-burgundy);
+    text-decoration: none;
+    justify-self: start;
+  }
+  .footer-wordmark:hover { color: var(--color-plum); }
+  .footer-phrase { color: var(--color-taupe); }
+  .draft-mark { font-size: var(--text-label); font-style: italic; }
+  .footer-contact { display: grid; gap: var(--space-2xs); justify-items: end; margin: 0; padding: 0; list-style: none; }
+  .footer-contact a { display: inline-block; padding-block: var(--space-2xs); font-weight: 500; }
+  .footer-legal { grid-column: 1 / -1; max-width: none; padding-top: var(--space-m); font-size: var(--text-label); line-height: 1.5; color: var(--color-taupe); }
+  .footer-legal small { font-size: inherit; color: inherit; }
+
+  @media (max-width: 640px) {
+    .footer-inner { grid-template-columns: minmax(0, 1fr); gap: var(--space-l); }
+    .footer-contact { justify-items: start; }
+  }
+</style>

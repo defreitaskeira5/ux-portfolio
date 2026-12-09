@@ -5,33 +5,213 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const langCodes = Object.keys(languages) as Lang[];
+const links = site.nav.map((item) => {
+  const href = localizePath(item.href, lang);
+  return { label: t(item.key), href, current: path === href || path.startsWith(href + '/') };
+});
 ---
-<header class="site-header">
-  <a class="brand" href={localizePath('/', lang)} aria-label={`${site.name}, ${t('home.label')}`}>
-    <!-- Brand mark undecided (docs/decisions.md). Name as placeholder. -->
-    {site.name}
-  </a>
-  <div class="header-right">
-  <nav aria-label={t('nav.main')}>
-    <ul>
-      {site.nav.map((item) => {
-        const href = localizePath(item.href, lang);
-        const current = path === href || path.startsWith(href + '/');
-        return <li><a href={href} aria-current={current ? 'page' : undefined}>{t(item.key)}</a></li>;
-      })}
-    </ul>
-  </nav>
-  <!-- EN | ES: goes to the same page in the other language. -->
-  <ul class="lang-switch" aria-label={t('nav.language')}>
-    {langCodes.map((code, i) => (
-      <li>
-        {i > 0 && <span aria-hidden="true">|</span>}
-        <a href={switchLangPath(Astro.url.pathname, code)} hreflang={code} lang={code}
-           aria-label={languages[code]} aria-current={code === lang ? 'true' : undefined}>
-          {code.toUpperCase()}
-        </a>
-      </li>
-    ))}
-  </ul>
+<header class="site-header" data-header>
+  <div class="header-inner">
+    <!-- Brand mark undecided (docs/decisions.md): the name is set as a wordmark placeholder. -->
+    <a class="wordmark" href={localizePath('/', lang)} aria-label={`${site.name}, ${t('home.label')}`}>{site.name}</a>
+
+    <div class="header-desktop">
+      <nav aria-label={t('nav.main')}>
+        <ul class="nav-links">
+          {links.map((l) => <li><a href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a></li>)}
+        </ul>
+      </nav>
+      <ul class="lang-switch" aria-label={t('nav.language')}>
+        {langCodes.map((code) => (
+          <li>
+            <a href={switchLangPath(Astro.url.pathname, code)} hreflang={code} lang={code}
+               aria-label={languages[code]} aria-current={code === lang ? 'true' : undefined}>{code.toUpperCase()}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle
+            data-label-open={t('nav.menu')} data-label-close={t('nav.close')}>
+      <span class="menu-toggle-label">{t('nav.menu')}</span>
+      <span class="menu-toggle-icon" aria-hidden="true"><span></span><span></span></span>
+    </button>
+  </div>
+
+  <!-- Mobile menu: full-height panel that opens like a curtain. -->
+  <div class="menu-panel" id="site-menu" hidden data-menu>
+    <nav aria-label={t('nav.main')}>
+      <ul class="menu-links">
+        {links.map((l) => <li><a href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="menu-footer">
+      <ul class="lang-switch" aria-label={t('nav.language')}>
+        {langCodes.map((code) => (
+          <li>
+            <a href={switchLangPath(Astro.url.pathname, code)} hreflang={code} lang={code}
+               aria-current={code === lang ? 'true' : undefined}>{languages[code]}</a>
+          </li>
+        ))}
+      </ul>
+      <a class="menu-email" href={`mailto:${site.email}`}>{site.email}</a>
+    </div>
   </div>
 </header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--color-cream) 92%, transparent);
+    backdrop-filter: blur(14px) saturate(1.1);
+    -webkit-backdrop-filter: blur(14px) saturate(1.1);
+    transition: box-shadow var(--duration) var(--ease-out), background-color var(--duration) var(--ease-out);
+  }
+  .site-header.is-scrolled { box-shadow: 0 10px 30px -22px rgb(35 27 30 / 0.45); }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-m);
+    min-height: 80px;
+    max-width: calc(var(--content-max) + 2 * var(--page-margin));
+    margin-inline: auto;
+    padding-inline: var(--page-margin);
+  }
+
+  .wordmark {
+    font-family: var(--font-serif);
+    font-weight: var(--serif-weight);
+    font-size: calc(1.375rem * var(--serif-scale));
+    line-height: 1;
+    color: var(--color-burgundy);
+    text-decoration: none;
+    padding-block: var(--space-xs);
+    position: relative;
+    z-index: 2;
+  }
+  .wordmark:hover { color: var(--color-plum); }
+
+  .header-desktop { display: flex; align-items: center; gap: clamp(40px, 6vw, 88px); }
+  .nav-links { display: flex; gap: clamp(24px, 3vw, 44px); margin: 0; padding: 0; list-style: none; }
+  .nav-links a {
+    display: inline-block;
+    padding-block: var(--space-xs);
+    font-size: var(--text-small);
+    font-weight: 500;
+    color: var(--color-ink);
+    text-decoration-color: transparent;
+    text-underline-offset: 0.5em;
+    text-decoration-thickness: 1.5px;
+  }
+  .nav-links a:hover { color: var(--color-burgundy); text-decoration-color: color-mix(in srgb, var(--color-burgundy) 40%, transparent); }
+  .nav-links a[aria-current='page'] { color: var(--color-burgundy); text-decoration-color: var(--color-plum); }
+
+  /* EN | ES: smaller and set apart from the menu (docs/decisions.md). */
+  .lang-switch { display: flex; align-items: center; margin: 0; padding: 0; list-style: none; font-size: var(--text-label); letter-spacing: 0.02em; }
+  .lang-switch li + li::before { content: '|'; color: color-mix(in srgb, var(--color-taupe) 50%, transparent); }
+  .lang-switch a { display: inline-block; padding: 14px 8px; color: var(--color-taupe); text-decoration: none; }
+  .lang-switch a:hover { color: var(--color-burgundy); }
+  .lang-switch a[aria-current='true'] { color: var(--color-ink); font-weight: 600; }
+
+  .menu-toggle {
+    display: none;
+    align-items: center;
+    gap: var(--space-xs);
+    min-height: 44px;
+    padding: 0 0 0 var(--space-xs);
+    font: 500 var(--text-small) / 1 var(--font-sans);
+    color: var(--color-ink);
+    background: none;
+    border: 0;
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+  }
+  .menu-toggle-icon { display: grid; gap: 6px; width: 22px; }
+  .menu-toggle-icon span { display: block; height: 1.5px; background: currentColor; transition: transform var(--duration) var(--ease-curtain); }
+  .menu-toggle[aria-expanded='true'] .menu-toggle-icon span:first-child { transform: translateY(3.75px) rotate(45deg); }
+  .menu-toggle[aria-expanded='true'] .menu-toggle-icon span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+
+  .menu-panel {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-xl);
+    padding: 120px var(--page-margin) var(--space-xl);
+    background: var(--color-cream);
+    overflow-y: auto;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path var(--duration-slow) var(--ease-curtain);
+  }
+  .menu-panel.is-open { clip-path: inset(0 0 0 0); }
+  .menu-panel[hidden] { display: none; }
+
+  .menu-links { display: grid; gap: var(--space-xs); margin: 0; padding: 0; list-style: none; }
+  .menu-links a {
+    display: inline-block;
+    padding-block: var(--space-2xs);
+    font-family: var(--font-serif);
+    font-weight: var(--serif-weight);
+    font-size: calc(clamp(2.5rem, 9vw, 3.5rem) * var(--serif-scale));
+    line-height: 1.1;
+    color: var(--color-burgundy);
+    text-decoration: none;
+  }
+  .menu-links a[aria-current='page'] { color: var(--color-plum); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.18em; }
+  .menu-footer { display: grid; gap: var(--space-s); justify-items: start; }
+  .menu-footer .lang-switch { font-size: var(--text-small); }
+  .menu-footer .lang-switch a { padding: 12px 10px; }
+  .menu-footer .lang-switch li:first-child a { padding-left: 0; }
+  .menu-email { font-size: var(--text-small); }
+
+  @media (max-width: 760px) {
+    .header-inner { min-height: 64px; }
+    .header-desktop { display: none; }
+    .menu-toggle { display: inline-flex; }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const panel = document.querySelector<HTMLElement>('[data-menu]');
+  const label = toggle?.querySelector('.menu-toggle-label');
+  const outside = () => [document.querySelector('main'), document.querySelector('footer'), document.querySelector('[data-motion-toggle]')];
+
+  // Soft shadow once the page has scrolled.
+  const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  function setOpen(open: boolean) {
+    if (!toggle || !panel) return;
+    toggle.setAttribute('aria-expanded', String(open));
+    if (label) label.textContent = open ? toggle.dataset.labelClose ?? '' : toggle.dataset.labelOpen ?? '';
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    outside().forEach((el) => el?.toggleAttribute('inert', open));
+    if (open) {
+      panel.hidden = false;
+      requestAnimationFrame(() => requestAnimationFrame(() => panel.classList.add('is-open')));
+      panel.querySelector<HTMLAnchorElement>('a')?.focus({ preventScroll: true });
+    } else {
+      panel.classList.remove('is-open');
+      const done = () => { if (!panel.classList.contains('is-open')) panel.hidden = true; };
+      const duration = parseFloat(getComputedStyle(panel).transitionDuration) * 1000;
+      if (duration > 0) panel.addEventListener('transitionend', done, { once: true });
+      else done();
+    }
+  }
+
+  toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') { setOpen(false); toggle.focus(); }
+  });
+  // Close if the window grows past the mobile breakpoint while open.
+  window.matchMedia('(min-width: 761px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
+</script>
