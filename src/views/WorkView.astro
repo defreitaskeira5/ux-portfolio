@@ -9,11 +9,57 @@ const t = useTranslations(lang);
 const projects = await getProjects(lang);
 ---
 <Base title={t('work.title')}>
-  <section class="page-intro">
-    <h1>{t('work.title')}</h1>
-    <p class="placeholder-text">[Optional one-line introduction: to be decided]</p>
-  </section>
-  <section class="work-grid" aria-label={t('work.projects')}>
-    {projects.map((project, i) => <ProjectTile project={project} size={i % 3 === 0 ? 'large' : 'medium'} />)}
-  </section>
+  <div class="work container">
+    <h1 class="work-title">{t('work.title')}</h1>
+    <!-- Asymmetric editorial layout: positions repeat every four projects, so new projects slot in on their own. -->
+    <div class="work-grid" aria-label={t('work.projects')} role="list">
+      {projects.map((project) => <div class="work-item" role="listitem"><ProjectTile project={project} /></div>)}
+    </div>
+  </div>
 </Base>
+
+<style>
+  .work { padding-block: clamp(56px, 7vw, 112px) var(--space-section); }
+  .work-title { font-size: var(--text-display); margin-bottom: clamp(48px, 7vw, 112px); }
+
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    row-gap: clamp(64px, 8vw, 128px);
+    align-items: start;
+  }
+  /* Rhythm: large left, small right lower, medium left inset, wide right lower. */
+  .work-item:nth-child(4n + 1) { grid-column: 1 / span 7; }
+  .work-item:nth-child(4n + 2) { grid-column: 9 / span 4; margin-top: clamp(80px, 14vw, 240px); }
+  .work-item:nth-child(4n + 3) { grid-column: 2 / span 5; }
+  .work-item:nth-child(4n + 4) { grid-column: 7 / span 6; margin-top: clamp(80px, 12vw, 200px); }
+
+  .work-item:nth-child(4n + 1) :global(.tile-media) { aspect-ratio: 4 / 3; }
+  .work-item:nth-child(4n + 2) :global(.tile-media) { aspect-ratio: 5 / 4; }
+  .work-item:nth-child(4n + 3) :global(.tile-media) { aspect-ratio: 4 / 5; }
+  .work-item:nth-child(4n + 4) :global(.tile-media) { aspect-ratio: 3 / 2; }
+
+  @media (max-width: 1024px) {
+    .work-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+    .work-item:nth-child(odd) { grid-column: 1 / span 5; margin-top: 0; }
+    .work-item:nth-child(even) { grid-column: 5 / span 4; margin-top: clamp(80px, 16vw, 200px); }
+    .work-item:nth-child(4n + 3) { grid-column: 2 / span 5; }
+  }
+  @media (max-width: 640px) {
+    .work-grid { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-2xl); }
+    .work-item:nth-child(n) { grid-column: 1 / -1; margin-top: 0; }
+    .work-item:nth-child(n) :global(.tile-media) { aspect-ratio: 4 / 3; }
+  }
+</style>
+
+<script>
+  // Touch screens have no hover: show a tile's overlay while it sits in the middle of the screen.
+  if (window.matchMedia('(hover: none)').matches) {
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.target.classList.toggle('in-view', e.isIntersecting)),
+      { rootMargin: '-35% 0px -35% 0px' },
+    );
+    document.querySelectorAll('[data-tile]').forEach((tile) => observer.observe(tile));
+  }
+</script>

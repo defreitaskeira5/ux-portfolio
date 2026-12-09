@@ -1,24 +1,44 @@
 ---
-import Placeholder from './Placeholder.astro';
+import { Image } from 'astro:assets';
 import type { Project } from '../i18n/projects';
 import { getLangFromUrl, localizePath, useTranslations } from '../i18n/ui';
-interface Props { project: Project; size?: 'large' | 'medium' }
-const { project, size = 'medium' } = Astro.props;
+interface Props { project: Project; headingLevel?: 'h2' | 'h3' }
+const { project, headingLevel: Heading = 'h2' } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
-const { title, disciplines, year, placeholder } = project.data;
+const { title, disciplines, year, period, placeholder, cover, coverAlt, coverPosition } = project.data;
 const href = localizePath(`/work/${project.slug}`, lang);
 ---
-<article class:list={['project-tile', size, { 'is-placeholder': placeholder }]}>
-  {placeholder ? (
-    <Placeholder label={`Project image · ${t('comingSoon')}`} tall={size === 'large'} />
-  ) : (
-    <a class="tile-image" href={href} tabindex="-1" aria-hidden="true">
-      <Placeholder label={`${title} image`} tall={size === 'large'} />
-      <span class="tile-overlay">{disciplines.join(' · ')} · {year}</span>
+{placeholder ? (
+  <article class="tile tile-placeholder">
+    <div class="tile-media tile-empty">
+      <span>{t('comingSoon')}</span>
+    </div>
+    <div class="tile-footer">
+      <Heading class="tile-title">{title}</Heading>
+    </div>
+    <p class="tile-note">{t('placeholder')}</p>
+  </article>
+) : (
+  <article class="tile" data-tile>
+    <!-- The image repeats the title link for pointer users; keyboard users get the title and Read more links. -->
+    <a class="tile-media" href={href} tabindex="-1" aria-hidden="true">
+      {cover && (
+        <Image src={cover} alt="" widths={[480, 720, 960, 1280, 1600]} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 58vw"
+               style={`object-position: ${coverPosition}`} loading="lazy" />
+      )}
+      <span class="tile-overlay">
+        <span class="meta">{disciplines.join(' · ')}</span>
+        <span>{period ?? year}</span>
+      </span>
     </a>
-  )}
-  <h3 class="tile-title">{placeholder ? <span>{title} ({t('placeholder')})</span> : <a href={href}>{title}</a>}</h3>
-  <p class="labels">{disciplines.join(' · ')} · {year}</p>
-  {!placeholder && <a class="read-more" href={href} aria-label={`${t('readMoreAbout')} ${title}`}>{t('readMore')}</a>}
-</article>
+    <div class="tile-footer">
+      <Heading class="tile-title"><a href={href}>{title}</a></Heading>
+      <a class="text-link" href={href} aria-label={`${t('readMoreAbout')} ${title}`}>{t('readMore')} <span aria-hidden="true">→</span></a>
+    </div>
+    <ul class="labels" aria-label={t('case.discipline')}>
+      {disciplines.map((d) => <li>{d}</li>)}
+    </ul>
+    {coverAlt && <p class="visually-hidden">{coverAlt}</p>}
+  </article>
+)}

@@ -6,7 +6,7 @@ import { z } from 'astro/zod';
 // Adding a project = adding one file per language; the Work page and routes update themselves.
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     // Manual order on the Work page (lowest first), per portfolio-structure.md.
     order: z.number(),
@@ -15,6 +15,11 @@ const projects = defineCollection({
     year: z.string(),
     period: z.string().optional(),
     summary: z.string(),
+    // Cover image for the Work tile and the Home feature, with a description for screen readers.
+    cover: image().optional(),
+    coverAlt: z.string().optional(),
+    // Which part of the cover stays visible when it is cropped, e.g. "center top".
+    coverPosition: z.string().default('center'),
     // A placeholder project shows a marked tile but has no case-study page yet.
     placeholder: z.boolean().default(false),
   }),

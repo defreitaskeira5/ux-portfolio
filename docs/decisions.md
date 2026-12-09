@@ -121,5 +121,12 @@ Installed in `.claude/skills/` and ranked in `CLAUDE.md`: Keira's documents, the
 ## Stage 6: navigation and footer (9 December 2026)
 
 - Header: sticky, translucent cream; name as a wordmark placeholder (brand mark still open); Work, About, Contact; EN | ES set apart. On phones a "Menu" button opens a full-height menu that slides down like a curtain.
-- Footer on alabaster: name, phrase, email, LinkedIn, copyright. Draft phrase: "Designed and built with care in Madrid." / "Diseñado y construido con cariño en Madrid." (marked [draft] until Keira chooses).
+- Footer on alabaster, centred (Keira): name, phrase, email, LinkedIn, copyright. Phrase chosen by Keira: "Thanks for stopping by. Let's make something thoughtful." / "Gracias por pasarte. Creemos algo con sentido."
 - Pages not designed yet use temporary styles in `src/styles/wip.css`; the stage 3 wireframe styles were removed.
+
+## Stage 7: Work page and feedback (9 December 2026)
+
+- Reduce motion (Keira): an underlined text button with no border, placed only in the Home hero, because that is where the motion is. This replaces the fixed bottom-right toggle in design-direction.md. The choice still applies to the whole site, and the system "reduce motion" setting is always respected.
+- Work page: asymmetric 12-column layout whose positions repeat every four projects, so new projects slot in by adding a file. Covers come from each project's file (`cover`, `coverAlt`, `coverPosition`). Desktop hover and keyboard focus show the overlay; on touch screens it appears when the tile reaches the middle of the screen. No scroll animations on this page.
+- Discipline labels under each tile; the year lives in the overlay.
+- Covers: Shark uses mockup-06 (phone on water); TroostOnline uses the Light a Star "read other stars" screen, cropped above the site footer.

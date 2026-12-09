@@ -25,16 +25,6 @@ main p + p, main p + .button, main p + a { margin-top: var(--space-s); }
 .feature > div { display: grid; gap: var(--space-s); justify-items: start; }
 .contact-section { display: grid; gap: var(--space-s); justify-items: start; }
 
-.work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2xl) var(--gutter); }
-.project-tile:nth-child(2) { margin-top: clamp(40px, 10vw, 160px); }
-.project-tile .tile-image { position: relative; display: block; }
-.project-tile .tile-overlay { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: var(--space-l); background: var(--color-overlay); color: var(--color-cream); opacity: 0; transition: opacity var(--duration) var(--ease-curtain); }
-.project-tile .tile-image:hover .tile-overlay { opacity: 1; }
-.project-tile .tile-title { margin: var(--space-s) 0 var(--space-3xs); }
-.project-tile .tile-title a { color: var(--color-ink); text-decoration: none; }
-.project-tile .labels { display: block; }
-.project-tile .read-more { display: inline-block; margin-top: var(--space-2xs); }
-.is-placeholder { opacity: 0.6; }
 
 .case-intro { display: grid; gap: var(--space-m); }
 .case-intro dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-2xs) var(--space-m); }
@@ -50,6 +40,5 @@ main p + p, main p + .button, main p + a { margin-top: var(--space-s); }
 .places, .contact-list { display: grid; gap: var(--space-xs); padding-left: 1.2em; margin-top: var(--space-l); }
 
 @media (max-width: 760px) {
-  .work-grid, .feature, .about-intro { grid-template-columns: minmax(0, 1fr); }
-  .project-tile:nth-child(2) { margin-top: 0; }
+  .feature, .about-intro { grid-template-columns: minmax(0, 1fr); }
 }

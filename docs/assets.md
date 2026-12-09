@@ -46,6 +46,7 @@ The "Try Shark yourself" QR code was removed from the web version of the design 
 | design/light-a-star-01.webp | Light a star design 13.50.57 | Light a Star: write a message |
 | design/light-a-star-02.webp | 13.51.05 | Light a Star: star lit, coordinates |
 | design/light-a-star-03.webp | 13.51.15 | Light a Star: read other stars |
+| design/light-a-star-03-cover.webp | crop of light-a-star-03 | Work tile cover (site footer cropped off) |
 | wireframes/wireframe-01…04.webp | Light a Star wireframes | Low-fidelity Light a Star wireframes |
 
 Not imported: the "TroostOnline irl" screenshots of the live site, which was designed by someone else (docs/decisions.md).

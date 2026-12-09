@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Placeholder from '../components/Placeholder.astro';
+import MotionToggle from '../components/MotionToggle.astro';
 import { site } from '../data/site';
 import { getProjects } from '../i18n/projects';
 import { localizePath, useTranslations, type Lang } from '../i18n/ui';
@@ -16,6 +17,7 @@ const featured = (await getProjects(lang)).find((p) => p.slug === site.featuredP
       <h1 id="hero-title">{t('hero.title')}</h1>
       <p class="placeholder-text">[Draft wording from website-structure.md, to be refined]</p>
       <a class="button button-primary" href={localizePath('/work', lang)}>{t('hero.cta')}</a>
+      <MotionToggle />
     </div>
   </section>
 

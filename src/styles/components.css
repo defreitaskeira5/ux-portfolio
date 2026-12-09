@@ -80,6 +80,7 @@
   line-height: 1.5;
   color: var(--color-plum);
 }
+.labels li { white-space: nowrap; }
 .labels li + li::before { content: '·'; margin-inline-end: 0.5em; color: var(--color-taupe); }
 
 /* Quiet text link with an arrow, for "Read more". */
@@ -94,7 +95,9 @@
 
 /* Project tile: the "Madrid tile". Image leads, name always visible below,
    dark overlay with discipline and year on hover or keyboard focus. */
-.tile { display: grid; gap: var(--space-s); }
+.tile { display: grid; }
+.tile .tile-footer { margin-top: var(--space-s); }
+.tile .labels { margin-top: var(--space-3xs); }
 .tile-media {
   position: relative;
   display: block;
@@ -129,7 +132,13 @@
 }
 /* Touch screens: the overlay shows when the tile reaches the middle of the screen (set by script). */
 @media (hover: none) { .tile.in-view .tile-overlay { opacity: 1; } }
-.tile-title { font-size: var(--text-h3); }
+
+/* Placeholder for a project that is not ready yet. */
+.tile-empty { display: grid; place-items: center; box-shadow: none; outline: 1px dashed color-mix(in srgb, var(--color-taupe) 40%, transparent); outline-offset: -14px; color: var(--color-taupe); font-size: var(--text-small); }
+.tile-placeholder .tile-title { color: var(--color-taupe); }
+.tile-note { font-size: var(--text-label); color: var(--color-taupe); font-style: italic; }
+.tile-title { font-size: calc(clamp(1.625rem, 1.3rem + 1vw, 2.125rem) * var(--serif-scale)); line-height: 1.1; }
 .tile-title a { color: var(--color-ink); text-decoration: none; }
 .tile-title a:hover { color: var(--color-burgundy); }
-.tile-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-2xs) var(--space-m); }
+.tile-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 var(--space-m); }
+.tile-footer .text-link { min-height: 40px; }
