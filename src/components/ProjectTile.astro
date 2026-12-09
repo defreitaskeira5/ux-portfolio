@@ -6,39 +6,44 @@ interface Props { project: Project; headingLevel?: 'h2' | 'h3' }
 const { project, headingLevel: Heading = 'h2' } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
-const { title, disciplines, year, period, placeholder, cover, coverAlt, coverPosition } = project.data;
+const { title, disciplines, year, period, summary, placeholder, cover, coverAlt, coverPosition } = project.data;
 const href = localizePath(`/work/${project.slug}`, lang);
 ---
 {placeholder ? (
   <article class="tile tile-placeholder">
-    <div class="tile-media tile-empty">
-      <span>{t('comingSoon')}</span>
+    <div class="tile-main">
+      <div class="tile-media tile-empty"><span>{t('comingSoon')}</span></div>
+      <div class="tile-footer"><Heading class="tile-title">{title}</Heading></div>
     </div>
-    <div class="tile-footer">
-      <Heading class="tile-title">{title}</Heading>
-    </div>
-    <p class="tile-note">{t('placeholder')}</p>
+    <div class="tile-placard"><p>{t('placeholder')}</p></div>
   </article>
 ) : (
   <article class="tile" data-tile>
-    <!-- The image repeats the title link for pointer users; keyboard users get the title and Read more links. -->
-    <a class="tile-media" href={href} tabindex="-1" aria-hidden="true">
-      {cover && (
-        <Image src={cover} alt="" widths={[480, 720, 960, 1280, 1600]} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 58vw"
-               style={`object-position: ${coverPosition}`} loading="lazy" />
-      )}
-      <span class="tile-overlay">
-        <span class="meta">{disciplines.join(' · ')}</span>
-        <span>{period ?? year}</span>
-      </span>
-    </a>
-    <div class="tile-footer">
-      <Heading class="tile-title"><a href={href}>{title}</a></Heading>
-      <a class="text-link" href={href} aria-label={`${t('readMoreAbout')} ${title}`}>{t('readMore')} <span aria-hidden="true">→</span></a>
+    <div class="tile-main">
+      <!-- The image repeats the title link for pointer users; keyboard users get the title and Read more links. -->
+      <a class="tile-media" href={href} tabindex="-1" aria-hidden="true">
+        {cover && (
+          <Image src={cover} alt="" widths={[480, 720, 960, 1280, 1600]} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 60vw, 55vw"
+                 style={`object-position: ${coverPosition}`} loading="lazy" />
+        )}
+        <span class="tile-overlay">
+          <span class="overlay-disciplines">{disciplines.map((d) => <span>{d}</span>)}</span>
+          <span class="overlay-year">{period ?? year}</span>
+        </span>
+      </a>
+      <div class="tile-footer">
+        <Heading class="tile-title"><a href={href}>{title}</a></Heading>
+        <a class="text-link" href={href} aria-label={`${t('readMoreAbout')} ${title}`}>{t('readMore')} <span aria-hidden="true">→</span></a>
+      </div>
+      <ul class="labels" aria-label={t('case.discipline')}>
+        {disciplines.map((d) => <li>{d}</li>)}
+      </ul>
+      {coverAlt && <p class="visually-hidden">{coverAlt}</p>}
     </div>
-    <ul class="labels" aria-label={t('case.discipline')}>
-      {disciplines.map((d) => <li>{d}</li>)}
-    </ul>
-    {coverAlt && <p class="visually-hidden">{coverAlt}</p>}
+    <!-- Museum-style label beside the work: when and what, in a sentence or two. -->
+    <div class="tile-placard">
+      <p class="placard-year">{period ?? year}</p>
+      <p class="placard-text">{summary}</p>
+    </div>
   </article>
 )}

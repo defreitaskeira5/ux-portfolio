@@ -24,6 +24,7 @@ main p + p, main p + .button, main p + a { margin-top: var(--space-s); }
 .feature { display: grid; gap: var(--gutter); grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; }
 .feature > div { display: grid; gap: var(--space-s); justify-items: start; }
 .contact-section { display: grid; gap: var(--space-s); justify-items: start; }
+.contact-links { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-l); }
 
 
 .case-intro { display: grid; gap: var(--space-m); }
@@ -31,7 +32,7 @@ main p + p, main p + .button, main p + a { margin-top: var(--space-s); }
 .case-intro dt { font-weight: 600; }
 .case-intro dd { margin: 0; }
 .case-body h2 { padding-top: var(--space-xl); }
-.case-body h2::after { content: ' · section placeholder'; font: italic 400 var(--text-small) var(--font-sans); color: var(--color-taupe); }
+.case-body h2::after { content: '  (section placeholder)'; font: italic 400 var(--text-small) var(--font-sans); color: var(--color-taupe); }
 .case-nav { display: grid; gap: var(--space-m); padding-top: var(--space-2xl); }
 .case-nav ul { padding-left: 1.2em; }
 

@@ -20,8 +20,8 @@ const defaultDescription = lang === 'es'
   ? 'Portfolio de Keira de Freitas, diseñadora UX/UI en Madrid.'
   : 'Portfolio of Keira de Freitas, UX/UI Designer in Madrid.';
 const { title, description = defaultDescription } = Astro.props;
-const homeTitle = lang === 'es' ? 'Keira de Freitas · Diseñadora UX/UI' : 'Keira de Freitas · UX/UI Designer';
-const fullTitle = title === 'Home' ? homeTitle : `${title} · Keira de Freitas`;
+const homeTitle = lang === 'es' ? 'Keira de Freitas | Diseñadora UX/UI' : 'Keira de Freitas | UX/UI Designer';
+const fullTitle = title === 'Home' ? homeTitle : `${title} | Keira de Freitas`;
 ---
 <!doctype html>
 <html lang={lang}>

@@ -12,7 +12,7 @@ const featured = (await getProjects(lang)).find((p) => p.slug === site.featuredP
 ---
 <Base title="Home">
   <section class="hero" aria-labelledby="hero-title">
-    <Placeholder label="Hero visual · medium and concept to be decided" tall />
+    <Placeholder label="Hero visual: medium and concept to be decided" tall />
     <div class="hero-text">
       <h1 id="hero-title">{t('hero.title')}</h1>
       <p class="placeholder-text">[Draft wording from website-structure.md, to be refined]</p>
@@ -38,7 +38,7 @@ const featured = (await getProjects(lang)).find((p) => p.slug === site.featuredP
   <section class="contact-section" aria-labelledby="home-contact-title">
     <h2 id="home-contact-title">{t('contact.title')}</h2>
     <p class="placeholder-text">[Short, warm invitation: to be written]</p>
-    <p><a href={`mailto:${site.email}`}>{site.email}</a> · <a href={site.linkedin} rel="noopener">LinkedIn</a></p>
+    <p class="contact-links"><a href={`mailto:${site.email}`}>{site.email}</a> <a href={site.linkedin} rel="noopener">LinkedIn</a></p>
     <a class="button button-secondary" href={localizePath('/contact', lang)}>{t('contact.button')}</a>
   </section>
 </Base>

@@ -23,22 +23,22 @@ const year = new Date().getFullYear();
   .footer-inner {
     display: grid;
     justify-items: center;
-    gap: var(--space-m);
+    gap: var(--space-s);
     text-align: center;
     max-width: calc(var(--content-max) + 2 * var(--page-margin));
     margin-inline: auto;
-    padding: clamp(72px, 9vw, 128px) var(--page-margin) var(--space-l);
+    padding: clamp(64px, 7vw, 96px) var(--page-margin) var(--space-l);
   }
   .footer-wordmark {
     font-family: var(--font-serif);
     font-weight: var(--serif-weight);
-    font-size: calc(clamp(2.5rem, 1.6rem + 3.4vw, 4.5rem) * var(--serif-scale));
+    font-size: 2rem; /* 32px (Keira) */
     line-height: 1;
     color: var(--color-burgundy);
     text-decoration: none;
   }
   .footer-wordmark:hover { color: var(--color-plum); }
-  .footer-phrase { color: var(--color-taupe); font-size: var(--text-lead); max-width: 34ch; text-wrap: balance; }
+  .footer-phrase { color: var(--color-taupe); font-size: 1.5rem; /* 24px (Keira) */ line-height: 1.35; max-width: 30ch; text-wrap: balance; }
   .footer-contact {
     display: flex;
     flex-wrap: wrap;
@@ -48,6 +48,6 @@ const year = new Date().getFullYear();
     padding: 0;
     list-style: none;
   }
-  .footer-contact a { display: inline-block; padding-block: var(--space-2xs); font-weight: 500; }
+  .footer-contact a { display: inline-block; padding-block: var(--space-2xs); font-size: 1rem; /* 16px (Keira) */ font-weight: 500; }
   .footer-legal { margin-top: var(--space-xl); font-size: var(--text-label); line-height: 1.5; color: var(--color-taupe); max-width: none; }
 </style>

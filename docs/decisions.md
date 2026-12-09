@@ -130,3 +130,9 @@ Installed in `.claude/skills/` and ranked in `CLAUDE.md`: Keira's documents, the
 - Work page: asymmetric 12-column layout whose positions repeat every four projects, so new projects slot in by adding a file. Covers come from each project's file (`cover`, `coverAlt`, `coverPosition`). Desktop hover and keyboard focus show the overlay; on touch screens it appears when the tile reaches the middle of the screen. No scroll animations on this page.
 - Discipline labels under each tile; the year lives in the overlay.
 - Covers: Shark uses mockup-06 (phone on water); TroostOnline uses the Light a Star "read other stars" screen, cropped above the site footer.
+
+## Feedback after stage 7 (9 December 2026)
+
+- Footer sizes (Keira): name 32px, phrase 24px, contact links 16px.
+- Work page: each project has a museum-style placard beside the image in the open space: dates and the one or two sentence summary from the project file. On phones it sits under the project.
+- No "·" separators anywhere (Keira finds them AI-looking). Items such as discipline labels are separated by open space only. Page titles use "|".

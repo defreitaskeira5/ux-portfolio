@@ -16,7 +16,7 @@ const others = (await getProjects(lang)).filter((p) => p.slug !== project.slug &
       <h1>{project.data.title}</h1>
       <p>{project.data.summary}</p>
       <dl>
-        <dt>{t('case.discipline')}</dt><dd>{project.data.disciplines.join(' · ')}</dd>
+        <dt>{t('case.discipline')}</dt><dd><ul class="labels">{project.data.disciplines.map((d) => <li>{d}</li>)}</ul></dd>
         <dt>{t('case.timeline')}</dt><dd>{project.data.period ?? project.data.year}</dd>
         <dt>{t('case.role')}</dt><dd class="placeholder-text">[Written in stage 8]</dd>
       </dl>
