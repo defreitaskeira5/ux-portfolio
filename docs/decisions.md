@@ -172,5 +172,5 @@ Written product-first, like Shark, with Light a Star as the focus and the wider 
 ## Stage 10: Contact (9 December 2026)
 
 - A Contact page was built, then removed at Keira's request: it had no content beyond what the footer already shows on every page. This overrides the dedicated Contact page in portfolio-structure.md and design-direction.md.
-- "Contact" stays in the top menu and jumps to the footer (id="contact"), where the email and LinkedIn are. In the mobile menu it closes the menu first. /contact no longer exists.
+- "Contact" stays in the top menu and goes to the "Let's talk" section on Home (/#contact, /es/#contact) from every page (Keira). In the mobile menu it closes the menu first. /contact no longer exists.
 - The Home contact section is designed with the Home page (stage 11); its button to /contact was removed.

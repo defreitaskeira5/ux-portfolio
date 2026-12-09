@@ -6,9 +6,9 @@ const t = useTranslations(lang);
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const langCodes = Object.keys(languages) as Lang[];
 const links = site.nav.map((item) => {
-  // A link starting with # jumps within the page (Contact goes to the footer), so it is never "current".
-  if (item.href.startsWith('#')) return { label: t(item.key), href: item.href, current: false };
   const href = localizePath(item.href, lang);
+  // A link to a section (Contact goes to "Let's talk" on Home) is never the "current" page.
+  if (item.href.includes('#')) return { label: t(item.key), href, current: false };
   return { label: t(item.key), href, current: path === href || path.startsWith(href + '/') };
 });
 ---
@@ -211,8 +211,8 @@ const links = site.nav.map((item) => {
   }
 
   toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
-  // In-page links in the menu (Contact jumps to the footer): close the menu first so the page can scroll.
-  panel?.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  // Links to a section (Contact goes to "Let's talk" on Home): close the menu first so the page can scroll.
+  panel?.querySelectorAll<HTMLAnchorElement>('a[href*="#"]').forEach((a) => a.addEventListener('click', () => setOpen(false)));
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') { setOpen(false); toggle.focus(); }
   });

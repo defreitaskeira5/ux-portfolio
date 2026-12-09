@@ -11,6 +11,6 @@ export const site = {
   nav: [
     { key: 'nav.work', href: '/work' },
     { key: 'nav.about', href: '/about' },
-    { key: 'nav.contact', href: '#contact' }, // no Contact page: jumps to the footer (Keira, stage 10)
+    { key: 'nav.contact', href: '/#contact' }, // no Contact page: goes to "Let's talk" on Home (Keira, stage 10)
   ] as const,
 };
