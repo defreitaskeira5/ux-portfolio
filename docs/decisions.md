@@ -103,3 +103,9 @@ Installed in `.claude/skills/` and ranked in `CLAUDE.md`: Keira's documents, the
 
 - Framework: Astro, chosen by Claude after Keira delegated the technical choice.
 - The site currently uses neutral wireframe styling (`src/styles/structure.css`) until the design system is built in stage 5.
+
+## Languages (9 December 2026)
+
+- The site is bilingual: English (main language) and Spanish.
+- An EN | ES toggle sits in the top navigation on every page and switches to the same page in the other language.
+- English stays the default for visitors and for the docs in `docs/`.
