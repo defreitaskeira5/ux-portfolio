@@ -143,3 +143,7 @@ Installed in `.claude/skills/` and ranked in `CLAUDE.md`: Keira's documents, the
 - Shark text follows the agreed credits: experts by role only, logo credited to Lucia Reinecke, no peer named, no prototype links, outcome described as a tested prototype, not a launched app. Test scores shown as documented (4 participants, 6/7 appeal, 5/7 likelihood of use).
 - The Shark film never plays on its own; visitors press play.
 - Spanish text is a draft for Keira to review.
+
+### Shark case study, revision (9 December 2026)
+
+Keira: the content is right, but the page should sell the final version of Shark, not document the academic process. The page now leads with the product (each step shown beside its final screens), with research and testing as short supporting chapters. The pre-midterm exploration (first journal idea, three early concepts, the midterm itself) is left out. Unused final mockups 01, 03, 04 and 05 are now on the page; the early MVP and iteration 2 galleries were removed. Figma frame labels were cropped from the onboarding and card-creation strips.
