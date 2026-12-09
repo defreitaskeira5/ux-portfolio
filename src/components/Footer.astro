@@ -1,14 +1,15 @@
 ---
 import { site } from '../data/site';
-import { getLangFromUrl, localizePath, useTranslations } from '../i18n/ui';
+import { getLangFromUrl, useTranslations } from '../i18n/ui';
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const year = new Date().getFullYear();
 ---
+<!-- Footer option C (Keira): the thanks in the serif, the invitation in the sans serif, centred. -->
 <footer class="site-footer">
   <div class="footer-inner">
-    <a class="footer-wordmark" href={localizePath('/', lang)}>{site.name}</a>
-    <p class="footer-phrase">{t('footer.phrase')}</p>
+    <p class="footer-thanks">{t('footer.thanks')}</p>
+    <p class="footer-invite">{t('footer.invite')}</p>
     <ul class="footer-contact">
       <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
       <li><a href={site.linkedin} rel="noopener">LinkedIn</a></li>
@@ -18,7 +19,6 @@ const year = new Date().getFullYear();
 </footer>
 
 <style>
-  /* Centred on purpose: the one place the left-aligned editorial grid gives way to a closing signature. */
   .site-footer { background: var(--color-alabaster); }
   .footer-inner {
     display: grid;
@@ -29,25 +29,26 @@ const year = new Date().getFullYear();
     margin-inline: auto;
     padding: clamp(64px, 7vw, 96px) var(--page-margin) var(--space-l);
   }
-  .footer-wordmark {
+  .footer-inner p { max-width: none; }
+  .footer-thanks {
     font-family: var(--font-serif);
     font-weight: var(--serif-weight);
-    font-size: 2rem; /* 32px (Keira) */
-    line-height: 1;
+    font-size: 2.5rem;
+    line-height: 1.1;
     color: var(--color-burgundy);
-    text-decoration: none;
   }
-  .footer-wordmark:hover { color: var(--color-plum); }
-  .footer-phrase { color: var(--color-taupe); font-size: 1.5rem; /* 24px (Keira) */ line-height: 1.35; max-width: 30ch; text-wrap: balance; }
+  .footer-invite { font-size: 1.125rem; color: var(--color-taupe); margin-top: calc(-1 * var(--space-2xs)); }
   .footer-contact {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: var(--space-2xs) var(--space-l);
-    margin: var(--space-s) 0 0;
+    margin: var(--space-xs) 0 0;
     padding: 0;
     list-style: none;
   }
-  .footer-contact a { display: inline-block; padding-block: var(--space-2xs); font-size: 1rem; /* 16px (Keira) */ font-weight: 500; }
-  .footer-legal { margin-top: var(--space-xl); font-size: var(--text-label); line-height: 1.5; color: var(--color-taupe); max-width: none; }
+  .footer-contact a { display: inline-block; padding-block: var(--space-2xs); font-size: 1rem; font-weight: 500; }
+  .footer-legal { margin-top: var(--space-xl); font-size: var(--text-label); line-height: 1.5; color: var(--color-taupe); }
+
+  @media (max-width: 640px) { .footer-thanks { font-size: 2.125rem; } }
 </style>
