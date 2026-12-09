@@ -1,139 +1,110 @@
 ---
-// Shark case study (Spanish draft, to be reviewed by Keira). Sources: docs/projects-and-case-studies.md, the graduation report and
+// Shark case study (Spanish draft, reviewed by Keira). Sources: docs/projects-and-case-studies.md, the graduation report and
 // concept-testing reports, docs/decisions.md (experts by role, logo credit, no prototype links).
+// Led by the final product; the pre-midterm exploration is intentionally left out (Keira, Dec 2026).
 import Section from '../../components/case/Section.astro';
 import Figure from '../../components/case/Figure.astro';
 import Gallery from '../../components/case/Gallery.astro';
+import Feature from '../../components/case/Feature.astro';
 import Quote from '../../components/case/Quote.astro';
 import Video from '../../components/case/Video.astro';
 
 import opening from '../../assets/projects/shark/mockups/mockup-07.webp';
+import inHand from '../../assets/projects/shark/mockups/mockup-01.webp';
+import cardPair from '../../assets/projects/shark/mockups/mockup-03.webp';
+import fan from '../../assets/projects/shark/mockups/mockup-04.webp';
+import lineup from '../../assets/projects/shark/mockups/mockup-05.webp';
+import flatlay from '../../assets/projects/shark/mockups/mockup-02.webp';
 import journey from '../../assets/projects/shark/research/user-journey.webp';
-import mvp3 from '../../assets/projects/shark/mvp/mvp-03.webp';
-import mvp4 from '../../assets/projects/shark/mvp/mvp-04.webp';
-import mvp5 from '../../assets/projects/shark/mvp/mvp-05.webp';
+import palette from '../../assets/projects/shark/research/color-palette.webp';
 import it1Step1 from '../../assets/projects/shark/wireframes-1/wireframe-02.webp';
 import it1Step2 from '../../assets/projects/shark/wireframes-1/wireframe-03.webp';
 import it1Step3 from '../../assets/projects/shark/wireframes-1/wireframe-04.webp';
 import it1Reflect from '../../assets/projects/shark/wireframes-1/wireframe-06.webp';
-import it2Onboarding from '../../assets/projects/shark/wireframes-2/wireframe-10.webp';
-import it2Home from '../../assets/projects/shark/wireframes-2/wireframe-01.webp';
-import it2Menu from '../../assets/projects/shark/wireframes-2/wireframe-08.webp';
-import it2Reflect from '../../assets/projects/shark/wireframes-2/wireframe-06.webp';
-import palette from '../../assets/projects/shark/research/color-palette.webp';
-import flatlay from '../../assets/projects/shark/mockups/mockup-02.webp';
 import onboarding from '../../assets/projects/shark/final/onboarding.webp';
 import creation from '../../assets/projects/shark/final/home-and-card-creation.webp';
 import prompts from '../../assets/projects/shark/final/coping-card-prompts.webp';
 import reflection from '../../assets/projects/shark/final/reflection.webp';
-import widget from '../../assets/projects/shark/final/home-screen-widget.webp';
 ---
 <Figure size="full" src={opening} class="cs-opening"
   alt="Primera pantalla de bienvenida de Shark, 'Keep moving forward, even in deep waters', en un móvil sobre agua oscura en movimiento." />
 
 <Section title="El reto" id="challenge">
-  <p>Empezar la universidad significa muchas situaciones sociales nuevas a la vez: conocer a compañeros, intervenir en clase, trabajar en grupo, presentar delante de otras personas. Para estudiantes con ansiedad social, estos momentos pueden sentirse mucho más grandes de lo que parecen.</p>
-  <p>El problema para el que acabé diseñando no es simplemente estar nerviosa o nervioso. La ansiedad puede provocar una sobrecarga cognitiva: en ese momento cuesta ordenar las ideas, recordar lo que querías decir o responder con naturalidad. Te quedas en blanco. Entonces se empiezan a evitar estas situaciones, la siguiente parece todavía más amenazante, y el aprendizaje y la participación se resienten.</p>
-  <p>Shark es mi respuesta a ese círculo: una herramienta que ayuda a preparar estrategias de afrontamiento propias antes de un momento académico estresante y a tenerlas a mano cuando hacen falta.</p>
-</Section>
-
-<Section title="Mi rol" id="role">
-  <p>Shark fue mi proyecto individual de fin de grado en Communication & Multimedia Design en NHL Stenden University of Applied Sciences. Llevé todo el proceso yo misma: la dirección de la investigación y la definición del problema, la investigación documental y las entrevistas, el análisis, la persona y el user journey, la exploración y el testeo de conceptos, los flujos UX y la interfaz en Figma, prototipos clicables creados con Claude Code y la identidad visual.</p>
-  <p>Dos expertos externos revisaron el planteamiento: una investigadora en psicología clínica especializada en ansiedad social y Terapia Cognitivo-Conductual (TCC), y un investigador del grupo de investigación Healthcare and Wellbeing de NHL Stenden. Convertir su feedback, y el de estudiantes y tutores, en decisiones de diseño fue responsabilidad mía.</p>
-</Section>
-
-<Section title="Investigación" id="research">
-  <p>Empecé con una pregunta amplia: <em>¿cómo podría ayudar a estudiantes universitarios de primer año a gestionar la ansiedad social en situaciones sociales académicas?</em></p>
-  <p>La investigación documental me dio la base teórica. El modelo cognitivo de Clark y Wells explica cómo la atención centrada en uno mismo y las "conductas de seguridad" mantienen la ansiedad social. La TCC aportó técnicas concretas, sobre todo las tarjetas de afrontamiento (guiones breves y personales escritos en un momento de calma para cuando la ansiedad aprieta) y los experimentos conductuales. Las intenciones de implementación, la autoeficacia y el modelo de comportamiento de Fogg me ayudaron a pensar cómo un hábito nuevo puede llegar a quedarse.</p>
-  <p>Después hice seis entrevistas semiestructuradas con estudiantes de primer año de distintas carreras: cinco conversaciones individuales y un pequeño grupo focal de tres personas. Les pregunté cómo vivieron el comienzo de la universidad, cómo se sentían antes, durante y después de las situaciones sociales, qué momentos les generaban más ansiedad y cómo la gestionaban.</p>
-  <p>En la evaluación intermedia, mis tutores fueron claros: la investigación era demasiado amplia y todavía no tenía un problema definido. En lugar de empezar de cero, volví a las seis entrevistas y las releí buscando patrones comunes en vez de problemas aislados. Ese fue el punto de inflexión del proyecto.</p>
-</Section>
-
-<Section title="Lo que descubrí" id="insights">
-  <ul class="cs-points">
-    <li><h3>Miedo a ser juzgado</h3><p>Les preocupaba cómo les veían los demás: no caer bien, decepcionar, parecer incompetentes.</p></li>
-    <li><h3>Sobrecarga cognitiva</h3><p>El patrón más constante. Quedarse en blanco, que no salgan las palabras, perder la claridad en el momento.</p></li>
-    <li><h3>Evitación</h3><p>Evitaban situaciones importantes para sus estudios, como preguntar en clase o contactar con la universidad.</p></li>
-  </ul>
-  <p>El segundo hallazgo fue el más importante, porque señalaba un momento concreto en el que un producto podía ayudar de verdad.</p>
+  <p>Intervenir en clase, trabajar en grupo, presentar: para estudiantes de primer año con ansiedad social, estos momentos pueden sentirse mucho más grandes de lo que parecen. En ese instante, la ansiedad provoca una sobrecarga cognitiva. Te quedas en blanco, no salen las palabras, y la siguiente situación parece todavía más amenazante, así que se empieza a evitar.</p>
+  <p>Shark ayuda a romper ese círculo. Cada estudiante prepara su propia tarjeta de afrontamiento antes de un momento académico estresante, la tiene a mano en la pantalla de inicio y después reflexiona sobre cómo fue de verdad.</p>
 </Section>
 
 <Quote cite="Un participante, describiendo un momento en clase">"Simplemente no tenía palabras en la boca."</Quote>
 
-<Figure size="wide" src={journey}
-  alt="User journey de la persona Alicia en cuatro fases, desde la tensión antes de hablar hasta la rumiación posterior, con sus pensamientos, emociones y puntos de dolor en notas adhesivas."
-  caption="El recorrido de Alicia: la tensión antes de hablar, el pánico justo antes, el bloqueo durante la interacción y la rumiación y evitación después." />
-
-<Section title="Definir el problema" id="problem">
-  <p>La investigación llevó a un problema mucho más preciso: los estudiantes de primer año con ansiedad social pueden sufrir una sobrecarga cognitiva en situaciones sociales académicas que les deja en blanco. Eso dificulta la participación y alimenta la evitación y el miedo a la siguiente interacción.</p>
-  <p>Para hacerlo tangible, creé a Alicia, una estudiante de primer año de 19 años, y mapeé su experiencia en cuatro fases. Ver el recorrido completo me mostró dónde estaban los puntos de dolor y dónde podía intervenir un diseño: antes de la situación y justo en el momento del bloqueo.</p>
+<Section title="Mi rol" id="role">
+  <p>Shark fue mi proyecto individual de fin de grado en NHL Stenden. Lo llevé de principio a fin: investigación, concepto, diseño UX y de interfaz en Figma, prototipos clicables creados con Claude Code, testeo e identidad visual. Una investigadora en psicología clínica especializada en ansiedad social y un investigador del grupo Healthcare and Wellbeing de NHL Stenden revisaron el planteamiento.</p>
 </Section>
 
-<Section title="Explorar conceptos" id="concepts">
-  <p>Mi primera idea había sido un diario digital para las semanas de inicio del curso. Con el problema ya definido, exploré tres direcciones nuevas: un cuadernillo físico con guiones personales, una herramienta digital con tarjetas de afrontamiento personalizadas y un objeto de grounding para sostener en los momentos de estrés.</p>
-  <p>Probé estas primeras ideas con tres estudiantes. El objeto de grounding fue el que más gustó de entrada, porque casi no exigía pensar. Pero los tres echaban en falta lo mismo: algo que les ayudara cuando de verdad se quedan en blanco. Una chuleta discreta.</p>
-  <p>Entonces la experta clínica cambió mi rumbo. Me explicó que una herramienta que solo sirve para calmarse puede convertirse en una conducta de seguridad: transmite que la situación es realmente peligrosa y que necesitas protección para superarla. La ansiedad social se reduce afrontando las situaciones, no evitando la incomodidad. Así que, en lugar de diseñar para la comodidad, basé Shark en la TCC: predecir lo que se teme que pase, entrar en la situación y comparar la predicción con lo que ocurrió de verdad.</p>
-  <p>Tras comentarlo con mi segundo supervisor, el concepto final pasó a ser una herramienta digital para preparar tarjetas de afrontamiento personales, siempre a mano como widget en la pantalla de inicio del móvil. También exploré una funda con texturas como complemento, pero el foco pasó a ser la experiencia de las tarjetas.</p>
-</Section>
+<Figure size="full" src={inHand}
+  alt="Una mano sujeta un móvil en una habitación oscura, con la pantalla de inicio de Shark y las tarjetas ordenadas por fecha y estado." />
 
-<Section title="Diseñar Shark" id="design">
-  <p>El nombre viene de la expresión "shark mentality", mentalidad de tiburón: seguir avanzando aunque la situación sea incómoda. Escribí una historia de seis palabras para contrastar cada decisión de diseño:</p>
+<Section title="Cómo funciona Shark" id="product">
+  <p>El nombre viene de la "shark mentality", mentalidad de tiburón: seguir avanzando aunque la situación sea incómoda. Cada pantalla se contrastó con una sola frase.</p>
 </Section>
 
 <Quote cite="En español: sigue avanzando, incluso en aguas profundas.">Keep moving forward, even in deep water.</Quote>
 
-<Section title="Tres pasos y una reflexión" id="flow">
-  <p>Shark se organiza en tres pasos:</p>
-  <ol>
-    <li><strong>Crear una tarjeta.</strong> Elegir el tipo de situación (una presentación, un trabajo en grupo, una clase) y cuándo ocurre.</li>
-    <li><strong>Check-in.</strong> Escribir lo que esperas y lo que temes, y valorar cuánta ansiedad crees que vas a sentir. Es la predicción del experimento conductual.</li>
-    <li><strong>Escribir la tarjeta.</strong> Completar tres frases del tipo si-entonces, como "Si me quedo en blanco, diré…". Las respuestas sugeridas ayudan cuando encontrar las palabras es justo lo difícil.</li>
-  </ol>
-  <p>Después, vuelven a la tarjeta y reflexionan: qué pasó de verdad comparado con lo que habían predicho. Con el tiempo, eso va sumando pruebas en contra de sus predicciones ansiosas.</p>
-  <p>Bocetaba pantallas de baja fidelidad en Figma y usaba Claude Code para convertirlas en una web app clicable, para poder testear la idea antes de dedicar tiempo al acabado visual.</p>
+<Feature step="Inicio" title="Una primera toma de contacto tranquila" src={onboarding}
+  alt="Tres pantallas finales de bienvenida que presentan Shark, cómo funciona y un adelanto de cómo podrían ser tus tarjetas.">
+  <p>Tres pantallas breves de bienvenida y una tarjeta de ejemplo explican la idea antes de escribir nada.</p>
+</Feature>
+
+<Feature step="Paso 1" title="Planificar el momento" src={creation}
+  alt="Pantallas finales: la pantalla de inicio vacía con una tarjeta de ejemplo, una tarjeta abierta y los pasos para elegir el evento y su hora.">
+  <p>Elegir el tipo de situación, como una presentación o un trabajo en grupo, y cuándo ocurre. Después, escribir lo que esperas y cuánta ansiedad crees que vas a sentir.</p>
+</Feature>
+
+<Feature step="Paso 2" title="Escribir la tarjeta" src={prompts}
+  alt="Pantallas finales con las tres frases si-entonces rellenándose, terminando con la confirmación de que la tarjeta está lista.">
+  <p>Tres frases si-entonces, como "Si me quedo en blanco, diré…". Las respuestas sugeridas ayudan cuando encontrar las palabras es justo lo difícil.</p>
+</Feature>
+
+<Feature step="Paso 3" title="Tenerla siempre a mano" src={fan} media="narrow"
+  alt="Las pantallas de tarjeta, creación y reflexión de Shark en abanico delante de un móvil con el widget de Shark en la pantalla de inicio.">
+  <p>La tarjeta vive como widget en la pantalla de inicio. No hay que acordarse de abrir una app: al desbloquear el móvil ya ves tu plan.</p>
+</Feature>
+
+<Feature step="Después" title="Reflexionar sobre lo que pasó" src={reflection} media="narrow"
+  alt="Pantalla final de reflexión: la predicción hecha antes del evento, si se cumplió y qué llevarte a una situación parecida.">
+  <p>Después del evento, la predicción original aparece junto a lo que ocurrió de verdad. Con el tiempo, eso suma pruebas en contra de los pensamientos ansiosos.</p>
+</Feature>
+
+<Figure size="wide" surface src={lineup}
+  alt="Cuatro pantallas de Shark flotando una junto a otra: la reflexión, una tarjeta abierta, el widget de la pantalla de inicio y las frases si-entonces." />
+
+<Section title="Por qué funciona así" id="why">
+  <p>Seis entrevistas con estudiantes de primer año mostraron un patrón más claro que ningún otro: quedarse en blanco bajo presión. Eso señalaba un momento concreto en el que un producto podía ayudar de verdad.</p>
+  <p>La experta clínica dio forma al núcleo del concepto. Una herramienta que solo sirve para calmarse puede convertirse en una conducta de seguridad, que confirma que la situación es peligrosa. Por eso Shark no ofrece consuelo: se basa en la Terapia Cognitivo-Conductual. Predecir lo que se teme, afrontar la situación y comparar.</p>
 </Section>
 
-<Gallery columns={3} images={[
-  { src: mvp3, alt: "Pantalla temprana: paso 1 de la preparación de la tarjeta, 'Si me quedo en blanco durante la situación, diré o haré', con un campo de texto grande." },
-  { src: mvp4, alt: "Pantalla temprana: paso de preparación para 'Si siento que entro en pánico'." },
-  { src: mvp5, alt: "Pantalla temprana: paso de preparación para 'Si alguien me pregunta algo que no sé responder', con un botón para guardar la tarjeta." },
-]} caption="Una versión temprana: una frase por pantalla." />
+<Figure size="wide" src={journey}
+  alt="User journey de la persona Alicia en cuatro fases, desde la tensión antes de hablar hasta la rumiación posterior, con sus pensamientos, emociones y puntos de dolor en notas adhesivas."
+  caption="El recorrido de Alicia, estudiante de primer año: la tensión, el pánico, el bloqueo y la rumiación posterior." />
 
-<Gallery columns={4} images={[
-  { src: it1Step1, alt: "Iteración 1, paso 1: elegir una categoría, nombrar la tarjeta y poner una fecha." },
-  { src: it1Step2, alt: "Iteración 1, paso 2: check-in con lo que crees que pasará y cuánta ansiedad sientes." },
-  { src: it1Step3, alt: "Iteración 1, paso 3: tres frases si-entonces con enlaces a respuestas sugeridas." },
-  { src: it1Reflect, alt: "Iteración 1, reflexión: lo que predijiste junto a lo que pasó de verdad." },
-]} caption="Iteración 1, la versión que testeé: los tres pasos y la reflexión." />
-
-<Section title="Testeo e iteración" id="testing">
-  <p>Hice tests de concepto individuales con cuatro estudiantes de primer año de NHL Stenden. El objetivo no era comprobar si la app funcionaba, sino si funcionaba la idea: ¿entendían lo de preparar una tarjeta con antelación?, ¿tenía sentido la reflexión?, ¿se veían usándola?</p>
+<Section title="Testeado con estudiantes" id="testing">
+  <p>Testeé un prototipo clicable con cuatro estudiantes de primer año de NHL Stenden, para saber si el concepto tenía sentido para ellos.</p>
   <div class="cs-results">
     <div><strong>6/7</strong><span>atractivo medio del concepto</span></div>
     <div><strong>5/7</strong><span>probabilidad media de usarlo</span></div>
   </div>
-  <p>Entendieron el concepto y valoraron los pasos de predicción y reflexión. Pero a tres de los cuatro les confundió el primer paso, porque no sabían qué nombre poner a la tarjeta. Las respuestas sugeridas necesitaban una señal visual más clara. Y a dos les preocupaba olvidarse de abrir la app justo cuando la necesitaran, lo que explica la diferencia entre las dos puntuaciones.</p>
-  <p>La iteración 2 se centró en reducir esa fricción:</p>
-  <ul>
-    <li>Tres pantallas breves de bienvenida y una tarjeta de ejemplo, para que la idea quede clara antes de empezar.</li>
-    <li>Sin nombres: las tarjetas se ordenan por fecha y se filtran por estado, así una tarjeta sin terminar te recuerda volver a reflexionar.</li>
-    <li>Deslizadores en lugar de números para la ansiedad, e iconos visibles para las respuestas sugeridas.</li>
-    <li>Siguiendo el modelo COM-B de cambio de comportamiento, la tarjeta vive como widget en la pantalla de inicio, así no hay que acordarse de abrir una app: desbloquear el móvil ya te lleva a ella.</li>
-  </ul>
-  <p>Envié esta iteración a la experta clínica para una segunda validación. Me señaló que la reflexión tenía que comparar de forma explícita la predicción original con lo que ocurrió, así que la rediseñé para poner las dos cosas una junto a otra.</p>
+  <p>Valoraron la predicción y la reflexión, pero tres de los cuatro se atascaron al poner nombre a la tarjeta, y a dos les preocupaba olvidarse de abrir la app. El diseño final elimina los nombres, ordena las tarjetas por fecha y estado, añade una bienvenida y lleva la tarjeta a la pantalla de inicio. Una segunda revisión con la experta clínica dio lugar a la reflexión con la predicción y el resultado uno junto a otro.</p>
 </Section>
 
 <Gallery columns={4} images={[
-  { src: it2Onboarding, alt: "Pantalla de bienvenida de la iteración 2 que explica que Shark te ayuda a escribir un guion para lo que viene." },
-  { src: it2Home, alt: "Pantalla de inicio de la iteración 2 con las tarjetas filtradas por estado y fecha." },
-  { src: it2Menu, alt: "Menú de tarjeta de la iteración 2 con opciones para fijarla, editarla o convertirla en widget." },
-  { src: it2Reflect, alt: "Pantalla de reflexión de la iteración 2 con la predicción original encima de los deslizadores de ansiedad." },
-]} caption="Iteración 2: bienvenida, tarjetas por estado, la opción de widget y la reflexión rediseñada." />
+  { src: it1Step1, alt: "Versión testeada, paso 1: elegir una categoría, nombrar la tarjeta y poner una fecha." },
+  { src: it1Step2, alt: "Versión testeada, paso 2: check-in con lo que crees que pasará y cuánta ansiedad sientes." },
+  { src: it1Step3, alt: "Versión testeada, paso 3: tres frases si-entonces con enlaces a respuestas sugeridas." },
+  { src: it1Reflect, alt: "Versión testeada, reflexión: lo que predijiste junto a lo que pasó de verdad." },
+]} caption="La versión que testeé, antes de los cambios finales." />
 
 <Section title="Identidad visual" id="identity">
-  <p>Quería que Shark se sintiera como un espacio tranquilo y sin juicios, en el que, antes de leer una palabra, notes que nadie te mete prisa ni te pide que actúes. El verde es el color de la concienciación sobre salud mental y el azul suele transmitir calma, así que construí la paleta con tonos del océano visto desde arriba, reservando un tono arcilla cálido para los momentos más emocionales y personales.</p>
-  <p>Probé las paletas preguntando a estudiantes a mi alrededor qué les transmitían, sin darles contexto. El menta vibrante que tanto me gustaba hacía que pareciera una empresa tecnológica, y además no pasaba las pruebas de contraste como color de marca. Así que Dusk Teal pasó a ser el color principal y el menta quedó como acento. Gohan, redondeada pero firme, para el nombre y los titulares, e Inter Tight para que la interfaz se lea con facilidad.</p>
-  <p>El logo lo diseñó Lucia Reinecke a partir de mi brief: el nombre en Gohan con una aleta que avanza, como la historia de seis palabras.</p>
+  <p>Shark tenía que sentirse como un espacio tranquilo y sin juicios. La paleta sale del océano visto desde arriba, con Dusk Teal como color principal y un tono arcilla cálido reservado para los momentos personales. La probé con estudiantes a mi alrededor: el menta vibrante que primero me encantó parecía de empresa tecnológica y no pasaba las pruebas de contraste, así que quedó como acento. Gohan para el nombre y los titulares, Inter Tight para que la interfaz se lea con facilidad.</p>
+  <p>El logo lo diseñó Lucia Reinecke a partir de mi brief: el nombre con una aleta que avanza.</p>
 </Section>
 
 <Figure size="text" src={palette}
@@ -142,32 +113,13 @@ import widget from '../../assets/projects/shark/final/home-screen-widget.webp';
 <Figure size="wide" src={flatlay}
   alt="Varios móviles sobre fondo menta con las pantallas de creación de tarjeta, check-in, tarjeta de afrontamiento y reflexión de Shark." />
 
-<Section title="El diseño final" id="solution">
-  <p>El resultado es un concepto de producto de alta fidelidad, respaldado por la investigación y dos rondas de prototipos: la identidad de Shark, la estructura para crear y gestionar tarjetas, el flujo de creación en tres pasos con frases si-entonces, el check-in de predicción, la reflexión basada en experimentos conductuales y el widget de la pantalla de inicio.</p>
-  <p>Shark llegó a la fase de prototipo interactivo desarrollado y testeado. No es una app lanzada.</p>
-</Section>
-
-<Figure size="wide" surface src={onboarding}
-  alt="Tres pantallas finales de bienvenida que presentan Shark, cómo funciona y un adelanto de cómo podrían ser tus tarjetas." caption="Bienvenida." />
-
-<Figure size="wide" surface src={creation}
-  alt="Pantallas finales: la pantalla de inicio vacía con una tarjeta de ejemplo, una tarjeta abierta y los pasos para elegir un evento y su hora." caption="De la pantalla de inicio a crear una tarjeta." />
-
-<Figure size="wide" surface src={prompts}
-  alt="Pantallas finales de las tres frases si-entonces rellenándose, terminando con la confirmación de que la tarjeta está lista." caption="Escribir la tarjeta, con respuestas sugeridas." />
-
-<Gallery columns={2} size="text" images={[
-  { src: reflection, alt: "Pantalla final de reflexión: la predicción hecha antes del evento, si se cumplió y qué llevarse a una situación parecida." },
-  { src: widget, alt: "Pantalla de inicio de un móvil con el widget de Shark mostrando una tarjeta: si siento pánico, respira y busca una cara conocida." },
-]} caption="La reflexión después del evento y la tarjeta como widget en la pantalla de inicio." />
+<Figure size="wide" surface src={cardPair}
+  alt="Dos móviles: una tarjeta abierta para una presentación con tres respuestas si-entonces y, detrás, la pantalla de inicio con todas las tarjetas." />
 
 <Video src="/media/shark/shark-film.mp4" poster="/media/shark/shark-film-poster.webp" label="Un vídeo corto que recorre la app Shark"
   caption="Un recorrido de 56 segundos por Shark." />
 
-<Section title="Lo que aprendí" id="learning">
-  <p>Shark me enseñó a acotar un problema antes de saltar a las soluciones. Al principio quería ayudar a estudiantes con ansiedad en general, y eso hizo que la investigación fuera demasiado amplia y el rumbo poco claro. Releer las entrevistas buscando patrones, en lugar de intentar validar mi primera idea, fue lo que le dio foco al proyecto. Investigar no es solo recopilar información; es interpretarla hasta encontrar el problema que merece la pena resolver.</p>
-  <p>También me enseñó la responsabilidad de diseñar para la salud mental. Algo que reconforta no tiene por qué ser bueno a largo plazo, y trabajar con expertos cuestionó mis suposiciones justo donde hacía falta.</p>
-  <p>Y aprendí a testear antes de pulir. Los prototipos rápidos con Figma y Claude Code me permitieron detectar problemas de usabilidad pronto e iterar más rápido.</p>
-  <p>Si continuara, el siguiente paso sería el test que me recomendó un investigador de NHL Stenden: una presentación simulada en la que los estudiantes reciben tarjetas de antemano, para ver si de verdad recurren a ellas cuando la ansiedad aprieta. Cuatro participantes en un entorno tranquilo me dieron una dirección, no una prueba. Después, Shark encajaría mejor ofrecida a través de los servicios de apoyo al estudiante de la universidad que como una app que la gente encuentra por su cuenta.</p>
-  <p>Sobre todo, este proyecto me dio más seguridad para llevar un proceso de diseño completo, de la investigación a la validación, y me confirmó cuánto disfruto el trabajo donde se encuentran el UX, la psicología y el cambio de comportamiento.</p>
+<Section title="En qué punto está" id="next">
+  <p>Shark es un prototipo interactivo desarrollado y testeado, no una app lanzada. Cuatro participantes en un entorno tranquilo me dieron una dirección, no una prueba. El siguiente paso sería una presentación simulada en la que los estudiantes reciban tarjetas con antelación, para ver si recurren a ellas cuando la ansiedad aprieta. Shark encajaría mejor ofrecida a través de los servicios de apoyo al estudiante de la universidad.</p>
+  <p>El proyecto me enseñó a acotar un problema antes de diseñar, la responsabilidad de diseñar para la salud mental y a testear antes de pulir. También me confirmó cuánto disfruto el trabajo donde se cruzan UX, psicología y cambio de comportamiento.</p>
 </Section>
