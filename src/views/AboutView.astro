@@ -1,46 +1,108 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import BackHome from '../components/BackHome.astro';
-import Placeholder from '../components/Placeholder.astro';
+import Globe from '../components/Globe.astro';
+import portrait from '../assets/about/portrait.webp';
 import { site } from '../data/site';
 import { useTranslations, type Lang } from '../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
-// Location notes come from Keira's own answers in docs/decisions.md. Drafts, to be reviewed.
-const places = {
-  en: [
-    { city: 'Madrid', note: "Where I'm doing my Master's in User Experience at UDIT, and my home base." },
-    { city: 'Leeuwarden', note: 'Where I studied my BSc in Communication & Multimedia Design at NHL Stenden.' },
-    { city: 'Copenhagen', note: 'My Erasmus exchange: a minor in Digital Product Development at EK.' },
-    { city: 'Amsterdam', note: 'My internship as a Visual Designer at KLM Engineering & Maintenance.' },
-  ],
-  es: [
-    { city: 'Madrid', note: 'Donde curso el Máster en Experiencia de Usuario en UDIT, y mi base.' },
-    { city: 'Leeuwarden', note: 'Donde estudié el grado en Communication & Multimedia Design en NHL Stenden.' },
-    { city: 'Copenhague', note: 'Mi Erasmus: un minor en Digital Product Development en EK.' },
-    { city: 'Ámsterdam', note: 'Mis prácticas como Visual Designer en KLM Engineering & Maintenance.' },
-  ],
+// Introduction drafted from docs/about-me.md; place notes from docs/decisions.md. Drafts for Keira to review.
+const copy = {
+  en: {
+    lead: "I'm Keira, a UX/UI designer at the start of my career, based in Madrid.",
+    body: [
+      "I studied Communication & Multimedia Design at NHL Stenden in the Netherlands, and I'm now doing a Master's in User Experience for the Design of Digital Products and Services at UDIT.",
+      "Before focusing on UX, I worked in visual design and communication: as a Visual Designer Intern at KLM Engineering & Maintenance, and as a Social Media Content Creator at NHL Stenden. Those roles weren't UX jobs, but they taught me to understand an audience and to make information clearer and easier to use.",
+      "What I enjoy most is understanding people, asking questions and turning what I learn into digital experiences that are clear and useful. I'm looking to grow as a Junior UX/UI Designer in a collaborative team, and in the longer term towards product design.",
+    ],
+    portraitAlt: 'Keira de Freitas, smiling, in a studio portrait.',
+    placesIntro: "Spain, the Netherlands and Denmark: studying and working across them taught me to adapt quickly and to work with people who think differently.",
+    globeLabel: 'Globe of Europe marking Madrid, Leeuwarden, Amsterdam and Copenhagen.',
+    globeHint: 'Drag to turn the globe.',
+    places: [
+      { key: 'madrid', city: 'Madrid', note: "Where I'm doing my Master's in User Experience at UDIT, and my home base." },
+      { key: 'leeuwarden', city: 'Leeuwarden', note: 'Where I studied my BSc in Communication & Multimedia Design at NHL Stenden.' },
+      { key: 'amsterdam', city: 'Amsterdam', note: 'My internship at KLM Engineering & Maintenance, as a Visual Designer Intern.' },
+      { key: 'copenhagen', city: 'Copenhagen', note: 'My Erasmus exchange: a minor in Digital Product Development at EK.' },
+    ],
+  },
+  es: {
+    lead: 'Soy Keira, diseñadora UX/UI al inicio de mi carrera, con base en Madrid.',
+    body: [
+      'Estudié Communication & Multimedia Design en NHL Stenden, en los Países Bajos, y ahora curso el Máster en Experiencia de Usuario para el Diseño de Productos y Servicios Digitales en UDIT.',
+      'Antes de centrarme en UX, trabajé en diseño visual y comunicación: como Visual Designer Intern en KLM Engineering & Maintenance y como Social Media Content Creator en NHL Stenden. No eran puestos de UX, pero me enseñaron a entender a un público y a hacer la información más clara y fácil de usar.',
+      'Lo que más disfruto es entender a las personas, hacer preguntas y convertir lo que aprendo en experiencias digitales claras y útiles. Busco crecer como Junior UX/UI Designer en un equipo colaborativo y, a largo plazo, hacia el diseño de producto.',
+    ],
+    portraitAlt: 'Keira de Freitas, sonriendo, en un retrato de estudio.',
+    placesIntro: 'España, los Países Bajos y Dinamarca: estudiar y trabajar entre ellos me enseñó a adaptarme rápido y a trabajar con personas que piensan de forma distinta.',
+    globeLabel: 'Globo de Europa que marca Madrid, Leeuwarden, Ámsterdam y Copenhague.',
+    globeHint: 'Arrastra para girar el globo.',
+    places: [
+      { key: 'madrid', city: 'Madrid', note: 'Donde curso el Máster en Experiencia de Usuario en UDIT, y mi base.' },
+      { key: 'leeuwarden', city: 'Leeuwarden', note: 'Donde estudié el grado en Communication & Multimedia Design en NHL Stenden.' },
+      { key: 'amsterdam', city: 'Ámsterdam', note: 'Mis prácticas en KLM Engineering & Maintenance, como Visual Designer Intern.' },
+      { key: 'copenhagen', city: 'Copenhague', note: 'Mi Erasmus: un minor en Digital Product Development en EK.' },
+    ],
+  },
 }[lang];
 ---
 <Base title={t('about.title')}>
   <BackHome lang={lang} />
-  <section class="about-intro">
-    <Placeholder label="Portrait (studio photo, web version in stage 4)" tall />
-    <div>
-      <h1>{t('about.title')}</h1>
-      <p class="placeholder-text">[Short personal introduction: drafted from about-me.md in stage 9]</p>
-      <a class="button button-secondary" href={site.cv} download>{t('about.cv')}</a>
-    </div>
-  </section>
+  <div class="about container">
+    <section class="about-intro" aria-labelledby="about-title">
+      <div class="about-portrait">
+        <Image src={portrait} alt={copy.portraitAlt} widths={[400, 640, 960, 1280]} sizes="(max-width: 860px) 80vw, 36vw" loading="eager" />
+      </div>
+      <div class="about-text">
+        <h1 id="about-title">{t('about.title')}</h1>
+        <p class="about-lead">{copy.lead}</p>
+        {copy.body.map((p) => <p>{p}</p>)}
+        <a class="button button-primary about-cv" href={site.cv} download>{t('about.cv')}</a>
+      </div>
+    </section>
 
-  <section class="journey" aria-labelledby="journey-title">
-    <h2 id="journey-title">{t('about.places')}</h2>
-    <Placeholder label="Interactive globe, prototyped in stage 9" />
-    <!-- The same information as the globe, always available without interaction. -->
-    <ul class="places">
-      {places.map((p) => <li><strong>{p.city}</strong> <span class="placeholder-text">[draft]</span> {p.note}</li>)}
-    </ul>
-  </section>
+    <section class="about-places" aria-labelledby="places-title">
+      <div class="about-places-head">
+        <h2 id="places-title">{t('about.places')}</h2>
+        <p>{copy.placesIntro}</p>
+      </div>
+      <Globe items={copy.places} label={copy.globeLabel} hint={copy.globeHint} />
+    </section>
+  </div>
 </Base>
+
+<style>
+  .about { padding-block: clamp(32px, 4.5vw, 72px) var(--space-section); display: grid; gap: var(--space-section); }
+
+  .about-intro { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--space-xl); align-items: start; }
+  .about-portrait { grid-column: 1 / span 5; position: relative; }
+  /* A fine gold frame, offset behind the photo: one crafted detail, nothing more. */
+  .about-portrait::before {
+    content: ''; position: absolute; inset: 0; transform: translate(14px, 14px);
+    border: 1px solid color-mix(in srgb, var(--color-gold) 70%, transparent); pointer-events: none;
+  }
+  .about-portrait img { position: relative; display: block; width: 100%; height: auto; }
+  .about-text { grid-column: 7 / span 6; display: grid; gap: var(--space-s); align-content: start; padding-top: var(--space-xs); }
+  .about-text h1 { font-size: var(--text-display); margin: 0 0 var(--space-xs); }
+  .about-lead { font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem); line-height: 1.45; max-width: 30ch; }
+  .about-text p:not(.about-lead) { max-width: var(--measure); }
+  .about-cv { justify-self: start; margin-top: var(--space-s); }
+
+  .about-places { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--space-l); align-items: center; }
+  .about-places-head { grid-column: 1 / span 4; display: grid; gap: var(--space-s); align-self: center; }
+  .about-places-head h2 { font-size: var(--text-h2); }
+  .about-places-head p { max-width: 34ch; }
+  .about-places :global(.globe-block) { grid-column: 5 / -1; }
+
+  @media (max-width: 1024px) {
+    .about-places-head, .about-places :global(.globe-block) { grid-column: 1 / -1; }
+  }
+  @media (max-width: 860px) {
+    .about-portrait { grid-column: 1 / span 10; max-width: 420px; }
+    .about-text { grid-column: 1 / -1; }
+  }
+</style>

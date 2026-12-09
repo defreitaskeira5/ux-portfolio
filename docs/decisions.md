@@ -157,3 +157,10 @@ Written product-first, like Shark, with Light a Star as the focus and the wider 
 - Work, About and Contact have a "Back to Home" link at the top left, under the header.
 - Wording (Keira, 9 December 2026): call the UX partner "my teammate", not "my colleague", since both were students on a school project. Spanish: "mi compañera de equipo" on first mention, then "mi compañera".
 - TroostOnline opening mockup sits on light blue (#cfdeec), chosen by Keira. It is outside the site palette and used for this mockup only. Removed the "involve children earlier" line from the reflection at her request (it came from projects-and-case-studies.md, but she does not want it).
+
+## Stage 9: About page (9 December 2026)
+
+- Layout: portrait left with a fine offset gold frame, introduction right, primary "Download CV" button. Then "Places that shaped me": a short line, the globe, and the list of four places.
+- Introduction drafted from about-me.md, using the CV job titles (Visual Designer Intern at KLM Engineering & Maintenance; Social Media Content Creator at NHL Stenden). Draft for Keira to review, in English and Spanish.
+- Globe (prototype for Keira's approval): drawn with d3-geo and the world-atlas 110m land outline, no 3D engine (about 15 KB of code plus 55 KB of map data, About page only). A still globe is drawn at build time, so it shows without JavaScript. It sways slowly around Europe, can be dragged, shows a note on hover or tap, and turns to a place when it is chosen in the list. No automatic motion when reduced motion is on (system setting or the site's toggle). The list beside it is always visible and is the keyboard and screen-reader route.
+- New dependencies: d3-geo, topojson-client, world-atlas (plus their type definitions for development).
