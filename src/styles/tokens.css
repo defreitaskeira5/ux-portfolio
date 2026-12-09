@@ -1,0 +1,77 @@
+/*
+  Design tokens: Warm Editorial Luxury & Crafted Detail.
+  Source of truth: docs/design-direction.md and docs/decisions.md.
+  Change a value here and it changes everywhere.
+*/
+
+:root {
+  /* Colour. Contrast ratios are against --color-cream. */
+  --color-cream: #faf7f2;      /* page background */
+  --color-alabaster: #f3efe8;  /* raised surfaces, tonal separation */
+  --color-ink: #231b1e;        /* body text, 15.8:1 */
+  --color-burgundy: #591627;   /* protagonist: display headings, primary actions, 12.5:1 */
+  --color-burgundy-deep: #641b2e; /* burgundy hover and active */
+  --color-plum: #5b2a63;       /* personal accent: labels, active states, 10.1:1 */
+  --color-plum-soft: #6e3577;  /* plum hover and active, 8.1:1 */
+  --color-gold: #c49a45;       /* fine non-text details only, 2.4:1: never for text on cream */
+  --color-taupe: #5e5356;      /* captions and metadata, 6.9:1 */
+  --color-overlay: rgb(35 27 30 / 0.74); /* project tile overlay (ink) */
+
+  /* Type families. The review page can swap the pairing. */
+  --font-serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --serif-scale: 1; /* optical correction for serifs with a small x-height */
+
+  /* Type scale: fluid between small phones and wide desktops. */
+  --text-label: 0.8125rem;                                   /* 13px */
+  --text-small: 0.9375rem;                                   /* 15px */
+  --text-body: clamp(1.0625rem, 1rem + 0.25vw, 1.125rem);    /* 17 to 18px */
+  --text-lead: clamp(1.1875rem, 1.05rem + 0.55vw, 1.375rem);
+  --text-h3: clamp(1.25rem, 1.12rem + 0.5vw, 1.5rem);        /* sans subsection titles */
+  --text-h2: calc(clamp(2rem, 1.5rem + 2vw, 3rem) * var(--serif-scale));
+  --text-h1: calc(clamp(2.75rem, 1.9rem + 3.6vw, 4.75rem) * var(--serif-scale));
+  --text-display: calc(clamp(3.25rem, 2rem + 5.4vw, 6rem) * var(--serif-scale));
+
+  --leading-body: 1.6;
+  --leading-display: 1.1;
+  --measure: 60ch; /* about 70 to 75 characters in Plus Jakarta Sans */
+
+  /* Layout: 12 columns on desktop, 8 on tablet, 1 on mobile. */
+  --page-margin: clamp(20px, 7vw, 120px);
+  --gutter: clamp(20px, 2.2vw, 32px);
+  --content-max: 1440px;
+
+  /* Spacing */
+  --space-3xs: 4px;
+  --space-2xs: 8px;
+  --space-xs: 12px;
+  --space-s: 16px;
+  --space-m: 24px;
+  --space-l: 40px;
+  --space-xl: 64px;
+  --space-2xl: 96px;
+  --space-section: clamp(80px, 10vw, 160px);
+
+  /* Architectural geometry */
+  --chamfer: 10px;   /* cut corner of primary buttons, the Madrid tile nod */
+  --radius: 0;       /* everything else stays sharp */
+
+  /* Motion: unhurried, like a theatre curtain opening. */
+  --ease-curtain: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-quick: 200ms;
+  --duration: 450ms;
+  --duration-slow: 600ms;
+  --reveal-distance: 16px;
+
+  /* Elevation: soft, natural, warm-tinted shadows for tiles on stone. */
+  --shadow-tile: 0 1px 2px rgb(35 27 30 / 0.06), 0 12px 32px -12px rgb(35 27 30 / 0.22);
+}
+
+/* Motion off: the visitor's system setting or the site's own toggle. */
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration-quick: 0ms; --duration: 0ms; --duration-slow: 0ms; --reveal-distance: 0px; }
+}
+:root[data-motion='reduced'] {
+  --duration-quick: 0ms; --duration: 0ms; --duration-slow: 0ms; --reveal-distance: 0px;
+}

@@ -110,3 +110,9 @@ Installed in `.claude/skills/` and ranked in `CLAUDE.md`: Keira's documents, the
 - An EN | ES toggle sits in the top navigation on every page and switches to the same page in the other language.
 - English stays the default for visitors and for the docs in `docs/`.
 - Visual note (Keira): the EN | ES switch is smaller than the main menu links and sits clearly apart from them, so it reads as a separate control.
+
+## Stage 5: design system (9 December 2026)
+
+- The visual world is pinned by `docs/design-direction.md`, so Impeccable's direction roll was not used. Its detector flags the cream background and the italic serif headline as common patterns; both are kept because Keira's brief asks for them.
+- Tokens live in `src/styles/tokens.css`, base styles in `src/styles/base.css`, shared components in `src/styles/components.css`. Fonts are self-hosted.
+- Review page: `/design-system` (not linked, not indexed). Open choices: font pairing, cut-corner size, tile corners.

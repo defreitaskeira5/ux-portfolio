@@ -27,9 +27,18 @@ for dp, _, files in os.walk('.'):
         fp = os.path.join(dp, f)
         depth = 0 if dp == '.' else os.path.relpath(dp, '.').count(os.sep) + 1
         s = open(fp).read()
+        up = '../' * depth
         s = re.sub(r'<link rel="stylesheet" href="[^"]*_astro/([^"]+\.css)">', lambda m: f'<style>{css[m.group(1)]}</style>', s)
-        s = re.sub(r'(href|src)="(/[^"]*)"', lambda m: f'{m.group(1)}="{"../" * depth}{target(m.group(2))}"', s)
+        s = re.sub(r'(href|src)="(/[^"]*)"', lambda m: f'{m.group(1)}="{up}{target(m.group(2))}"', s)
+        s = re.sub(r'srcset="([^"]*)"', lambda m: 'srcset="' + re.sub(r'(^|, ?)/', lambda n: n.group(1) + up, m.group(1)) + '"', s)
+        s = re.sub(r'url\((["\']?)/(_astro/[^)"\']+)\1\)', lambda m: f'url({m.group(1)}{up}{m.group(2)}{m.group(1)})', s)
         s = s.replace('</title>', '</title><meta name="claude:search" content="Work-in-progress preview of a bilingual English and Spanish UX/UI designer portfolio website: home, work overview, case studies, about and contact.">', 1)
         open(fp, 'w').write(s)
-shutil.rmtree('_astro', ignore_errors=True)
+for f in glob.glob('_astro/*.css') + glob.glob('_astro/*.woff'): os.remove(f)
+# Preview hosts reserve names starting with "_", so the asset folder is renamed.
+if os.path.isdir('_astro'): os.rename('_astro', 'astro')
+for dp, _, files in os.walk('.'):
+    for f in files:
+        if f.endswith('.html'):
+            fp = os.path.join(dp, f); s = open(fp).read().replace('_astro/', 'astro/'); open(fp, 'w').write(s)
 print('preview ready:', sorted(glob.glob('**/*.html', recursive=True)))

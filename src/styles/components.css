@@ -1,0 +1,135 @@
+/* Reusable pieces. Each one follows docs/design-direction.md section 8. */
+
+/* Page frame: wide outer margins, content centred. */
+.container {
+  width: 100%;
+  max-width: calc(var(--content-max) + 2 * var(--page-margin));
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+}
+.section { padding-block: var(--space-section); }
+.surface { background: var(--color-alabaster); }
+
+/* 12 columns on desktop, 8 on tablet, 1 on mobile. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+@media (max-width: 1024px) { .grid { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .grid { grid-template-columns: minmax(0, 1fr); } .grid > * { grid-column: 1 / -1 !important; } }
+
+/* Buttons
+   Primary: burgundy with architectural cut corners, plum on hover.
+   The colour sits on a pseudo-element so the cut corners never clip the focus ring. */
+.button {
+  --button-bg: transparent;
+  --button-fg: var(--color-burgundy);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-height: 48px;
+  padding: 0.75em 1.6em;
+  font: 600 var(--text-small) / 1.2 var(--font-sans);
+  color: var(--button-fg);
+  text-decoration: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: color var(--duration-quick) var(--ease-out);
+}
+.button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--button-bg);
+  transition: background-color var(--duration) var(--ease-curtain);
+}
+.button:hover { color: var(--button-fg); }
+
+.button-primary { --button-bg: var(--color-burgundy); --button-fg: var(--color-cream); }
+.button-primary::before {
+  clip-path: polygon(
+    var(--chamfer) 0, calc(100% - var(--chamfer)) 0, 100% var(--chamfer),
+    100% calc(100% - var(--chamfer)), calc(100% - var(--chamfer)) 100%,
+    var(--chamfer) 100%, 0 calc(100% - var(--chamfer)), 0 var(--chamfer)
+  );
+}
+.button-primary:hover, .button-primary:active { --button-bg: var(--color-plum); }
+
+/* Secondary: flat, straight edges, outlined. */
+.button-secondary { --button-fg: var(--color-burgundy); }
+.button-secondary::before { box-shadow: inset 0 0 0 1.5px currentColor; }
+.button-secondary:hover { --button-bg: var(--color-alabaster); --button-fg: var(--color-plum); }
+
+.button .arrow { transition: transform var(--duration) var(--ease-out); }
+.button:hover .arrow { transform: translateX(3px); }
+
+/* Discipline labels: small text in plum, normal tracking, not pills (docs/decisions.md). */
+.labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.5em;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-label);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--color-plum);
+}
+.labels li + li::before { content: '·'; margin-inline-end: 0.5em; color: var(--color-taupe); }
+
+/* Quiet text link with an arrow, for "Read more". */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 44px;
+  font-size: var(--text-small);
+  font-weight: 500;
+}
+
+/* Project tile: the "Madrid tile". Image leads, name always visible below,
+   dark overlay with discipline and year on hover or keyboard focus. */
+.tile { display: grid; gap: var(--space-s); }
+.tile-media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--color-alabaster);
+  box-shadow: var(--shadow-tile);
+}
+.tile-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+.tile-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--space-3xs);
+  padding: clamp(var(--space-s), 3vw, var(--space-l));
+  background: var(--color-overlay);
+  color: var(--color-cream);
+  font-size: var(--text-small);
+  opacity: 0;
+  transition: opacity var(--duration) var(--ease-curtain);
+}
+.tile-overlay .meta { font-weight: 500; }
+@media (hover: hover) {
+  .tile:hover .tile-overlay, .tile:focus-within .tile-overlay { opacity: 1; }
+  .tile:hover .tile-media img { transform: scale(1.02); }
+}
+/* Touch screens: the overlay shows when the tile reaches the middle of the screen (set by script). */
+@media (hover: none) { .tile.in-view .tile-overlay { opacity: 1; } }
+.tile-title { font-size: var(--text-h3); }
+.tile-title a { color: var(--color-ink); text-decoration: none; }
+.tile-title a:hover { color: var(--color-burgundy); }
+.tile-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-2xs) var(--space-m); }

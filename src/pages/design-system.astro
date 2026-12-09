@@ -1,0 +1,294 @@
+---
+// Stage 5: review page for the design system. Not linked from the site, not indexed.
+import { Image } from 'astro:assets';
+import SystemLayout from '../layouts/SystemLayout.astro';
+import sharkCover from '../assets/projects/shark/mockups/mockup-06.webp';
+import troostCover from '../assets/projects/troostonline/design/light-a-star-01.webp';
+
+const colours = [
+  { name: 'Warm cream', token: '--color-cream', hex: '#FAF7F2', role: 'Page background', contrast: 'Base' },
+  { name: 'Alabaster', token: '--color-alabaster', hex: '#F3EFE8', role: 'Raised surfaces and quiet separation', contrast: 'Surface' },
+  { name: 'Espresso ink', token: '--color-ink', hex: '#231B1E', role: 'Body text', contrast: '15.8 : 1' },
+  { name: 'Velvet burgundy', token: '--color-burgundy', hex: '#591627', role: 'Display headings, primary buttons, links', contrast: '12.5 : 1' },
+  { name: 'Burgundy deep', token: '--color-burgundy-deep', hex: '#641B2E', role: 'Burgundy hover and active', contrast: '11.3 : 1' },
+  { name: 'Plum', token: '--color-plum', hex: '#5B2A63', role: 'Labels, active states, focus ring', contrast: '10.1 : 1' },
+  { name: 'Plum soft', token: '--color-plum-soft', hex: '#6E3577', role: 'Plum hover and active', contrast: '8.1 : 1' },
+  { name: 'Warm taupe', token: '--color-taupe', hex: '#5E5356', role: 'Captions and metadata', contrast: '6.9 : 1' },
+  { name: 'Champagne gold', token: '--color-gold', hex: '#C49A45', role: 'Fine details only, never text on cream', contrast: '2.4 : 1, decorative' },
+];
+---
+<SystemLayout title="Design system">
+  <header class="container section ds-intro">
+    <h1 class="display">Design <em>system</em></h1>
+    <p class="lead">Every colour, font, button and detail of the portfolio, in one place, before any real page uses them. Everything here comes from your design direction. Where your documents left a choice open, both options are shown side by side.</p>
+
+    <div class="pairing">
+      <p class="caption" id="pairing-label">Font pairing to compare:</p>
+      <div class="pairing-options" role="group" aria-labelledby="pairing-label">
+      <button type="button" class="pairing-option" data-pairing="a" aria-pressed="true">
+        <span class="pairing-name">A · Instrument Serif + Plus Jakarta Sans</span>
+      </button>
+      <button type="button" class="pairing-option" data-pairing="b" aria-pressed="false">
+        <span class="pairing-name">B · Cormorant Garamond + DM Sans</span>
+      </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="container section" aria-labelledby="type-title">
+    <h2 id="type-title">Typography</h2>
+    <div class="specimen">
+      <p class="display" data-reveal>I'm Keira, a UX/UI Designer interested in creating <em>meaningful</em> digital experiences.</p>
+      <div class="specimen-grid">
+        <div>
+          <p class="caption">Page title · serif</p>
+          <p class="h1-sample">Shark</p>
+        </div>
+        <div>
+          <p class="caption">Section title · serif</p>
+          <p class="h2-sample">Research and discovery</p>
+        </div>
+        <div>
+          <p class="caption">Subsection title · sans, semibold</p>
+          <p class="h3-sample">Cognitive overload</p>
+        </div>
+      </div>
+      <div class="body-sample">
+        <p class="caption">Body · 17 to 18px, line height 1.6, about 70 characters per line</p>
+        <p>Participants described situations where their minds went blank, words would not come out and their ability to think clearly disappeared. This became the most important insight, because it identified a specific moment where the product could intervene.</p>
+        <p class="caption">Caption · taupe · Final concept screens, February to June 2026</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section surface" aria-labelledby="colour-title">
+    <div class="container">
+      <h2 id="colour-title">Colour</h2>
+      <p class="lead">Cream does most of the work. Burgundy leads, plum is the personal accent, gold only ever appears as a fine detail. Numbers show contrast against cream; 4.5 : 1 is the accessibility minimum for text.</p>
+      <ul class="swatches">
+        {colours.map((c) => (
+          <li class="swatch">
+            <span class="chip" style={`background:${c.hex}`}></span>
+            <span class="swatch-name">{c.name}</span>
+            <span class="caption">{c.hex} · {c.contrast}</span>
+            <span class="caption">{c.role}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="actions-title">
+    <h2 id="actions-title">Buttons and links</h2>
+    <div class="actions-grid">
+      <div class="action-demo">
+        <p class="caption">Primary · cut corners, burgundy, plum on hover</p>
+        <a class="button button-primary" href="#actions-title">Check out my work <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <div class="action-demo">
+        <p class="caption">Secondary · flat, straight edges</p>
+        <a class="button button-secondary" href="#actions-title">Download CV</a>
+      </div>
+      <div class="action-demo">
+        <p class="caption">Text link · for "Read more"</p>
+        <a class="text-link" href="#actions-title">Read more <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="action-demo">
+        <p class="caption">Link inside text</p>
+        <p>Read the <a href="#actions-title">Shark case study</a> to see the full process.</p>
+      </div>
+    </div>
+
+    <h3 class="sub">Cut-corner size to choose</h3>
+    <p class="caption">Your direction leaves the corner sharpness open. Three sizes of the same button:</p>
+    <div class="chamfer-row">
+      <div><a class="button button-primary" style="--chamfer: 6px" href="#actions-title">Subtle · 6px</a></div>
+      <div><a class="button button-primary" style="--chamfer: 10px" href="#actions-title">Medium · 10px</a></div>
+      <div><a class="button button-primary" style="--chamfer: 14px" href="#actions-title">Strong · 14px</a></div>
+    </div>
+  </section>
+
+  <section class="section surface" aria-labelledby="tiles-title">
+    <div class="container">
+      <h2 id="tiles-title">Project tiles</h2>
+      <p class="lead">The image leads. The name stays visible below it, the discipline labels sit in plum, and hovering (or tabbing with a keyboard) brings in the dark overlay with discipline and year. On phones the overlay appears as the tile reaches the middle of the screen.</p>
+      <div class="tiles-demo">
+        <article class="tile">
+          <a class="tile-media" href="#tiles-title" tabindex="-1" aria-hidden="true">
+            <Image src={sharkCover} alt="" widths={[480, 800, 1200]} sizes="(max-width: 640px) 100vw, 50vw" />
+            <span class="tile-overlay"><span class="meta">UX Research · UX/UI Design · Visual Identity</span><span>2026</span></span>
+          </a>
+          <div class="tile-footer">
+            <h3 class="tile-title"><a href="#tiles-title">Shark</a></h3>
+            <a class="text-link" href="#tiles-title" aria-label="Read more about Shark">Read more <span aria-hidden="true">→</span></a>
+          </div>
+          <ul class="labels"><li>UX Research</li><li>UX/UI Design</li><li>Visual Identity</li></ul>
+        </article>
+        <article class="tile tile-chamfered">
+          <a class="tile-media" href="#tiles-title" tabindex="-1" aria-hidden="true">
+            <Image src={troostCover} alt="" widths={[480, 800, 1200]} sizes="(max-width: 640px) 100vw, 50vw" />
+            <span class="tile-overlay"><span class="meta">UX Research · UX Design · Concept Development</span><span>2025–2026</span></span>
+          </a>
+          <div class="tile-footer">
+            <h3 class="tile-title"><a href="#tiles-title">TroostOnline</a></h3>
+            <a class="text-link" href="#tiles-title" aria-label="Read more about TroostOnline">Read more <span aria-hidden="true">→</span></a>
+          </div>
+          <ul class="labels"><li>UX Research</li><li>UX Design</li><li>Concept Development</li></ul>
+        </article>
+      </div>
+      <p class="caption tiles-note">Corner sharpness to choose: Shark shows a sharp tile, TroostOnline a tile with one cut corner, echoing the buttons.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="detail-title">
+    <h2 id="detail-title">Texture and detail</h2>
+    <div class="detail-grid">
+      <div class="detail-card cream">
+        <h3>Cream with grain</h3>
+        <p class="caption">A 3.5% stone grain over the whole page, so surfaces feel like paper.</p>
+      </div>
+      <div class="detail-card alabaster">
+        <h3>Alabaster surface</h3>
+        <p class="caption">Sections separate by tone, not by lines.</p>
+      </div>
+      <div class="detail-card gold-detail">
+        <h3>Gold, used finely</h3>
+        <p class="caption">A thin gold rule like this one, and the Home page's evening light. Never text.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section surface" aria-labelledby="motion-title">
+    <div class="container">
+      <h2 id="motion-title">Motion</h2>
+      <p class="lead">Unhurried and theatrical in restraint: 450 to 600 milliseconds, easing in and out like a curtain. Content fades up a few pixels as you scroll. The "Reduce motion" setting turns all of it off.</p>
+      <div class="motion-demo">
+        <div class="curtain" aria-hidden="true"><span></span></div>
+        <button type="button" class="button button-secondary" data-replay>Replay</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="grid-title">
+    <h2 id="grid-title">Grid and spacing</h2>
+    <p class="lead">Twelve columns on desktop, eight on tablet, one on phones. Wide outer margins and 120 to 160px between sections on desktop give the work room to breathe.</p>
+    <div class="grid grid-demo" aria-hidden="true">
+      {Array.from({ length: 12 }, () => <span></span>)}
+    </div>
+  </section>
+
+  <section class="section surface" aria-labelledby="open-title">
+    <div class="container">
+      <h2 id="open-title">Your choices</h2>
+      <ul class="choices">
+        <li><strong>Font pairing:</strong> A (Instrument Serif + Plus Jakarta Sans) or B (Cormorant Garamond + DM Sans).</li>
+        <li><strong>Cut-corner size</strong> on primary buttons: subtle, medium or strong.</li>
+        <li><strong>Project tile corners:</strong> sharp, or one cut corner.</li>
+        <li><strong>Colours:</strong> anything that feels off on your screen.</li>
+      </ul>
+    </div>
+  </section>
+</SystemLayout>
+
+<style>
+  .ds-intro { display: grid; gap: var(--space-l); padding-bottom: var(--space-xl); }
+  .pairing { display: grid; gap: var(--space-xs); }
+  .pairing-options { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+  .pairing-option {
+    min-height: 48px; padding: var(--space-xs) var(--space-m);
+    font: 500 var(--text-small) / 1.3 var(--font-sans); color: var(--color-ink);
+    background: transparent; border: 1.5px solid var(--color-taupe); cursor: pointer;
+    transition: background-color var(--duration-quick) var(--ease-out), color var(--duration-quick) var(--ease-out);
+  }
+  .pairing-option:hover { border-color: var(--color-plum); color: var(--color-plum); }
+  .pairing-option[aria-pressed='true'] { background: var(--color-plum); border-color: var(--color-plum); color: var(--color-cream); }
+
+  section > h2, .container > h2 { margin-bottom: var(--space-m); }
+  .lead { margin-bottom: var(--space-xl); }
+
+  .specimen { display: grid; gap: var(--space-xl); margin-top: var(--space-l); }
+  .specimen .display { max-width: 18ch; }
+  .specimen-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); align-items: end; }
+  .h1-sample { font: 400 var(--text-h1) / var(--leading-display) var(--font-serif); color: var(--color-burgundy); }
+  .h2-sample { font: 400 var(--text-h2) / var(--leading-display) var(--font-serif); color: var(--color-burgundy); }
+  .h3-sample { font: 600 var(--text-h3) / 1.3 var(--font-sans); }
+  .specimen-grid .caption, .body-sample .caption { margin-bottom: var(--space-xs); }
+  .body-sample { display: grid; gap: var(--space-s); }
+
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space-l) var(--gutter); padding: 0; list-style: none; }
+  .swatch { display: grid; gap: var(--space-3xs); }
+  .chip { display: block; aspect-ratio: 4 / 3; margin-bottom: var(--space-xs); box-shadow: inset 0 0 0 1px rgb(35 27 30 / 0.08); }
+  .swatch-name { font-weight: 600; }
+
+  .actions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-xl) var(--gutter); align-items: start; }
+  .action-demo { display: grid; gap: var(--space-s); justify-items: start; }
+  .sub { margin: var(--space-2xl) 0 var(--space-2xs); }
+  .chamfer-row { display: flex; flex-wrap: wrap; gap: var(--space-m); margin-top: var(--space-m); }
+
+  .tiles-demo { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--gutter); align-items: start; }
+  .tiles-demo .tile:nth-child(1) .tile-media { aspect-ratio: 4 / 3; }
+  .tiles-demo .tile:nth-child(2) { margin-top: clamp(40px, 9vw, 140px); }
+  .tiles-demo .tile:nth-child(2) .tile-media { aspect-ratio: 5 / 4; }
+  .tiles-demo .tile:nth-child(2) img { object-position: top; }
+  .tile-chamfered .tile-media { clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 0 100%); }
+  .tiles-note { margin-top: var(--space-xl); }
+
+  .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--gutter); }
+  .detail-card { display: grid; gap: var(--space-2xs); align-content: end; min-height: 220px; padding: var(--space-l); }
+  .detail-card.cream { background: var(--color-cream); box-shadow: var(--shadow-tile); }
+  .detail-card.alabaster { background: var(--color-alabaster); }
+  .detail-card.gold-detail { background: var(--color-cream); border-top: 1px solid var(--color-gold); box-shadow: var(--shadow-tile); }
+
+  .motion-demo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-l); }
+  .curtain { position: relative; width: min(100%, 520px); height: 140px; background: var(--color-burgundy); overflow: hidden; }
+  .curtain span { position: absolute; inset: 0; background: var(--color-cream); transform-origin: left; transition: transform var(--duration-slow) var(--ease-curtain); }
+  .curtain.open span { transform: scaleX(0); }
+
+  .grid-demo { height: 160px; row-gap: 0; }
+  .grid-demo span { background: color-mix(in srgb, var(--color-plum) 10%, transparent); }
+
+  .choices { display: grid; gap: var(--space-s); padding-left: 1.2em; max-width: var(--measure); }
+
+  @media (max-width: 800px) {
+    .specimen-grid, .tiles-demo { grid-template-columns: minmax(0, 1fr); }
+    .tiles-demo .tile:nth-child(2) { margin-top: 0; }
+  }
+</style>
+
+<script>
+  // Font pairing comparison.
+  const root = document.documentElement;
+  const options = document.querySelectorAll<HTMLButtonElement>('[data-pairing]');
+  options.forEach((option) => option.addEventListener('click', () => {
+    root.dataset.pairing = option.dataset.pairing;
+    options.forEach((o) => o.setAttribute('aria-pressed', String(o === option)));
+  }));
+
+  // Reveal on scroll: content is visible by default; motion is added only when JavaScript runs.
+  root.classList.add('reveal-ready');
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+  }), { threshold: 0.2 });
+  document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+
+  // Touch screens: show the tile overlay when a tile is in the middle of the screen.
+  const tileObserver = new IntersectionObserver((entries) => entries.forEach((e) => {
+    e.target.classList.toggle('in-view', e.isIntersecting);
+  }), { rootMargin: '-40% 0px -40% 0px' });
+  document.querySelectorAll('.tile').forEach((tile) => tileObserver.observe(tile));
+
+  // Curtain motion demo.
+  const curtain = document.querySelector('.curtain');
+  const play = () => { curtain?.classList.remove('open'); requestAnimationFrame(() => requestAnimationFrame(() => curtain?.classList.add('open'))); };
+  document.querySelector('[data-replay]')?.addEventListener('click', play);
+  const curtainObserver = new IntersectionObserver((entries) => { if (entries[0]?.isIntersecting) { play(); curtainObserver.disconnect(); } }, { threshold: 0.5 });
+  if (curtain) curtainObserver.observe(curtain);
+</script>
+
+<style is:global>
+  :root[data-pairing='b'] {
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'DM Sans Variable', system-ui, sans-serif;
+    --serif-scale: 1.12;
+  }
+</style>
