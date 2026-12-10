@@ -11,6 +11,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const featured = (await getProjects(lang)).find((p) => p.slug === site.featuredProject);
+const words = t('hero.words').split('|');
 const featuredAlt = lang === 'es'
   ? 'Una mano sujeta un móvil en una habitación oscura, con la pantalla de inicio de Shark y las tarjetas de afrontamiento.'
   : "A hand holding a phone in a dark room, showing Shark's home screen with coping cards.";
@@ -19,7 +20,16 @@ const featuredAlt = lang === 'es'
   <section class="hero" aria-labelledby="hero-title">
     <HeroMap lang={lang} />
     <div class="hero-content container">
-      <h1 id="hero-title">{t('hero.title')}</h1>
+      <h1 id="hero-title">
+        <span class="visually-hidden">{t('hero.spoken')}</span>
+        <span class="hero-line" aria-hidden="true">
+          {t('hero.before')}
+          <span class="hero-rotator" data-rotator>
+            {words.map((w, i) => <span class:list={['hero-word', { 'is-active': i === 0 }]}>{w}{t('hero.after') === '.' ? '.' : ''}</span>)}
+          </span>
+          {t('hero.after') !== '.' && t('hero.after')}
+        </span>
+      </h1>
       <div class="hero-actions">
         <a class="button button-primary" href={localizePath('/work', lang)}>{t('hero.cta')}</a>
       </div>
@@ -52,13 +62,39 @@ const featuredAlt = lang === 'es'
   </section>
 </Base>
 
+<script>
+  // Rotate the headline's words every few seconds; still for visitors who reduce motion.
+  const rotator = document.querySelector<HTMLElement>('[data-rotator]');
+  const words = rotator ? [...rotator.querySelectorAll<HTMLElement>('.hero-word')] : [];
+  if (words.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let i = 0;
+    setInterval(() => {
+      if (document.hidden) return;
+      const out = words[i]; i = (i + 1) % words.length;
+      out.classList.remove('is-active'); out.classList.add('is-leaving');
+      setTimeout(() => out.classList.remove('is-leaving'), 700);
+      words[i].classList.add('is-active');
+    }, 2600);
+  }
+</script>
+
 <style>
   /* Hero: the map fills the first screen; the headline sits on top of it. */
   .hero { position: relative; min-height: calc(100svh - var(--header-height, 80px)); display: flex; align-items: center; overflow: hidden; }
   .hero-content { position: relative; z-index: 1; width: 100%; padding-block: var(--space-xl); pointer-events: none; }
   .hero h1 {
-    max-width: 15ch; font-size: clamp(2.5rem, 0.9rem + 6.1vw, 7.25rem); line-height: 0.96; letter-spacing: -0.045em;
+    max-width: 17ch; font-size: clamp(2.5rem, 0.9rem + 5.6vw, 6.75rem); line-height: 0.96; letter-spacing: -0.045em;
   }
+  /* The last words rotate on their own line, so the rest of the headline never jumps.
+     All words share one grid cell, which keeps the height of the longest. */
+  .hero-rotator { display: grid; }
+  .hero-word {
+    grid-area: 1 / 1; color: #ec9fb6; /* rose, the map colour */
+    opacity: 0; transform: translateY(0.35em); filter: blur(6px);
+    transition: opacity 600ms var(--ease-out), transform 700ms var(--ease-out), filter 600ms var(--ease-out);
+  }
+  .hero-word.is-active { opacity: 1; transform: none; filter: none; }
+  .hero-word.is-leaving { opacity: 0; transform: translateY(-0.35em); filter: blur(6px); }
   .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-s) var(--space-l); margin-top: var(--space-l); pointer-events: auto; }
 
   /* Latest work: one editorial feature, not a copy of the Work page. */
