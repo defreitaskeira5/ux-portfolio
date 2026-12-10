@@ -17,6 +17,7 @@ const featuredAlt = lang === 'es'
   : "A hand holding a phone in a dark room, showing Shark's home screen with coping cards.";
 ---
 <Base title="Home">
+  <div class="hero-stack">
   <section class="hero" aria-labelledby="hero-title">
     <HeroMap lang={lang} />
     <div class="hero-content container">
@@ -56,6 +57,7 @@ const featuredAlt = lang === 'es'
       </div>
     </section>
   )}
+  </div>
 
   <section class="talk container" id="contact" aria-labelledby="talk-title">
     <h2 id="talk-title">{t('contact.title')}</h2>
@@ -84,8 +86,10 @@ const featuredAlt = lang === 'es'
 </script>
 
 <style>
-  /* Hero: the map fills the first screen; the headline sits on top of it. */
-  .hero { position: relative; min-height: calc(100svh - var(--header-height, 80px)); display: flex; align-items: center; overflow: hidden; }
+  /* Hero: the map fills the first screen; the headline sits on top of it.
+     The hero stays pinned while Latest work slides up over it like a sheet. */
+  .hero-stack { position: relative; }
+  .hero { position: sticky; top: var(--header-height, 80px); z-index: 0; min-height: calc(100svh - var(--header-height, 80px)); display: flex; align-items: center; overflow: hidden; }
   .hero-content { position: relative; z-index: 1; width: 100%; padding-block: var(--space-xl); pointer-events: none; }
   .hero h1 {
     max-width: 17ch; font-size: clamp(2.5rem, 0.9rem + 5.6vw, 6.75rem); line-height: 0.96; letter-spacing: -0.045em;
@@ -104,7 +108,11 @@ const featuredAlt = lang === 'es'
 
   /* Latest work: the Shark image runs wide and large so the work itself is the eye-catcher.
      A thin rose line marks the start of the section; the project name is in rose. */
-  .latest { border-top: 1px solid rgb(236 159 182 / 0.3); }
+  .latest {
+    position: relative; z-index: 1; background: var(--color-bg);
+    border-top: 1px solid rgb(236 159 182 / 0.3);
+    box-shadow: 0 -24px 48px -12px rgb(0 0 0 / 0.55);
+  }
   .latest-inner {
     display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--space-l);
     padding-block: var(--space-section);
@@ -144,8 +152,9 @@ const featuredAlt = lang === 'es'
   .talk-linkedin { font-size: var(--text-lead); font-weight: 500; }
 
   @media (max-width: 860px) {
+    .hero-stack { --header-height: 64px; } /* the phone header is shorter */
     /* short phones: keep room above the headline for the map */
-    .hero { align-items: flex-end; min-height: max(calc(100svh - var(--header-height, 80px)), 720px); }
+    .hero { align-items: flex-end; min-height: max(calc(100svh - var(--header-height, 80px)), 720px); top: min(var(--header-height, 80px), calc(100svh - 720px)); }
     .hero-content { padding-bottom: clamp(48px, 9vh, 96px); }
     .latest-head { grid-column: 1 / -1; }
     .latest-image img { aspect-ratio: 4 / 3; }
