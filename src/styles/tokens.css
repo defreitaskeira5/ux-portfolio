@@ -1,30 +1,32 @@
 /*
-  Design tokens: Dark and bold (direction B, cool mint accent), chosen by Keira on 10 December 2026.
-  Source of truth: docs/decisions.md. This replaces the earlier "Warm Editorial Luxury" look.
+  Design tokens: cream, burgundy and rose with Helvetica / SF Display, chosen by Keira on 10 December 2026.
+  Source of truth: docs/decisions.md. This replaces the dark burgundy and mint look.
   Change a value here and it changes everywhere.
 */
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* Colour. Contrast ratios are against --color-bg; all text colours pass WCAG AAA. */
-  --color-bg: #2a0c16;             /* deep burgundy page background */
-  --color-surface: #3a1220;        /* raised surfaces: footer, image backgrounds */
-  --color-text: #f6ece6;           /* body text, 15.5:1 */
-  --color-heading: #fff4ec;        /* headings and links, 16.7:1 */
-  --color-heading-strong: #ffffff; /* heading and link hover */
-  --color-accent: #a3f2e2;         /* cool mint: labels, active states, primary button, focus, 14.1:1 */
-  --color-accent-strong: #c8f8ee;  /* accent hover */
-  --color-line: #a3f2e2;           /* fine lines and frames (usually mixed with transparency) */
-  --color-muted: #e9c3cf;          /* captions and metadata: a soft rose tint of the burgundy, 11.3:1 */
-  --color-overlay: rgb(20 5 10 / 0.82); /* project tile overlay */
+  /* Colour. Contrast ratios are against --color-bg (#F9F6EE). */
+  --color-bg: #f9f6ee;             /* warm cream page background */
+  --color-surface: #f4dde3;        /* blush: bands, footer, image backgrounds */
+  --color-text: #2a0c16;           /* body text, 16.7:1 */
+  --color-heading: #5b0f2a;        /* burgundy headings and links, 12.6:1 */
+  --color-heading-strong: #2a0c16; /* heading and link hover */
+  --color-accent: #5b0f2a;         /* burgundy: primary button, active states, focus */
+  --color-accent-strong: #2a0c16;  /* accent hover */
+  --color-rose: #ec9fb6;           /* light rose: decoration, and text on dark images only (1.9:1 on cream) */
+  --color-rose-text: #c2557a;      /* deeper rose for large text on cream, 4:1 */
+  --color-line: #5b0f2a;           /* fine lines and frames (mixed with transparency) */
+  --color-muted: #6e4a56;          /* captions and metadata, 7:1 */
+  --color-overlay: rgb(42 12 22 / 0.82); /* project tile overlay */
 
-  /* Type: Space Grotesk for everything (Keira: all sans-serif). */
-  --font-display: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
-  --font-sans: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
-  --display-weight: 600;
+  /* Type: Helvetica / San Francisco Display (Keira). Macs and iPhones show SF, other systems Helvetica or Arial. */
+  --font-display: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-sans: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --display-weight: 700;
   --display-scale: 1;
-  --display-tracking: -0.035em;
+  --display-tracking: -0.04em;
 
   /* Type scale: fluid between small phones and wide desktops. */
   --text-label: 0.8125rem;                                   /* 13px */
@@ -38,7 +40,7 @@
 
   --leading-body: 1.6;
   --leading-display: 1.02;
-  --measure: 60ch; /* about 70 to 75 characters in Space Grotesk */
+  --measure: 62ch; /* about 70 to 75 characters */
 
   /* Layout: 12 columns on desktop, 8 on tablet, 1 on mobile. */
   --page-margin: clamp(20px, 7vw, 120px);
@@ -69,8 +71,8 @@
   --duration-slow: 600ms;
   --reveal-distance: 16px;
 
-  /* Elevation: deep shadows for tiles and tooltips on the dark background. */
-  --shadow-tile: 0 1px 2px rgb(0 0 0 / 0.25), 0 16px 40px -14px rgb(0 0 0 / 0.6);
+  /* Elevation: soft burgundy-tinted shadows on cream. */
+  --shadow-tile: 0 1px 2px rgb(42 12 22 / 0.08), 0 24px 50px -26px rgb(42 12 22 / 0.45);
 }
 
 /* Motion off: the visitor's system setting or the site's own toggle. */

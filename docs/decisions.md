@@ -224,3 +224,15 @@ Keira found the Warm Editorial Luxury look elegant but not modern, and wanted to
 - Tools title (Keira, 10 December 2026): "Tools I work with" (ES "Herramientas con las que trabajo"), with the pills underneath.
 - Latest work text (Keira, 10 December 2026): the Shark description and Read more now sit under the Shark title, in one column on the left.
 - Latest work overlay (Keira, 10 December 2026): the Shark title, description and Read more now sit on top of the image, bottom left, over a dark burgundy overlay. The image is enlarged from the left so the phone moves right and stays clear of the text; on narrower screens the image is taller so the text fits. On phones the text sits under the image, because the image is too small to carry it.
+
+## New look: cream, burgundy and rose (10 December 2026)
+
+Keira felt the dark burgundy and mint look read like a tech company and had no wow factor. Her brief: warm and personal, playful, bold and fashion-like, huge expressive type and creative interactions, on a #F9F6EE background, with DEPT and 2894.studio as references. Three hero directions were mocked up; she chose B (work around the headline) and asked for it as a scrolling page, set in Helvetica / San Francisco Display.
+
+- **Colours:** cream #F9F6EE background, blush #F4DDE3 for bands and the footer, burgundy #5B0F2A for headings, links and the primary button, ink #2A0C16 for body text. Light rose #EC9FB6 is for decoration and for text on dark images only (it is 1.9:1 on cream); the rotating headline word uses a deeper rose #C2557A (4:1). Mint is no longer used.
+- **Type:** the system's San Francisco Display (Macs, iPhones) or Helvetica, so no font is downloaded. Space Grotesk is removed.
+- **Menu:** the fixed menu at the top stays (Keira preferred it to a floating pill), with Work, About and case studies as separate pages in their existing layouts.
+- **Home hero:** six work images (two per project) circle the headline slowly clockwise, one turn every two minutes, on a rounded-square path that keeps clear of the text; on phones they fade while passing beside the headline. Scrolling gathers them into a stack, the Shark image grows into the Latest work card, and the card's zoom, overlay and text then play in by themselves so visitors who stop scrolling still see them. "Check out my work" jumps to that point. With reduced motion, everything is shown still and stacked.
+- **Placeholders:** until there is a third project, two images marked "Project three, placeholder image" hold its place in the circle (Keira asked to see three projects). They must be replaced or removed before launch.
+- **Removed:** the coastline journey map, its data and generation script.
+- **Other pages:** restyled through the tokens only; the project tile overlay keeps light text on its dark overlay.

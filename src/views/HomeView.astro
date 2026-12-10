@@ -1,10 +1,13 @@
 ---
-// Home (docs/portfolio-structure.md, section 4): the journey-map hero, Latest Work (Shark), What I do, an About teaser and "Let's talk".
-import { Image } from 'astro:assets';
+// Home (docs/portfolio-structure.md, section 4): work circling the headline, which gathers into Latest Work (Shark)
+// as you scroll, then What I do, an About teaser and "Let's talk".
+import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import HeroMap from '../components/HeroMap.astro';
 import featuredImage from '../assets/projects/shark/mockups/mockup-01.webp';
 import portrait from '../assets/about/portrait.webp';
+import sharkScreens from '../assets/projects/shark/final/onboarding.webp';
+import starMockup from '../assets/projects/troostonline/design/light-a-star-mockup.webp';
+import starScreen from '../assets/projects/troostonline/design/light-a-star-01-crop.webp';
 import { site } from '../data/site';
 import { getProjects } from '../i18n/projects';
 import { localizePath, useTranslations, type Lang } from '../i18n/ui';
@@ -16,6 +19,16 @@ const words = t('hero.words').split('|');
 const featuredAlt = lang === 'es'
   ? 'Una mano sujeta un móvil en una habitación oscura, con la pantalla de inicio de Shark y las tarjetas de afrontamiento.'
   : "A hand holding a phone in a dark room, showing Shark's home screen with coping cards.";
+
+// Six images circle the headline, two per project. Until there is a third project, two clearly marked
+// placeholders hold its place (Keira asked to see three projects); they must be replaced before launch.
+const orbitSrc = await Promise.all([featuredImage, starMockup, sharkScreens, starScreen].map((src) => getImage({ src, width: 560 })));
+const morphSrc = await getImage({ src: featuredImage, width: 1600 });
+const placeholder = lang === 'es' ? { title: 'Proyecto tres', note: 'imagen provisional' } : { title: 'Project three', note: 'placeholder image' };
+const orbit = [
+  { src: orbitSrc[0].src, w: 250, h: 160 }, { src: orbitSrc[1].src, w: 240, h: 150 }, { ph: 1, w: 200, h: 140 },
+  { src: orbitSrc[2].src, w: 230, h: 145 }, { src: orbitSrc[3].src, w: 200, h: 152 }, { ph: 2, w: 210, h: 150 },
+];
 
 // "What I do" and the About teaser: drafted from docs/about-me.md (UX/UI skills, profile). Drafts for Keira to review.
 const more = {
@@ -50,48 +63,48 @@ const more = {
 }[lang];
 ---
 <Base title="Home">
-  <div class="hero-stack">
-  <section class="hero" aria-labelledby="hero-title">
-    <HeroMap lang={lang} />
-    <div class="hero-content container">
-      <h1 id="hero-title">
-        <span class="visually-hidden">{t('hero.spoken')}</span>
-        <span class="hero-line" aria-hidden="true">
-          {t('hero.before')}
-          <span class="hero-rotator" data-rotator>
-            {words.map((w, i) => <span class:list={['hero-word', { 'is-active': i === 0 }]}>{w}{t('hero.after') === '.' ? '.' : ''}</span>)}
-          </span>
-          {t('hero.after') !== '.' && t('hero.after')}
-        </span>
-      </h1>
-      <div class="hero-actions">
-        <a class="button button-primary" href={localizePath('/work', lang)}>{t('hero.cta')}</a>
+  <div class="hero" data-hero>
+    <div class="hero-stage">
+      <div class="orbit" aria-hidden="true">
+        {orbit.map((it) => it.ph
+          ? <div class="orbit-item orbit-placeholder" style={`--w:${it.w}px;--h:${it.h}px`} data-w={it.w} data-h={it.h}><span>{placeholder.title}<small>{placeholder.note} {it.ph}</small></span></div>
+          : <div class="orbit-item" style={`--w:${it.w}px;--h:${it.h}px;background-image:url(${it.src})`} data-w={it.w} data-h={it.h}></div>)}
       </div>
-    </div>
-  </section>
 
-  {featured && (
-    <section class="latest" id="latest" aria-labelledby="latest-title">
-      <div class="latest-inner container">
-        <div class="latest-head">
-          <h2 id="latest-title">{t('latest.title')}</h2>
-        </div>
-        <a class="latest-all" href={localizePath('/work', lang)}>{t('latest.viewAll')}</a>
-        <div class="latest-card">
-        <figure class="latest-image">
-          <Image src={featuredImage} alt={featuredAlt} widths={[640, 960, 1280, 1600]} sizes="(max-width: 860px) 100vw, 58vw" loading="lazy" />
-        </figure>
-        <div class="latest-text">
-          <h3>{featured.data.title}</h3>
-          <p>{t('latest.graduation')} {featured.data.summary}</p>
-          <a class="button button-secondary latest-link" href={localizePath(`/work/${featured.slug}`, lang)}>
-            {t('readMore')}<span class="visually-hidden"> {featured.data.title}</span>
-          </a>
-        </div>
-        </div>
-      </div>
-    </section>
-  )}
+      <section class="hero-intro" aria-labelledby="hero-title" data-intro>
+        <h1 id="hero-title">
+          <span class="visually-hidden">{t('hero.spoken')}</span>
+          <span aria-hidden="true">
+            {t('hero.before')}{' '}
+            <span class="hero-rotator" data-rotator>
+              {words.map((w, i) => <span class:list={['hero-word', { 'is-active': i === 0 }]}>{w}{t('hero.after') === '.' ? '.' : ''}</span>)}
+            </span>
+            {t('hero.after') !== '.' && <>{' '}{t('hero.after')}</>}
+          </span>
+        </h1>
+        <a class="button button-primary" href="#latest" data-to-latest>{t('hero.cta')}</a>
+      </section>
+
+      {featured && (
+        <section class="latest container" id="latest" aria-labelledby="latest-title" data-latest>
+          <div class="latest-head">
+            <h2 id="latest-title">{t('latest.title')}</h2>
+            <a class="text-link-u" href={localizePath('/work', lang)}>{t('latest.viewAll')}</a>
+          </div>
+          <div class="latest-card" data-card>
+            <Image src={featuredImage} alt={featuredAlt} widths={[640, 960, 1280, 1600]} sizes="(max-width: 760px) 100vw, 90vw" />
+            <div class="latest-text">
+              <h3>{featured.data.title}</h3>
+              <p>{t('latest.graduation')} {featured.data.summary}</p>
+              <a class="button button-secondary latest-link" href={localizePath(`/work/${featured.slug}`, lang)}>
+                {t('readMore')}<span class="visually-hidden"> {featured.data.title}</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      )}
+      <div class="morph" style={`background-image:url(${morphSrc.src})`} aria-hidden="true" data-morph></div>
+    </div>
   </div>
 
   <section class="skills container" aria-labelledby="skills-title">
@@ -112,14 +125,14 @@ const more = {
 
   <section class="teaser" aria-labelledby="teaser-title">
     <div class="teaser-banner container">
-    <div class="teaser-portrait">
-      <Image src={portrait} alt={more.portraitAlt} widths={[320, 480, 640, 960]} sizes="(max-width: 860px) 60vw, 26vw" loading="lazy" />
-    </div>
-    <div class="teaser-text">
-      <h2 id="teaser-title">{more.aboutTitle}</h2>
-      <p>{more.aboutText}</p>
-      <a class="teaser-link" href={localizePath('/about', lang)}>{more.aboutLink}</a>
-    </div>
+      <div class="teaser-portrait">
+        <Image src={portrait} alt={more.portraitAlt} widths={[320, 480, 640, 960]} sizes="(max-width: 760px) 75vw, 30vw" loading="lazy" />
+      </div>
+      <div class="teaser-text">
+        <h2 id="teaser-title">{more.aboutTitle}</h2>
+        <p>{more.aboutText}</p>
+        <a class="text-link-u" href={localizePath('/about', lang)}>{more.aboutLink}</a>
+      </div>
     </div>
   </section>
 
@@ -140,10 +153,12 @@ const more = {
 </Base>
 
 <script>
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   // Rotate the headline's words every few seconds; still for visitors who reduce motion.
   const rotator = document.querySelector<HTMLElement>('[data-rotator]');
   const words = rotator ? [...rotator.querySelectorAll<HTMLElement>('.hero-word')] : [];
-  if (words.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (words.length > 1 && !reduced) {
     let i = 0;
     setInterval(() => {
       if (document.hidden) return;
@@ -153,143 +168,217 @@ const more = {
       words[i].classList.add('is-active');
     }, 2600);
   }
+
+  // The work circles the headline slowly (one turn every two minutes). Scrolling gathers it into a stack,
+  // the Shark image grows into the Latest work card, and then the card's text plays in by itself.
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const stage = hero?.querySelector<HTMLElement>('.hero-stage');
+  const items = [...document.querySelectorAll<HTMLElement>('.orbit-item')];
+  const intro = document.querySelector<HTMLElement>('[data-intro]');
+  const latest = document.querySelector<HTMLElement>('[data-latest]');
+  const card = document.querySelector<HTMLElement>('[data-card]');
+  const morph = document.querySelector<HTMLElement>('[data-morph]');
+  const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+  const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+  const PERIOD = 120000;
+  const start = performance.now();
+
+  if (hero && stage && intro && latest && card && morph && !reduced) {
+    hero.classList.add('is-animated');
+    const head = latest.querySelector<HTMLElement>('.latest-head');
+    const frame = (now: number) => {
+      const W = stage.clientWidth, H = stage.clientHeight, small = W < 760;
+      // the stage is pinned from when the hero reaches the header until the hero's end
+      const top = parseFloat(getComputedStyle(stage).top) || 0;
+      // if Latest work is taller than the pinned area, the hero gets that much extra room below,
+      // so the rest scrolls into view as soon as the pinning ends
+      const extra = Math.max(0, Math.ceil(latest.scrollHeight - H));
+      if (hero.style.paddingBottom !== `${extra}px`) hero.style.paddingBottom = `${extra}px`;
+      const p = clamp((window.scrollY - (hero.offsetTop - top)) / Math.max(1, hero.offsetHeight - extra - H));
+      const g = ease(clamp(p / 0.5)), m = ease(clamp((p - 0.45) / 0.45)), landed = m >= 1;
+      const sc = small ? 0.55 : 1;
+      const turn = ((now - start) / PERIOD) * Math.PI * 2;
+      items.forEach((el, i) => {
+        // a rounded-square path, so the corners keep clear of the headline; clockwise on screen
+        const a = -Math.PI / 2 + (i / items.length) * Math.PI * 2 + turn;
+        const c = Math.cos(a), s = Math.sin(a), k = 0.55;
+        const ox = W / 2 + Math.sign(c) * Math.abs(c) ** k * W * (small ? 0.3 : 0.41);
+        const oy = H / 2 + Math.sign(s) * Math.abs(s) ** k * H * (small ? 0.4 : 0.39);
+        const w = Number(el.dataset.w) * sc, h = Number(el.dataset.h) * sc;
+        const x = lerp(ox, W / 2 + (i - 2.5) * 6, g) - w / 2, y = lerp(oy, H / 2 + (i - 2.5) * 4, g) - h / 2;
+        el.style.width = `${w}px`; el.style.height = `${h}px`;
+        el.style.transform = `translate(${x}px, ${y}px) rotate(${(i - 2.5) * 3 * g}deg) scale(${1 - 0.1 * g})`;
+        // phones: hide the images while they pass beside the headline
+        const side = small ? clamp((Math.abs(oy - H / 2) / (H / 2) - 0.42) / 0.2) : 1;
+        const vis = lerp(side, 1, g);
+        el.style.opacity = String(i === 0 ? (m > 0 ? 0 : vis) : (1 - m * 1.6) * vis);
+      });
+      intro.style.opacity = String(1 - clamp(p / 0.22));
+      intro.style.transform = `scale(${1 - 0.06 * clamp(p / 0.22)})`;
+      intro.style.visibility = p > 0.25 ? 'hidden' : 'visible';
+      latest.style.opacity = String(clamp((p - 0.5) / 0.2));
+      latest.style.visibility = p > 0.45 ? 'visible' : 'hidden';
+      if (head) head.style.transform = `translateY(${20 * (1 - clamp((p - 0.5) / 0.25))}px)`;
+      const sr = stage.getBoundingClientRect();
+      const img = card.querySelector('img')!.getBoundingClientRect();
+      const w0 = Number(items[0].dataset.w) * sc, h0 = Number(items[0].dataset.h) * sc;
+      if (m > 0 && !landed) {
+        const w = lerp(w0 * 0.9, img.width, m), h = lerp(h0 * 0.9, img.height, m);
+        const x = lerp(W / 2 - 15 - w0 * 0.45, img.left - sr.left, m), y = lerp(H / 2 - 10 - h0 * 0.45, img.top - sr.top, m);
+        morph.style.cssText += `;opacity:1;width:${w}px;height:${h}px;transform:translate(${x}px,${y}px)`;
+      } else morph.style.opacity = '0';
+      card.style.opacity = landed ? '1' : '0';
+      card.classList.toggle('is-ready', landed);
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+    // "Check out my work" goes to the end of the gathering, where Latest work is fully shown
+    document.querySelector('[data-to-latest]')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      const top = parseFloat(getComputedStyle(stage).top) || 0;
+      const extra = parseFloat(hero.style.paddingBottom) || 0;
+      window.scrollTo({ top: hero.offsetTop - top + hero.offsetHeight - extra - stage.clientHeight, behavior: 'smooth' });
+    });
+  }
 </script>
 
 <style>
-  /* Hero: the map fills the first screen; the headline sits on top of it.
-     The hero stays pinned while Latest work slides up over it like a sheet. */
-  .hero-stack { position: relative; }
-  .hero { position: sticky; top: var(--header-height, 80px); z-index: 0; min-height: calc(100svh - var(--header-height, 80px)); display: flex; align-items: center; overflow: hidden; }
-  .hero-content { position: relative; z-index: 1; width: 100%; padding-block: var(--space-xl); pointer-events: none; }
-  .hero h1 {
-    max-width: 17ch; font-size: clamp(2.5rem, 0.9rem + 5.6vw, 6.75rem); line-height: 0.96; letter-spacing: -0.045em;
+  /* Hero: a tall scroll area with a pinned stage under the header. Without motion, everything simply stacks. */
+  .hero { --header: 80px; position: relative; }
+  .hero.is-animated { height: calc(260svh - var(--header)); box-sizing: content-box; }
+  .hero-stage { position: relative; }
+  .is-animated .hero-stage { position: sticky; top: var(--header); height: calc(100svh - var(--header)); }
+  /* only the circling images are clipped; Latest work may run past the pinned area on short screens */
+
+  .orbit { display: none; }
+  .is-animated .orbit { display: block; position: absolute; inset: 0; z-index: 2; overflow: hidden; }
+  .orbit-item {
+    position: absolute; left: 0; top: 0; width: var(--w); height: var(--h); border-radius: 12px;
+    background: center / cover no-repeat; box-shadow: var(--shadow-tile); will-change: transform, opacity;
   }
-  /* The last words rotate on their own line, so the rest of the headline never jumps.
-     All words share one grid cell, which keeps the height of the longest. */
-  .hero-rotator { display: grid; }
+  .orbit-placeholder {
+    display: grid; place-items: center; text-align: center; background-color: var(--color-surface);
+    color: var(--color-heading); font-size: var(--text-small); font-weight: 600; box-shadow: inset 0 0 0 1.5px rgb(91 15 42 / 0.18);
+  }
+  .orbit-placeholder small { display: block; margin-top: 2px; font-size: var(--text-label); font-weight: 500; color: var(--color-muted); }
+
+  .hero-intro { position: relative; z-index: 5; min-height: calc(100svh - var(--header)); display: grid; place-content: center; justify-items: center; gap: var(--space-l); padding: var(--space-xl) var(--page-margin); text-align: center; }
+  .is-animated .hero-intro { position: absolute; inset: 0; min-height: 0; will-change: opacity, transform; }
+  .hero h1 { max-width: 13ch; font-size: clamp(2.5rem, 0.6rem + 6vw, 6.75rem); line-height: 0.93; letter-spacing: -0.045em; color: var(--color-heading); }
+  .hero-rotator { display: inline-grid; vertical-align: bottom; }
   .hero-word {
-    grid-area: 1 / 1; color: #f5bccd; /* light rose, a touch lighter than the map */
-    opacity: 0; transform: translateY(0.35em); filter: blur(6px);
-    transition: opacity 600ms var(--ease-out), transform 700ms var(--ease-out), filter 600ms var(--ease-out);
+    grid-area: 1 / 1; white-space: nowrap; color: var(--color-rose-text);
+    opacity: 0; transform: translateY(0.35em);
+    transition: opacity 600ms var(--ease-out), transform 700ms var(--ease-out);
   }
-  .hero-word.is-active { opacity: 1; transform: none; filter: none; }
-  .hero-word.is-leaving { opacity: 0; transform: translateY(-0.35em); filter: blur(6px); }
-  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-s) var(--space-l); margin-top: var(--space-l); pointer-events: auto; }
+  .hero-word.is-active { opacity: 1; transform: none; }
+  .hero-word.is-leaving { opacity: 0; transform: translateY(-0.35em); }
 
-  /* Latest work: the Shark image runs wide and large so the work itself is the eye-catcher.
-     A thin rose line marks the start of the section; the project name is in rose. */
-  .latest {
-    position: relative; z-index: 1; background: var(--color-bg);
-    border-top: 1px solid rgb(236 159 182 / 0.3);
-    box-shadow: 0 -24px 48px -12px rgb(0 0 0 / 0.55);
+  .morph { display: none; }
+  .is-animated .morph {
+    display: block; position: absolute; left: 0; top: 0; z-index: 6; opacity: 0; border-radius: var(--radius-media);
+    background: 50% 55% / cover no-repeat; pointer-events: none; will-change: transform, width, height, opacity;
   }
-  .latest-inner {
-    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--space-l);
-    padding-block: var(--space-section) 0;
-  }
-  .latest-head { grid-column: 1 / span 8; grid-row: 1; }
-  .latest-head h2 { font-size: var(--text-display); margin: 0; }
-  /* Tertiary action: an underlined text link. */
-  .latest-all {
-    grid-column: 9 / -1; grid-row: 1; justify-self: end; align-self: center;
-    font-weight: 500; text-decoration-thickness: 1.5px; text-underline-offset: 0.3em; padding-block: 8px;
-  }
-  /* The Shark text sits on the image, over a dark burgundy overlay that keeps it readable. */
-  .latest-card { grid-column: 1 / -1; position: relative; overflow: hidden; border-radius: var(--radius-media); isolation: isolate; }
-  .latest-card::after {
-    content: ''; position: absolute; inset: 0; pointer-events: none;
-    background:
-      linear-gradient(to right, rgb(42 12 22 / 0.88) 0%, rgb(42 12 22 / 0.55) 38%, rgb(42 12 22 / 0) 62%),
-      linear-gradient(to top, rgb(42 12 22 / 0.7) 0%, rgb(42 12 22 / 0) 55%);
-  }
-  .latest-image { margin: 0; }
-  .latest-image img {
+
+  /* Latest work: the Shark text sits on the image (below it on phones) */
+  .latest { position: relative; z-index: 4; padding-block: var(--space-section) 0; }
+  .is-animated .latest { position: absolute; inset: 0 0 auto; min-height: 100%; display: grid; align-content: center; padding-block: 0; visibility: hidden; opacity: 0; }
+  .latest-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-s) var(--space-l); margin-bottom: var(--space-l); }
+  .latest-head h2 { font-size: var(--text-h1); }
+  .latest-card { position: relative; overflow: hidden; border-radius: var(--radius-media); isolation: isolate; }
+  .is-animated .latest-card { opacity: 0; }
+  .latest-card :global(img) {
     display: block; width: 100%; height: auto; aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 55%; border-radius: 0;
-    /* enlarged from the left edge, so the phone moves right and leaves room for the text */
-    transform: scale(1.3); transform-origin: 0% 60%;
-    transition: transform var(--duration-slow) var(--ease-out);
+    transform: scale(1.3); transform-origin: 0% 60%; transition: transform 900ms var(--ease-out);
   }
-  .latest-text {
-    position: absolute; z-index: 1; left: 0; bottom: 0; max-width: min(46ch, 46%);
-    display: grid; gap: var(--space-s); justify-items: start; padding: clamp(24px, 4vw, 56px);
+  .latest-card::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none; transition: opacity 600ms;
+    background: linear-gradient(to right, rgb(42 12 22 / 0.88), rgb(42 12 22 / 0.5) 38%, rgb(42 12 22 / 0) 62%),
+                linear-gradient(to top, rgb(42 12 22 / 0.6), rgb(42 12 22 / 0) 55%);
   }
-  .latest-text h3 { font-size: var(--text-h1); margin: 0; color: #ec9fb6; }
-  .latest-text p { margin: 0; color: var(--color-heading); }
-  .latest-link { margin-top: var(--space-xs); --button-fg: var(--color-accent); }
-  .latest-link:hover { --button-fg: var(--color-accent-strong); }
-  .latest:has(.latest-link:hover) .latest-image img { transform: scale(1.33); }
-  /* narrower screens: a taller image so the text always fits on it */
-  @media (max-width: 1200px) { .latest-image img { aspect-ratio: 16 / 10; } }
+  .latest-text { position: absolute; z-index: 1; left: 0; bottom: 0; max-width: min(46ch, 46%); display: grid; gap: var(--space-s); justify-items: start; padding: clamp(24px, 4vw, 56px); }
+  .latest-text h3 { font-size: var(--text-h1); color: var(--color-rose); }
+  .latest-text p { color: #fff4ec; }
+  .latest-link { --button-fg: #fff4ec; margin-top: var(--space-xs); }
+  .latest-link:hover { --button-bg: #fff4ec; --button-fg: var(--color-heading); }
+  /* while animated, the card starts with the same framing as the growing image, then zooms and shows its text */
+  .is-animated .latest-card :global(img) { transform: scale(1); }
+  .is-animated .latest-card::after { opacity: 0; }
+  .is-animated .latest-text > * { opacity: 0; transform: translateY(14px); transition: opacity 500ms, transform 600ms var(--ease-out); }
+  .is-animated .latest-card.is-ready :global(img) { transform: scale(1.3); }
+  .is-animated .latest-card.is-ready::after { opacity: 1; }
+  .is-animated .latest-card.is-ready .latest-text > * { opacity: 1; transform: none; }
+  .is-animated .latest-card.is-ready .latest-text > :nth-child(2) { transition-delay: 80ms; }
+  .is-animated .latest-card.is-ready .latest-text > :nth-child(3) { transition-delay: 160ms; }
+  @media (max-width: 1200px) { .latest-card :global(img) { aspect-ratio: 16 / 10; } }
 
-  /* Let's talk: where the Contact link in the menu lands. */
-  /* What I do: three short skill groups from about-me, each under a thin rose line. */
+  .text-link-u { font-weight: 600; text-decoration-thickness: 1.5px; text-underline-offset: 0.3em; padding-block: 8px; }
+  .text-link-u:hover { color: var(--color-rose-text); }
+
+  /* What I do */
   .skills { padding-block: var(--space-section) 0; }
-  .skills h2 { font-size: var(--text-display); margin: 0 0 var(--space-l); }
+  .skills h2 { font-size: var(--text-h1); margin: 0 0 var(--space-l); }
   .skills-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-l) var(--gutter); }
-  .skill { border-top: 1px solid rgb(236 159 182 / 0.45); padding-top: var(--space-s); }
-  .skill h3 { font-size: var(--text-h3, 1.5rem); margin: 0 0 var(--space-xs); color: #ec9fb6; }
+  .skill { border-top: 1.5px solid rgb(91 15 42 / 0.18); padding-top: var(--space-s); }
+  .skill h3 { font-size: var(--text-h3); margin: 0 0 var(--space-xs); color: var(--color-heading); }
   .skill p { margin: 0; max-width: 36ch; }
   .skills-tools { margin-top: var(--space-xl); display: grid; gap: var(--space-s); }
-  .skills-tools h3 { font-size: var(--text-h3); margin: 0; color: #ec9fb6; }
+  .skills-tools h3 { font-size: var(--text-h3); margin: 0; color: var(--color-heading); }
   .skills-tools ul { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
   .skills-tools li {
-    padding: 8px 16px; border: 1.5px solid rgb(236 159 182 / 0.5); border-radius: 999px;
-    font-size: var(--text-small); font-weight: 500; color: var(--color-heading); line-height: 1.2;
+    padding: 8px 16px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px rgb(91 15 42 / 0.22);
+    font-size: var(--text-small); font-weight: 600; line-height: 1.2; transition: background-color var(--duration-quick), color var(--duration-quick);
   }
+  .skills-tools li:hover { background: var(--color-heading); color: var(--color-bg); }
 
-  /* About teaser: a full-width, straight-edged band in the surface colour, with a soft rose dot field echoing the map. */
-  .teaser { position: relative; overflow: hidden; isolation: isolate; margin-top: var(--space-section); background: var(--color-surface); }
-  .teaser::before {
-    content: ''; position: absolute; inset: 0 0 auto auto; z-index: -1; width: 50%; height: 80%; pointer-events: none;
-    background: radial-gradient(circle, rgb(236 159 182 / 0.3) 1.2px, transparent 1.7px) 0 0 / 16px 16px;
-    mask-image: radial-gradient(ellipse at top right, black, transparent 70%);
-  }
+  /* About teaser: a full-width blush band */
+  .teaser { margin-top: var(--space-section); background: var(--color-surface); }
   .teaser-banner {
     display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--space-l); align-items: center;
     padding-block: clamp(48px, 7vw, 112px);
   }
   .teaser-portrait { grid-column: 1 / span 4; }
-  .teaser-portrait img { display: block; width: 100%; height: auto; }
-  .teaser-text { grid-column: 6 / span 6; display: grid; gap: var(--space-s); }
-  .teaser-text h2 { font-size: var(--text-display); margin: 0; }
+  .teaser-portrait :global(img) { display: block; width: 100%; height: auto; }
+  .teaser-text { grid-column: 6 / span 6; display: grid; gap: var(--space-s); justify-items: start; }
+  .teaser-text h2 { font-size: var(--text-h1); }
   .teaser-text p { font-size: var(--text-lead); max-width: 40ch; margin: 0; }
-  .teaser-link { justify-self: start; font-weight: 500; text-decoration-thickness: 1.5px; text-underline-offset: 0.3em; padding-block: 8px; }
 
+  /* Let's talk */
   .talk { display: grid; gap: var(--space-m); padding-block: var(--space-section); scroll-margin-top: var(--space-l); }
-  .talk h2 { font-size: var(--text-display); }
+  .talk h2 { font-size: var(--text-h1); }
   .talk-invite { font-size: var(--text-lead); max-width: 40ch; }
   .talk-links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-s) var(--space-xl); margin-top: var(--space-s); }
-  /* Email and LinkedIn: the same size, each with an icon in rose before it. */
   .talk-link {
     display: inline-flex; align-items: center; gap: 0.5em; min-height: 48px;
-    font: 500 clamp(1.375rem, 1rem + 1.4vw, 2.25rem) / 1.2 var(--font-display); letter-spacing: -0.02em;
-    color: var(--color-heading); text-decoration: none;
+    font: 600 clamp(1.375rem, 1rem + 1.4vw, 2.25rem) / 1.2 var(--font-display); letter-spacing: -0.03em;
+    color: var(--color-heading); text-decoration: none; transition: color var(--duration-quick) var(--ease-out);
   }
-  .talk-link span {
-    overflow-wrap: anywhere; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em;
-    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
-  }
-  .talk-link { transition: color var(--duration-quick) var(--ease-out); }
-  .talk-link:hover { color: var(--color-accent); }
+  .talk-link span { overflow-wrap: anywhere; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; text-decoration-color: rgb(91 15 42 / 0.3); }
+  .talk-link:hover { color: var(--color-rose-text); }
   .talk-link:hover span { text-decoration-color: currentColor; }
-  .talk-icon { flex: none; width: 0.9em; height: 0.9em; color: #ec9fb6; }
+  .talk-icon { flex: none; width: 0.85em; height: 0.85em; color: var(--color-heading); }
 
   @media (max-width: 860px) {
-    .hero-stack { --header-height: 64px; } /* the phone header is shorter */
+    .hero { --header: 64px; }
     .skills-list { grid-template-columns: minmax(0, 1fr); }
-    .teaser-portrait { grid-column: 1 / span 10; }
+    .teaser-portrait { grid-column: 1 / span 9; }
     .teaser-text { grid-column: 1 / -1; }
-    /* short phones: keep room above the headline for the map */
-    .hero { align-items: flex-end; min-height: max(calc(100svh - var(--header-height, 80px)), 720px); top: min(var(--header-height, 80px), calc(100svh - 720px)); }
-    .hero-content { padding-bottom: clamp(48px, 9vh, 96px); }
-    .latest-head { grid-column: 1 / -1; }
+  }
+  @media (max-width: 760px) {
+    /* long Spanish phrases may wrap; the shared grid cell keeps the height of the longest */
+    .hero-word { white-space: normal; }
+    .hero h1 { max-width: 11ch; }
+    .is-animated .latest { align-content: start; padding-top: var(--space-m); }
+    .latest-head { margin-bottom: var(--space-m); }
     /* phones: the image is too small to carry text, so the text sits underneath it */
     .latest-card { overflow: visible; border-radius: 0; }
     .latest-card::after { display: none; }
-    .latest-image { overflow: hidden; border-radius: var(--radius-media); }
-    .latest-image img { aspect-ratio: 4 / 3; transform: none; }
-    .latest:has(.latest-link:hover) .latest-image img { transform: scale(1.02); }
+    .latest-card :global(img), .is-animated .latest-card.is-ready :global(img) { aspect-ratio: 4 / 3; transform: none; border-radius: var(--radius-media); }
     .latest-text { position: static; max-width: none; padding: var(--space-m) 0 0; }
-    .latest-all { grid-column: 1 / -1; grid-row: auto; justify-self: start; order: 9; }
+    .latest-text h3 { color: var(--color-rose-text); }
+    .latest-text p { color: var(--color-text); }
+    .latest-link { --button-fg: var(--color-heading); }
+    .latest-link:hover { --button-bg: var(--color-heading); --button-fg: var(--color-bg); }
   }
 </style>

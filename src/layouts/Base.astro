@@ -2,8 +2,7 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { getLangFromUrl, switchLangPath, useTranslations } from '../i18n/ui';
-// Fonts (self-hosted): Cormorant Garamond for display, DM Sans for text.
-import '@fontsource-variable/space-grotesk';
+// Fonts: the system's Helvetica / San Francisco, so nothing extra to download.
 import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/components.css';
@@ -28,7 +27,7 @@ const fullTitle = title === 'Home' ? homeTitle : `${title} | Keira de Freitas`;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#2a0c16" />
+    <meta name="theme-color" content="#f9f6ee" />
     <!-- Tell search engines about the other language version of this page. -->
     <link rel="alternate" hreflang="en" href={switchLangPath(Astro.url.pathname, 'en')} />
     <link rel="alternate" hreflang="es" href={switchLangPath(Astro.url.pathname, 'es')} />
