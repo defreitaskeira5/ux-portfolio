@@ -19,7 +19,9 @@ const year = new Date().getFullYear();
 </footer>
 
 <style>
-  .site-footer { background: var(--color-surface); }
+  /* Burgundy footer with white text (Keira, 10 December 2026). */
+  .site-footer { background: var(--color-heading); color: #fff; }
+  .site-footer :focus-visible { outline-color: #fff; }
   .footer-inner {
     display: grid;
     justify-items: center;
@@ -35,9 +37,9 @@ const year = new Date().getFullYear();
     font-weight: var(--display-weight);
     font-size: 1.5rem; /* 24px */
     line-height: 1.15;
-    color: var(--color-heading);
+    color: #fff;
   }
-  .footer-invite { font-size: 0.9375rem; color: var(--color-muted); }
+  .footer-invite { font-size: 0.9375rem; color: rgb(255 255 255 / 0.82); }
   .footer-contact {
     display: flex;
     flex-wrap: wrap;
@@ -47,7 +49,8 @@ const year = new Date().getFullYear();
     padding: 0;
     list-style: none;
   }
-  .footer-contact a { display: inline-block; padding-block: 10px; font-size: 0.875rem; font-weight: 500; }
-  .footer-legal { margin-top: var(--space-s); font-size: 0.75rem; line-height: 1.5; color: var(--color-muted); }
+  .footer-contact a { display: inline-block; padding-block: 10px; font-size: 0.875rem; font-weight: 500; color: #fff; text-decoration-color: rgb(255 255 255 / 0.5); }
+  .footer-contact a:hover { color: var(--color-rose); text-decoration-color: currentColor; }
+  .footer-legal { margin-top: var(--space-s); font-size: 0.75rem; line-height: 1.5; color: rgb(255 255 255 / 0.82); }
 
 </style>
