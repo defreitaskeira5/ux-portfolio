@@ -32,12 +32,6 @@ const fullTitle = title === 'Home' ? homeTitle : `${title} | Keira de Freitas`;
     <!-- Tell search engines about the other language version of this page. -->
     <link rel="alternate" hreflang="en" href={switchLangPath(Astro.url.pathname, 'en')} />
     <link rel="alternate" hreflang="es" href={switchLangPath(Astro.url.pathname, 'es')} />
-    <script is:inline>
-      // Apply the visitor's saved motion choice before the page paints.
-      try {
-        if (localStorage.getItem('motion') === 'reduced') document.documentElement.dataset.motion = 'reduced';
-      } catch (e) {}
-    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">{t('skip')}</a>

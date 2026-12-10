@@ -3,7 +3,6 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import HeroMap from '../components/HeroMap.astro';
-import MotionToggle from '../components/MotionToggle.astro';
 import featuredImage from '../assets/projects/shark/mockups/mockup-01.webp';
 import { site } from '../data/site';
 import { getProjects } from '../i18n/projects';
@@ -23,7 +22,6 @@ const featuredAlt = lang === 'es'
       <h1 id="hero-title">{t('hero.title')}</h1>
       <div class="hero-actions">
         <a class="button button-primary" href={localizePath('/work', lang)}>{t('hero.cta')}</a>
-        <MotionToggle />
       </div>
     </div>
   </section>

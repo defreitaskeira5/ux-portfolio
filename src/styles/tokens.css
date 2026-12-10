@@ -76,6 +76,3 @@
 @media (prefers-reduced-motion: reduce) {
   :root { --duration-quick: 0ms; --duration: 0ms; --duration-slow: 0ms; --reveal-distance: 0px; }
 }
-:root[data-motion='reduced'] {
-  --duration-quick: 0ms; --duration: 0ms; --duration-slow: 0ms; --reveal-distance: 0px;
-}

@@ -35,8 +35,9 @@ const names = lang === 'es'
     const rgba = (c: number[], a: number) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
     const LEG = 1500, PAUSE = 400, HOLD = 3200, FADE = 900;
 
-    const reduced = () =>
-      matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'reduced';
+    // visitors who turn on "reduce motion" in their system settings see the finished journey, still
+    const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
+    const reduced = () => motionQuery.matches;
 
     let W = 0, H = 0, DPR = 1, st: any = null, visible = true, start = performance.now();
     const mouse = { x: -9999, y: -9999, active: false, sx: -9999, sy: -9999 };
@@ -174,8 +175,7 @@ const names = lang === 'es'
 
     new ResizeObserver(setup).observe(root);
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(root);
-    // switching motion off (system or the hero toggle) shows the finished journey, still
-    new MutationObserver(() => { start = performance.now(); draw(performance.now()); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-motion'] });
+    motionQuery.addEventListener('change', () => { start = performance.now(); draw(performance.now()); });
     document.fonts?.ready.then(setup); // the headline's height depends on the font
     requestAnimationFrame(loop);
   }

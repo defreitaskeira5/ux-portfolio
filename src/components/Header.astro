@@ -184,7 +184,7 @@ const links = site.nav.map((item) => {
   const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
   const panel = document.querySelector<HTMLElement>('[data-menu]');
   const label = toggle?.querySelector('.menu-toggle-label');
-  const outside = () => [document.querySelector('main'), document.querySelector('footer'), document.querySelector('[data-motion-toggle]')];
+  const outside = () => [document.querySelector('main'), document.querySelector('footer')];
 
   // Soft shadow once the page has scrolled.
   const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
