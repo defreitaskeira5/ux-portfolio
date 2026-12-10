@@ -22,11 +22,11 @@ const more = {
   en: {
     skillsTitle: 'What I do',
     skills: [
-      { title: 'UX research', text: 'User interviews, usability testing, personas and journey maps, to understand what people need and where they get stuck.' },
-      { title: 'UX and interaction design', text: 'Information architecture, user flows, wireframes, prototypes and UI design, following responsive design principles.' },
-      { title: 'Methods and collaboration', text: 'Design Thinking, the Double Diamond and Agile basics, plus workshops and presentations that bring the team along.' },
+      { title: 'UX research', text: 'User interviews and qualitative research, usability testing, personas and user journey mapping, to understand user needs, behaviours and pain points.' },
+      { title: 'UX and interaction design', text: 'Information architecture and user flows, wireframing and prototyping, UI and interaction design, and responsive design principles.' },
+      { title: 'Methods and collaboration', text: 'Design Thinking and the Double Diamond, Agile and Scrum fundamentals, collaborative workshops, presenting ideas and incorporating feedback.' },
     ],
-    tools: 'Tools: Figma, FigJam, Framer, Illustrator, Photoshop, InDesign, Miro and Canva.',
+    tools: 'Tools: Figma, FigJam, Framer, Adobe Creative Cloud (Illustrator, Photoshop and InDesign), Miro, Canva and Claude Code.',
     aboutTitle: 'About me',
     aboutText: "I'm a UX/UI designer at the start of my career, based in Madrid. I studied Communication & Multimedia Design at NHL Stenden in the Netherlands, and I'm now doing my Master's in User Experience at UDIT.",
     aboutLink: 'More about me',
@@ -35,11 +35,11 @@ const more = {
   es: {
     skillsTitle: 'Lo que hago',
     skills: [
-      { title: 'Investigación UX', text: 'Entrevistas con usuarios, tests de usabilidad, personas y mapas de recorrido, para entender qué necesita la gente y dónde se atasca.' },
-      { title: 'Diseño UX y de interacción', text: 'Arquitectura de la información, flujos de usuario, wireframes, prototipos y diseño UI, siguiendo principios de diseño responsive.' },
-      { title: 'Métodos y colaboración', text: 'Design Thinking, el Doble Diamante y nociones de Agile, además de talleres y presentaciones que implican a todo el equipo.' },
+      { title: 'Investigación UX', text: 'Entrevistas con usuarios e investigación cualitativa, tests de usabilidad, personas y mapas de recorrido de usuario, para entender sus necesidades, comportamientos y puntos de dolor.' },
+      { title: 'Diseño UX y de interacción', text: 'Arquitectura de la información y flujos de usuario, wireframes y prototipos, diseño UI y de interacción, y principios de diseño responsive.' },
+      { title: 'Métodos y colaboración', text: 'Design Thinking y Doble Diamante, fundamentos de Agile y Scrum, talleres colaborativos, presentación de ideas e incorporación de feedback.' },
     ],
-    tools: 'Herramientas: Figma, FigJam, Framer, Illustrator, Photoshop, InDesign, Miro y Canva.',
+    tools: 'Herramientas: Figma, FigJam, Framer, Adobe Creative Cloud (Illustrator, Photoshop e InDesign), Miro, Canva y Claude Code.',
     aboutTitle: 'Sobre mí',
     aboutText: 'Soy diseñadora UX/UI al inicio de mi carrera, con base en Madrid. Estudié Communication & Multimedia Design en NHL Stenden, en los Países Bajos, y ahora curso el Máster en Experiencia de Usuario en UDIT.',
     aboutLink: 'Más sobre mí',
@@ -201,7 +201,7 @@ const more = {
   .skill { border-top: 1px solid rgb(236 159 182 / 0.45); padding-top: var(--space-s); }
   .skill h3 { font-size: var(--text-h3, 1.5rem); margin: 0 0 var(--space-xs); color: #ec9fb6; }
   .skill p { margin: 0; max-width: 36ch; }
-  .skills-tools { margin-top: var(--space-l); color: var(--color-muted); font-size: var(--text-small); }
+  .skills-tools { max-width: none; margin-top: var(--space-l); color: var(--color-muted); font-size: var(--text-small); }
 
   /* About teaser: portrait, two lines and a tertiary link to the About page. */
   .teaser {
