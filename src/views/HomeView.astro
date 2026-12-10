@@ -108,8 +108,8 @@ const more = {
     </div>
   </section>
 
-  <section class="teaser container" aria-labelledby="teaser-title">
-    <div class="teaser-banner">
+  <section class="teaser" aria-labelledby="teaser-title">
+    <div class="teaser-banner container">
     <div class="teaser-portrait">
       <Image src={portrait} alt={more.portraitAlt} widths={[320, 480, 640, 960]} sizes="(max-width: 860px) 60vw, 26vw" loading="lazy" />
     </div>
@@ -222,17 +222,16 @@ const more = {
     font-size: var(--text-small); font-weight: 500; color: var(--color-heading); line-height: 1.2;
   }
 
-  /* About teaser: a rounded banner in the surface colour, with a soft rose dot field echoing the map. */
-  .teaser { padding-block: var(--space-section) 0; }
-  .teaser-banner {
-    position: relative; overflow: hidden; isolation: isolate;
-    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--space-l); align-items: center;
-    padding: clamp(24px, 4vw, 64px); background: var(--color-surface); border-radius: calc(var(--radius-media) * 1.5);
-  }
-  .teaser-banner::before {
-    content: ''; position: absolute; inset: 0 0 auto auto; z-index: -1; width: 55%; height: 80%; pointer-events: none;
+  /* About teaser: a full-width, straight-edged band in the surface colour, with a soft rose dot field echoing the map. */
+  .teaser { position: relative; overflow: hidden; isolation: isolate; margin-top: var(--space-section); background: var(--color-surface); }
+  .teaser::before {
+    content: ''; position: absolute; inset: 0 0 auto auto; z-index: -1; width: 50%; height: 80%; pointer-events: none;
     background: radial-gradient(circle, rgb(236 159 182 / 0.3) 1.2px, transparent 1.7px) 0 0 / 16px 16px;
     mask-image: radial-gradient(ellipse at top right, black, transparent 70%);
+  }
+  .teaser-banner {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--space-l); align-items: center;
+    padding-block: clamp(48px, 7vw, 112px);
   }
   .teaser-portrait { grid-column: 1 / span 4; }
   .teaser-portrait img { display: block; width: 100%; height: auto; }

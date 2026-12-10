@@ -219,3 +219,4 @@ Keira found the Warm Editorial Luxury look elegant but not modern, and wanted to
 - Home spacing and About banner (Keira, 10 December 2026): the gaps between Latest work, What I do, About me and Let's talk are now all the same (one section space). The About teaser is a rounded banner in the surface colour with a soft rose dot field in the corner.
 - Let's talk contact links (Keira, 10 December 2026): email and LinkedIn are now the same size, each with a filled rose square icon before it (envelope and the LinkedIn mark). The ↗ arrow after LinkedIn is removed.
 - Contact links turn mint on hover (Keira, 10 December 2026).
+- About band (Keira, 10 December 2026): the About teaser banner now runs the full width of the screen with straight edges (no rounded corners). The portrait inside keeps its rounded corners. Spacing above and below stays one section space.
