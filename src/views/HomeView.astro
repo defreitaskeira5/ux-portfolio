@@ -77,6 +77,7 @@ const more = {
           <h2 id="latest-title">{t('latest.title')}</h2>
         </div>
         <a class="latest-all" href={localizePath('/work', lang)}>{t('latest.viewAll')}</a>
+        <div class="latest-card">
         <figure class="latest-image">
           <Image src={featuredImage} alt={featuredAlt} widths={[640, 960, 1280, 1600]} sizes="(max-width: 860px) 100vw, 58vw" loading="lazy" />
         </figure>
@@ -86,6 +87,7 @@ const more = {
           <a class="button button-secondary latest-link" href={localizePath(`/work/${featured.slug}`, lang)}>
             {t('readMore')}<span class="visually-hidden"> {featured.data.title}</span>
           </a>
+        </div>
         </div>
       </div>
     </section>
@@ -192,19 +194,32 @@ const more = {
     grid-column: 9 / -1; grid-row: 1; justify-self: end; align-self: center;
     font-weight: 500; text-decoration-thickness: 1.5px; text-underline-offset: 0.3em; padding-block: 8px;
   }
-  .latest-image { grid-column: 1 / -1; margin: 0; overflow: hidden; border-radius: var(--radius-media); }
+  /* The Shark text sits on the image, over a dark burgundy overlay that keeps it readable. */
+  .latest-card { grid-column: 1 / -1; position: relative; overflow: hidden; border-radius: var(--radius-media); isolation: isolate; }
+  .latest-card::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background:
+      linear-gradient(to right, rgb(42 12 22 / 0.88) 0%, rgb(42 12 22 / 0.55) 38%, rgb(42 12 22 / 0) 62%),
+      linear-gradient(to top, rgb(42 12 22 / 0.7) 0%, rgb(42 12 22 / 0) 55%);
+  }
+  .latest-image { margin: 0; }
   .latest-image img {
-    display: block; width: 100%; height: auto; aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 55%;
+    display: block; width: 100%; height: auto; aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 55%; border-radius: 0;
+    /* enlarged from the left edge, so the phone moves right and leaves room for the text */
+    transform: scale(1.3); transform-origin: 0% 60%;
     transition: transform var(--duration-slow) var(--ease-out);
   }
-  .latest-text { grid-column: 1 / span 7; display: grid; gap: var(--space-s); justify-items: start; }
+  .latest-text {
+    position: absolute; z-index: 1; left: 0; bottom: 0; max-width: min(46ch, 46%);
+    display: grid; gap: var(--space-s); justify-items: start; padding: clamp(24px, 4vw, 56px);
+  }
   .latest-text h3 { font-size: var(--text-h1); margin: 0; color: #ec9fb6; }
-  .latest-text p { max-width: 46ch; margin: 0; }
-  .latest-link { margin-top: var(--space-xs); }
-  /* Read more: outlined, in mint. */
-  .latest-link { --button-fg: var(--color-accent); }
+  .latest-text p { margin: 0; color: var(--color-heading); }
+  .latest-link { margin-top: var(--space-xs); --button-fg: var(--color-accent); }
   .latest-link:hover { --button-fg: var(--color-accent-strong); }
-  .latest:has(.latest-link:hover) .latest-image img { transform: scale(1.02); }
+  .latest:has(.latest-link:hover) .latest-image img { transform: scale(1.33); }
+  /* narrower screens: a taller image so the text always fits on it */
+  @media (max-width: 1200px) { .latest-image img { aspect-ratio: 16 / 10; } }
 
   /* Let's talk: where the Contact link in the menu lands. */
   /* What I do: three short skill groups from about-me, each under a thin rose line. */
@@ -268,8 +283,13 @@ const more = {
     .hero { align-items: flex-end; min-height: max(calc(100svh - var(--header-height, 80px)), 720px); top: min(var(--header-height, 80px), calc(100svh - 720px)); }
     .hero-content { padding-bottom: clamp(48px, 9vh, 96px); }
     .latest-head { grid-column: 1 / -1; }
-    .latest-image img { aspect-ratio: 4 / 3; }
-    .latest-text { grid-column: 1 / -1; }
+    /* phones: the image is too small to carry text, so the text sits underneath it */
+    .latest-card { overflow: visible; border-radius: 0; }
+    .latest-card::after { display: none; }
+    .latest-image { overflow: hidden; border-radius: var(--radius-media); }
+    .latest-image img { aspect-ratio: 4 / 3; transform: none; }
+    .latest:has(.latest-link:hover) .latest-image img { transform: scale(1.02); }
+    .latest-text { position: static; max-width: none; padding: var(--space-m) 0 0; }
     .latest-all { grid-column: 1 / -1; grid-row: auto; justify-self: start; order: 9; }
   }
 </style>
