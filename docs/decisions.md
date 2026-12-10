@@ -253,3 +253,4 @@ Keira felt the dark burgundy and mint look read like a tech company and had no w
 - About (Keira, 10 December 2026): "Places that shaped me" now has its title on top and the text under it, with the globe and the list of places below. The globe looks round and inflated: burgundy oceans lit from the top left, blush land, a soft gloss highlight, darker edges and a blurred shadow underneath. Dragging still turns it.
 - Globe (Keira, 10 December 2026): the inflated 3D look was tried and undone; the globe is back to its previous flat style. The places layout (title on top, text under) stays.
 - About intro (Keira, 10 December 2026): the "About" title now sits on top across the page; the portrait (max 300px wide) and the text sit side by side underneath. On phones the portrait is max 320px wide.
+- Home section title (Keira, 10 December 2026): "Latest work" renamed to "Featured work" (ES "Proyecto destacado"), so it stays true when newer projects are added.
