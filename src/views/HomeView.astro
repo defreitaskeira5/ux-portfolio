@@ -192,18 +192,18 @@ const more = {
     grid-column: 9 / -1; grid-row: 1; justify-self: end; align-self: center;
     font-weight: 500; text-decoration-thickness: 1.5px; text-underline-offset: 0.3em; padding-block: 8px;
   }
-  /* Read more: outlined, in mint. */
-  .latest-link { --button-fg: var(--color-accent); }
-  .latest-link:hover { --button-fg: var(--color-accent-strong); }
   .latest-image { grid-column: 1 / -1; margin: 0; overflow: hidden; border-radius: var(--radius-media); }
   .latest-image img {
     display: block; width: 100%; height: auto; aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 55%;
     transition: transform var(--duration-slow) var(--ease-out);
   }
-  .latest-text { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--space-s); align-items: start; }
-  .latest-text h3 { grid-column: 1 / span 5; grid-row: 1 / span 2; font-size: var(--text-h1); margin: 0; color: #ec9fb6; }
-  .latest-text p { grid-column: 7 / -1; max-width: 42ch; margin: 0; }
-  .latest-link { grid-column: 7 / -1; justify-self: start; margin-top: var(--space-xs); }
+  .latest-text { grid-column: 1 / span 7; display: grid; gap: var(--space-s); justify-items: start; }
+  .latest-text h3 { font-size: var(--text-h1); margin: 0; color: #ec9fb6; }
+  .latest-text p { max-width: 46ch; margin: 0; }
+  .latest-link { margin-top: var(--space-xs); }
+  /* Read more: outlined, in mint. */
+  .latest-link { --button-fg: var(--color-accent); }
+  .latest-link:hover { --button-fg: var(--color-accent-strong); }
   .latest:has(.latest-link:hover) .latest-image img { transform: scale(1.02); }
 
   /* Let's talk: where the Contact link in the menu lands. */
@@ -269,7 +269,7 @@ const more = {
     .hero-content { padding-bottom: clamp(48px, 9vh, 96px); }
     .latest-head { grid-column: 1 / -1; }
     .latest-image img { aspect-ratio: 4 / 3; }
-    .latest-text h3, .latest-text p, .latest-link { grid-column: 1 / -1; grid-row: auto; }
+    .latest-text { grid-column: 1 / -1; }
     .latest-all { grid-column: 1 / -1; grid-row: auto; justify-self: start; order: 9; }
   }
 </style>
