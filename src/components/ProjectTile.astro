@@ -23,7 +23,7 @@ const href = localizePath(`/work/${project.slug}`, lang);
       <!-- The image repeats the title link for pointer users; keyboard users get the title and Read more links. -->
       <a class="tile-media" href={href} tabindex="-1" aria-hidden="true">
         {cover && (
-          <Image src={cover} alt="" widths={[480, 720, 960, 1280, 1600]} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 60vw, 55vw"
+          <Image src={cover} alt="" widths={[480, 720, 960, 1280, 1600]} sizes="(max-width: 1440px) 92vw, 1440px"
                  style={`object-position: ${coverPosition}`} loading="lazy" />
         )}
         <span class="tile-overlay">
@@ -40,7 +40,7 @@ const href = localizePath(`/work/${project.slug}`, lang);
       </ul>
       {coverAlt && <p class="visually-hidden">{coverAlt}</p>}
     </div>
-    <!-- Museum-style label beside the work: what it is, in a sentence or two. Dates live in the hover overlay. -->
+    <!-- What the project is, in a sentence or two, under the image. Dates live in the hover overlay. -->
     <div class="tile-placard">
       <p class="placard-text">{summary}</p>
     </div>

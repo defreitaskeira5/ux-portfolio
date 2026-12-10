@@ -13,8 +13,8 @@ const projects = await getProjects(lang);
   <BackHome lang={lang} />
   <div class="work container">
     <h1 class="work-title">{t('work.title')}</h1>
-    <!-- Each project gets a row: the work on one side, its placard beside it, like a gallery wall.
-         The pattern repeats every four projects, so new projects slot in on their own. -->
+    <!-- Each project gets a full-width row: the image, then its title, disciplines and summary underneath.
+         New projects slot in on their own. -->
     <ul class="work-list" aria-label={t('work.projects')}>
       {projects.map((project) => <li class="work-item"><ProjectTile project={project} /></li>)}
     </ul>
@@ -25,53 +25,17 @@ const projects = await getProjects(lang);
   .work { padding-block: clamp(32px, 4.5vw, 72px) var(--space-section); }
   .work-title { font-size: var(--text-display); margin-bottom: clamp(48px, 7vw, 112px); }
 
-  .work-list {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--gutter);
-    row-gap: clamp(88px, 11vw, 176px);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .work-item, .work-item > :global(.tile) {
-    display: grid;
-    grid-column: 1 / -1;
-    grid-template-columns: subgrid;
-    align-items: end;
-  }
-  /* Placards sit level with the bottom of the image (above the title row). */
-  .work-item :global(.tile-placard) { grid-row: 1; padding-bottom: 104px; }
-  .work-item :global(.tile-main) { grid-row: 1; }
+  /* One project per row, the image across the full width with its text underneath (Keira, 10 December 2026). */
+  .work-list { display: grid; row-gap: clamp(88px, 10vw, 160px); margin: 0; padding: 0; list-style: none; }
+  .work-item :global(.tile) { display: grid; gap: var(--space-s); }
+  .work-item :global(.tile-media) { aspect-ratio: 2 / 1; }
+  .work-item :global(.tile-placard) { max-width: 60ch; }
+  .work-item :global(.placard-text) { font-size: var(--text-body); }
 
-  /* Rhythm: image right or left, wide or narrow, with the placard in the open space beside it. */
-  .work-item:nth-child(4n + 1) :global(.tile-main) { grid-column: 1 / span 7; }
-  .work-item:nth-child(4n + 1) :global(.tile-placard) { grid-column: 9 / span 3; }
-  .work-item:nth-child(4n + 2) :global(.tile-main) { grid-column: 6 / span 6; }
-  .work-item:nth-child(4n + 2) :global(.tile-placard) { grid-column: 2 / span 3; }
-  .work-item:nth-child(4n + 3) :global(.tile-main) { grid-column: 2 / span 5; }
-  .work-item:nth-child(4n + 3) :global(.tile-placard) { grid-column: 8 / span 3; }
-  .work-item:nth-child(4n + 4) :global(.tile-main) { grid-column: 5 / span 8; }
-  .work-item:nth-child(4n + 4) :global(.tile-placard) { grid-column: 1 / span 3; }
-
-  .work-item:nth-child(4n + 1) :global(.tile-media) { aspect-ratio: 4 / 3; }
-  .work-item:nth-child(4n + 2) :global(.tile-media) { aspect-ratio: 5 / 4; }
-  .work-item:nth-child(4n + 3) :global(.tile-media) { aspect-ratio: 4 / 5; }
-  .work-item:nth-child(4n + 4) :global(.tile-media) { aspect-ratio: 3 / 2; }
-
-  @media (max-width: 1024px) {
-    .work-list { grid-template-columns: repeat(8, minmax(0, 1fr)); }
-    .work-item:nth-child(odd) :global(.tile-main) { grid-column: 1 / span 5; }
-    .work-item:nth-child(odd) :global(.tile-placard) { grid-column: 6 / span 3; }
-    .work-item:nth-child(even) :global(.tile-main) { grid-column: 4 / span 5; }
-    .work-item:nth-child(even) :global(.tile-placard) { grid-column: 1 / span 3; }
-  }
+  @media (max-width: 1024px) { .work-item :global(.tile-media) { aspect-ratio: 16 / 10; } }
   @media (max-width: 640px) {
-    .work-list { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-2xl); }
-    .work-item:nth-child(n) :global(.tile-main),
-    .work-item:nth-child(n) :global(.tile-placard) { grid-column: 1 / -1; grid-row: auto; padding-bottom: 0; }
-    .work-item:nth-child(n) :global(.tile-placard) { margin-top: var(--space-s); max-width: none; }
-    .work-item:nth-child(n) :global(.tile-media) { aspect-ratio: 4 / 3; }
+    .work-list { row-gap: var(--space-2xl); }
+    .work-item :global(.tile-media) { aspect-ratio: 4 / 3; }
   }
 </style>
 
