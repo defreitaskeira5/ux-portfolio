@@ -2,7 +2,7 @@
 // Compact interactive globe for the About page (docs/portfolio-structure.md, section 7).
 // The globe is drawn at build time, so a still version shows even without JavaScript.
 // The list beside it carries the same information and is the keyboard and screen-reader route.
-import { draw, HOME, SIZE, PLACES } from '../scripts/globe';
+import { draw, HOME, SIZE, RADIUS, PLACES } from '../scripts/globe';
 interface Item { key: string; city: string; note: string }
 interface Props { items: Item[]; label: string; hint: string }
 const { items, label, hint } = Astro.props;
@@ -14,15 +14,29 @@ const byKey = Object.fromEntries(items.map((i) => [i.key, i]));
     <div class="globe-stage">
       <svg class="globe-svg" viewBox={`0 0 ${SIZE} ${SIZE}`} role="img" aria-label={label}>
         <defs>
-          <radialGradient id="globe-shade" cx="38%" cy="32%" r="75%">
-            <stop offset="0%" stop-color="#4f1a2c" />
-            <stop offset="70%" stop-color="#3a1220" />
-            <stop offset="100%" stop-color="#2f0e19" />
+          <!-- Lit from the top left, so the globe reads as a round, inflated ball (Keira). -->
+          <radialGradient id="globe-shade" cx="36%" cy="30%" r="78%">
+            <stop offset="0%" stop-color="#8a2a4a" />
+            <stop offset="55%" stop-color="#5b0f2a" />
+            <stop offset="100%" stop-color="#2a0c16" />
           </radialGradient>
+          <radialGradient id="globe-light" cx="34%" cy="27%" r="60%">
+            <stop offset="0%" stop-color="#fff" stop-opacity="0.55" />
+            <stop offset="22%" stop-color="#fff" stop-opacity="0.18" />
+            <stop offset="55%" stop-color="#fff" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="globe-edge" cx="50%" cy="50%" r="50%">
+            <stop offset="68%" stop-color="#2a0c16" stop-opacity="0" />
+            <stop offset="100%" stop-color="#2a0c16" stop-opacity="0.55" />
+          </radialGradient>
+          <filter id="globe-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10" /></filter>
         </defs>
+        <ellipse class="g-shadow" cx={SIZE / 2} cy={SIZE / 2 + RADIUS + 18} rx={RADIUS * 0.72} ry={RADIUS * 0.08} filter="url(#globe-blur)" />
         <path class="g-sphere" d={g.sphere} fill="url(#globe-shade)" />
         <path class="g-grat" d={g.graticule} />
         <path class="g-land" d={g.land} />
+        <path class="g-gloss" d={g.sphere} fill="url(#globe-edge)" />
+        <path class="g-gloss" d={g.sphere} fill="url(#globe-light)" />
         <path class="g-rim" d={g.sphere} />
         {g.markers.map((m) => {
           const left = m.dx < 0;
@@ -61,9 +75,11 @@ const byKey = Object.fromEntries(items.map((i) => [i.key, i]));
   .globe-stage { position: relative; width: min(100%, 440px); }
   .globe-svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; cursor: grab; user-select: none; }
   .globe-svg:active { cursor: grabbing; }
-  .g-grat { fill: none; stroke: color-mix(in srgb, var(--color-line) 22%, transparent); stroke-width: 0.5; }
-  .g-land { fill: color-mix(in srgb, var(--color-accent) 16%, var(--color-surface)); stroke: color-mix(in srgb, var(--color-accent) 40%, transparent); stroke-width: 0.5; }
-  .g-rim { fill: none; stroke: color-mix(in srgb, var(--color-accent) 35%, transparent); stroke-width: 1; }
+  .g-grat { fill: none; stroke: rgb(255 244 236 / 0.14); stroke-width: 0.5; }
+  .g-land { fill: #f4dde3; stroke: rgb(91 15 42 / 0.35); stroke-width: 0.5; }
+  .g-gloss { pointer-events: none; }
+  .g-rim { fill: none; stroke: rgb(42 12 22 / 0.35); stroke-width: 1; }
+  .g-shadow { fill: rgb(42 12 22 / 0.35); }
   .g-leader { stroke: color-mix(in srgb, var(--color-text) 45%, transparent); stroke-width: 0.75; }
   .g-hit { fill: transparent; cursor: pointer; }
   .g-dot { fill: var(--color-accent); stroke: var(--color-bg); stroke-width: 2; transition: r var(--duration-quick) var(--ease-out), fill var(--duration-quick) var(--ease-out); pointer-events: none; }

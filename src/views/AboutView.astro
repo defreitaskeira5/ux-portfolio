@@ -92,14 +92,13 @@ const copy = {
   .about-text p:not(.about-lead) { max-width: var(--measure); }
   .about-cv { justify-self: start; margin-top: var(--space-s); }
 
-  .about-places { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--space-l); align-items: center; }
-  .about-places-head { grid-column: 1 / span 4; display: grid; gap: var(--space-s); align-self: center; }
-  .about-places-head h2 { font-size: var(--text-h2); }
-  .about-places-head p { max-width: 34ch; }
-  .about-places :global(.globe-block) { grid-column: 5 / -1; }
+  /* Places: title on top, text under it, then the globe with the list beside it (Keira). */
+  .about-places { display: grid; row-gap: var(--space-l); }
+  .about-places-head { display: grid; gap: var(--space-s); }
+  .about-places-head h2 { font-size: var(--text-h2); margin: 0; }
+  .about-places-head p { max-width: none; font-size: var(--text-lead); }
 
   @media (max-width: 1024px) {
-    .about-places-head, .about-places :global(.globe-block) { grid-column: 1 / -1; }
   }
   @media (max-width: 860px) {
     .about-portrait { grid-column: 1 / span 10; max-width: 420px; }
