@@ -1,5 +1,5 @@
 ---
-// Home hero background: a dotted map of Europe and North Africa on which Keira's journey draws itself
+// Home hero background: a thin rose coastline of Europe and North Africa on which Keira's journey draws itself
 // (Madrid, Leeuwarden, Copenhagen, Amsterdam, Leeuwarden, home to Madrid). The cursor works as a lens.
 // Chosen by Keira on 10 December 2026 (docs/decisions.md). Rose is the map colour; mint stays for actions.
 import { useTranslations, type Lang } from '../i18n/ui';
@@ -30,7 +30,8 @@ const names = lang === 'es'
     const ctx = canvas.getContext('2d')!;
     const names = JSON.parse(root.dataset.names || '{}');
     const BG = '#2a0c16';
-    const DOT: Pt3 = [236, 159, 182], LINE: Pt3 = [246, 196, 210], LIGHT: Pt3 = [255, 244, 236];
+    const coast = new Path2D(MAP.outline); // coastline in map units
+    const ROSE: Pt3 = [236, 159, 182], LINE: Pt3 = [246, 196, 210], LIGHT: Pt3 = [255, 244, 236];
     type Pt3 = [number, number, number];
     const rgba = (c: number[], a: number) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
     const LEG = 1500, PAUSE = 400, HOLD = 3200, FADE = 900;
@@ -49,7 +50,6 @@ const names = lang === 'es'
       const small = W < 760;
       // stacked layouts (phones, upright tablets): the map fits in the space above the headline
       const stacked = W < 860 || H > W * 1.05;
-      const bits = MAP.hex.split('').map((h: string) => parseInt(h, 16).toString(2).padStart(4, '0')).join('');
       let sc: number, ax: number, ay: number;
       if (stacked) {
         const heading = root!.parentElement?.querySelector('h1');
@@ -63,13 +63,6 @@ const names = lang === 'es'
       }
       const tx = ax - MAP.pos.madrid[0] * sc, ty = ay - MAP.pos.madrid[1] * sc;
       const P = ([x, y]: Pt): Pt => [tx + x * sc, ty + y * sc];
-      const dots: Pt[] = [];
-      for (let r = 0; r < MAP.rows; r++) for (let c = 0; c < MAP.cols; c++) {
-        if (bits[r * MAP.cols + c] !== '1') continue;
-        if (small && (r % 2 || c % 2)) continue; // fewer, clearer dots on phones
-        const p = P([MAP.X0 + c * MAP.STEP + 0.5, MAP.Y0 + r * MAP.STEP + 0.5]);
-        if (p[0] > -10 && p[1] > -10 && p[0] < W + 10 && p[1] < H + 10) dots.push(p);
-      }
       const city: Record<string, any> = {
         madrid: { p: P(MAP.pos.madrid as Pt), lx: 12, ly: 4, align: 'left' },
         leeuwarden: { p: P(MAP.pos.leeuwarden as Pt), lx: 0, ly: -16, align: 'center' },
@@ -86,13 +79,16 @@ const names = lang === 'es'
         if (cx < mx) { cx = mx + (dy / len) * bend; cy = my - (dx / len) * bend; }
         return { x1, y1, x2, y2, cx, cy, to: route[i + 1] };
       });
-      const dot = small ? Math.max(2.2, sc * 0.6) : Math.max(2, sc * 0.38);
-      // the still map is drawn once; each frame only adds the dots under the lens
-      const base = document.createElement('canvas'); base.width = W * DPR; base.height = H * DPR;
-      const b = base.getContext('2d')!; b.setTransform(DPR, 0, 0, DPR, 0, 0);
-      b.fillStyle = rgba(DOT, 0.78);
-      for (const [x, y] of dots) { b.beginPath(); b.arc(x, y, dot / 2, 0, Math.PI * 2); b.fill(); }
-      st = { dots, city, legs, dot, base };
+      // the coastline is drawn once in rose, and once brighter for the glow that follows the cursor
+      const R = small ? 110 : 170;
+      const layer = (color: string, width: number) => {
+        const c = document.createElement('canvas'); c.width = W * DPR; c.height = H * DPR;
+        const g = c.getContext('2d')!; g.setTransform(DPR * sc, 0, 0, DPR * sc, DPR * tx, DPR * ty);
+        g.strokeStyle = color; g.lineWidth = width / sc; g.lineJoin = 'round'; g.stroke(coast); return c;
+      };
+      const base = layer(rgba(ROSE, 0.7), 1.2), bright = layer(rgba(LIGHT, 1), 1.8);
+      const lens = document.createElement('canvas'); lens.width = lens.height = Math.ceil(2 * R * DPR);
+      st = { city, legs, base, bright, lens, R };
       draw(performance.now());
     }
 
@@ -101,25 +97,26 @@ const names = lang === 'es'
     function draw(now: number) {
       if (!st) return;
       const still = reduced();
-      const { dots, city, legs } = st;
+      const { city, legs } = st;
       const cycle = legs.length * (LEG + PAUSE) + HOLD + FADE;
       const t = still ? legs.length * (LEG + PAUSE) : (now - start) % cycle;
       const fade = still ? 1 : t > cycle - FADE ? 1 - (t - (cycle - FADE)) / FADE : 1;
       ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
       ctx.drawImage(st.base, 0, 0, W, H);
 
-      // the lens follows the cursor softly; nearby dots grow and brighten
+      // the glow follows the cursor softly
       const tgtX = mouse.active ? mouse.x : -9999, tgtY = mouse.active ? mouse.y : -9999;
       mouse.sx += (tgtX - mouse.sx) * (mouse.sx < -5000 || tgtX < -5000 || still ? 1 : 0.18);
       mouse.sy += (tgtY - mouse.sy) * (mouse.sy < -5000 || tgtY < -5000 || still ? 1 : 0.18);
-      const R = W < 760 ? 110 : 170;
-      if (mouse.sx > -5000) for (const [x, y] of dots) {
-        const dx = x - mouse.sx, dy = y - mouse.sy;
-        if (dx > R || dx < -R || dy > R || dy < -R) continue;
-        const dist = Math.hypot(dx, dy); if (dist >= R) continue;
-        const f = (1 - dist / R) ** 2, r = st.dot * (1 + f * 1.6);
-        const c = DOT.map((v, i) => Math.round(v + (LIGHT[i] - v) * f * 0.6));
-        ctx.fillStyle = rgba(c, 0.78 + f * 0.22); ctx.beginPath(); ctx.arc(x, y, r / 2, 0, Math.PI * 2); ctx.fill();
+      if (mouse.sx > -5000) {
+        // the brighter coastline shows through a soft round window around the cursor
+        const { lens, bright, R } = st, l = lens.getContext('2d')!, s2 = lens.width;
+        l.globalCompositeOperation = 'source-over'; l.clearRect(0, 0, s2, s2);
+        l.drawImage(bright, (mouse.sx - R) * DPR, (mouse.sy - R) * DPR, s2, s2, 0, 0, s2, s2);
+        const g = l.createRadialGradient(s2 / 2, s2 / 2, 0, s2 / 2, s2 / 2, s2 / 2);
+        g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(0.45, 'rgba(0,0,0,0.6)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+        l.globalCompositeOperation = 'destination-in'; l.fillStyle = g; l.fillRect(0, 0, s2, s2);
+        ctx.drawImage(lens, mouse.sx - R, mouse.sy - R, 2 * R, 2 * R);
       }
 
       // the journey: each leg draws itself, with a small light at its head
@@ -151,7 +148,7 @@ const names = lang === 'es'
           const k = Math.min(1, (t - last) / 1200);
           if (k < 1) { ctx.strokeStyle = rgba(LINE, (1 - k) * 0.9); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(x, y, 6 + k * 34, 0, Math.PI * 2); ctx.stroke(); }
         }
-        ctx.fillStyle = rgba(on ? LIGHT : DOT, a); ctx.beginPath(); ctx.arc(x, y, on ? 5 : 4, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = rgba(on ? LIGHT : ROSE, a); ctx.beginPath(); ctx.arc(x, y, on ? 5 : 4, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = BG; ctx.lineWidth = 2; ctx.stroke();
         // labels nudge themselves inside the edge
         const name = names[key], tw = ctx.measureText(name).width, off = c.align === 'center' ? tw / 2 : 0;
