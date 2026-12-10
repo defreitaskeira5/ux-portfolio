@@ -34,11 +34,6 @@ const featuredAlt = lang === 'es'
         <a class="button button-primary" href={localizePath('/work', lang)}>{t('hero.cta')}</a>
       </div>
     </div>
-    {featured && (
-      <a class="scroll-cue" href="#latest">
-        <span>{t('hero.scroll')}</span><span class="scroll-line" aria-hidden="true"></span>
-      </a>
-    )}
   </section>
 
   {featured && (
@@ -46,7 +41,6 @@ const featuredAlt = lang === 'es'
       <div class="latest-inner container">
         <div class="latest-head">
           <h2 id="latest-title">{t('latest.title')}</h2>
-          <p class="latest-tag">{t('latest.tag')}</p>
         </div>
         <figure class="latest-image">
           <Image src={featuredImage} alt={featuredAlt} widths={[640, 960, 1280, 1600]} sizes="(max-width: 860px) 100vw, 58vw" loading="lazy" />
@@ -55,7 +49,7 @@ const featuredAlt = lang === 'es'
           <h3>{featured.data.title}</h3>
           <p>{t('latest.graduation')} {featured.data.summary}</p>
           <a class="button button-secondary latest-link" href={localizePath(`/work/${featured.slug}`, lang)}>
-            {t('readMore')}<span class="visually-hidden"> {featured.data.title}</span> <span aria-hidden="true">→</span>
+            {t('readMore')}<span class="visually-hidden"> {featured.data.title}</span>
           </a>
         </div>
       </div>
@@ -90,7 +84,7 @@ const featuredAlt = lang === 'es'
 
 <style>
   /* Hero: the map fills the first screen; the headline sits on top of it. */
-  .hero { position: relative; min-height: calc(100svh - var(--header-height, 80px) - 48px); display: flex; align-items: center; overflow: hidden; }
+  .hero { position: relative; min-height: calc(100svh - var(--header-height, 80px) - 6px); display: flex; align-items: center; overflow: hidden; }
   .hero-content { position: relative; z-index: 1; width: 100%; padding-block: var(--space-xl); pointer-events: none; }
   .hero h1 {
     max-width: 17ch; font-size: clamp(2.5rem, 0.9rem + 5.6vw, 6.75rem); line-height: 0.96; letter-spacing: -0.045em;
@@ -106,22 +100,6 @@ const featuredAlt = lang === 'es'
   .hero-word.is-active { opacity: 1; transform: none; filter: none; }
   .hero-word.is-leaving { opacity: 0; transform: translateY(-0.35em); filter: blur(6px); }
   .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-s) var(--space-l); margin-top: var(--space-l); pointer-events: auto; }
-
-  /* Scroll cue: tells visitors there is more below the first screen. */
-  .scroll-cue {
-    position: absolute; z-index: 2; left: 50%; bottom: var(--space-m); transform: translateX(-50%);
-    display: grid; justify-items: center; gap: var(--space-2xs, 8px); padding: 8px 12px;
-    font-size: var(--text-label); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
-    color: var(--color-muted); text-decoration: none;
-  }
-  .scroll-cue:hover { color: var(--color-heading); }
-  .scroll-line { position: relative; width: 1.5px; height: 40px; overflow: hidden; background: color-mix(in srgb, currentColor 25%, transparent); }
-  .scroll-line::after {
-    content: ''; position: absolute; inset: 0; background: #f5bccd;
-    transform: translateY(-100%); animation: scroll-drop 2s var(--ease-out) infinite;
-  }
-  @keyframes scroll-drop { 0% { transform: translateY(-100%); } 60%, 100% { transform: translateY(100%); } }
-  @media (prefers-reduced-motion: reduce) { .scroll-line::after { animation: none; transform: none; } }
 
   /* Latest work: a full-width band in the surface colour, so it reads as its own section.
      A soft rose dot field in the corner echoes the hero map. */
@@ -140,10 +118,6 @@ const featuredAlt = lang === 'es'
   }
   .latest-head { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-s) var(--space-l); }
   .latest-head h2 { font-size: var(--text-display); margin: 0; }
-  .latest-tag {
-    margin: 0; padding: 6px 14px; border: 1.5px solid color-mix(in srgb, #f5bccd 55%, transparent); border-radius: 999px;
-    font-size: var(--text-label); font-weight: 500; color: #f5bccd;
-  }
   .latest-image { grid-column: 1 / span 7; margin: 0; overflow: hidden; }
   .latest-image img { display: block; width: 100%; height: auto; transition: transform var(--duration-slow) var(--ease-out); }
   .latest-text { grid-column: 9 / -1; display: grid; gap: var(--space-s); padding-bottom: var(--space-xs); }
@@ -167,9 +141,8 @@ const featuredAlt = lang === 'es'
 
   @media (max-width: 860px) {
     /* short phones: keep room above the headline for the map */
-    .hero { align-items: flex-end; min-height: max(calc(100svh - var(--header-height, 80px) - 40px), 720px); }
-    .hero-content { padding-bottom: 128px; }
-    .scroll-cue { bottom: var(--space-s); }
+    .hero { align-items: flex-end; min-height: max(calc(100svh - var(--header-height, 80px) - 6px), 720px); }
+    .hero-content { padding-bottom: clamp(48px, 9vh, 96px); }
     .latest-image, .latest-text { grid-column: 1 / -1; }
     .latest::before { width: 80vw; height: 40%; }
   }
