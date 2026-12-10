@@ -48,7 +48,7 @@ const featuredAlt = lang === 'es'
         <div class="latest-text">
           <h3>{featured.data.title}</h3>
           <p>{t('latest.graduation')} {featured.data.summary}</p>
-          <a class="button button-secondary latest-link" href={localizePath(`/work/${featured.slug}`, lang)}>
+          <a class="button button-primary latest-link" href={localizePath(`/work/${featured.slug}`, lang)}>
             {t('readMore')}<span class="visually-hidden"> {featured.data.title}</span>
           </a>
         </div>
@@ -84,7 +84,7 @@ const featuredAlt = lang === 'es'
 
 <style>
   /* Hero: the map fills the first screen; the headline sits on top of it. */
-  .hero { position: relative; min-height: calc(100svh - var(--header-height, 80px) - 6px); display: flex; align-items: center; overflow: hidden; }
+  .hero { position: relative; min-height: calc(100svh - var(--header-height, 80px)); display: flex; align-items: center; overflow: hidden; }
   .hero-content { position: relative; z-index: 1; width: 100%; padding-block: var(--space-xl); pointer-events: none; }
   .hero h1 {
     max-width: 17ch; font-size: clamp(2.5rem, 0.9rem + 5.6vw, 6.75rem); line-height: 0.96; letter-spacing: -0.045em;
@@ -101,15 +101,17 @@ const featuredAlt = lang === 'es'
   .hero-word.is-leaving { opacity: 0; transform: translateY(-0.35em); filter: blur(6px); }
   .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-s) var(--space-l); margin-top: var(--space-l); pointer-events: auto; }
 
-  /* Latest work: a full-width band in the surface colour, so it reads as its own section.
-     A soft rose dot field in the corner echoes the hero map. */
+  /* Latest work: a full-width rose band (the map colour), so it reads as its own section.
+     Text turns dark burgundy on it; a soft dot field in the corner echoes the hero map. */
   .latest {
-    position: relative; background: var(--color-surface); overflow: hidden;
-    border-top: 1px solid color-mix(in srgb, #f5bccd 22%, transparent);
+    position: relative; overflow: hidden;
+    --band: #ec9fb6; background: var(--band); color: var(--color-bg);
   }
+  .latest :is(h2, h3, p) { color: var(--color-bg); }
+  .latest :focus-visible { outline-color: var(--color-bg); }
   .latest::before {
     content: ''; position: absolute; inset: 0 0 auto auto; width: min(46vw, 620px); height: 70%; pointer-events: none;
-    background: radial-gradient(circle, rgb(236 159 182 / 0.35) 1.2px, transparent 1.6px) 0 0 / 14px 14px;
+    background: radial-gradient(circle, rgb(42 12 22 / 0.22) 1.2px, transparent 1.6px) 0 0 / 14px 14px;
     mask-image: radial-gradient(ellipse at top right, black, transparent 70%);
   }
   .latest-inner {
@@ -141,7 +143,7 @@ const featuredAlt = lang === 'es'
 
   @media (max-width: 860px) {
     /* short phones: keep room above the headline for the map */
-    .hero { align-items: flex-end; min-height: max(calc(100svh - var(--header-height, 80px) - 6px), 720px); }
+    .hero { align-items: flex-end; min-height: max(calc(100svh - var(--header-height, 80px)), 720px); }
     .hero-content { padding-bottom: clamp(48px, 9vh, 96px); }
     .latest-image, .latest-text { grid-column: 1 / -1; }
     .latest::before { width: 80vw; height: 40%; }
