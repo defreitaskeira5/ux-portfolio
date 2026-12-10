@@ -4,6 +4,8 @@ export const site = {
   role: 'UX/UI Designer',
   email: 'keira@defreitas.es',
   linkedin: 'https://www.linkedin.com/in/keiradefreitas',
+  // WhatsApp chat link (Keira). The number stays behind the button, never shown as text.
+  whatsapp: 'https://wa.me/34648418687',
   cv: '/cv/keira-de-freitas-cv.pdf',
   // Which project the Home "Latest Work" feature shows. Independent of Work order.
   featuredProject: 'shark',
