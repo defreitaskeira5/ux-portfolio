@@ -236,3 +236,4 @@ Keira felt the dark burgundy and mint look read like a tech company and had no w
 - **Placeholders:** until there is a third project, two images marked "Project three, placeholder image" hold its place in the circle (Keira asked to see three projects). They must be replaced or removed before launch.
 - **Removed:** the coastline journey map, its data and generation script.
 - **Other pages:** restyled through the tokens only; the project tile overlay keeps light text on its dark overlay.
+- About teaser (Keira, 10 December 2026): no blush band; it sits on the cream page like the other sections. "More about me" is a burgundy button that gives a playful wiggle every four seconds to invite a click; it stops on hover and focus, and stays still with reduced motion.
