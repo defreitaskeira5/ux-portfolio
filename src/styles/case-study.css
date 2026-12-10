@@ -113,3 +113,6 @@ main > article.cs { padding-block: 0 var(--space-section); }
   .cs-meta { grid-template-columns: minmax(0, 1fr); }
   .cs-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* The Shark colour palette is shown small enough to see all at once (Keira). */
+.cs-palette img { width: auto; max-width: 100%; max-height: min(60vh, 520px); }
