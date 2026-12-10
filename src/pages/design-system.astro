@@ -6,21 +6,20 @@ import sharkCover from '../assets/projects/shark/mockups/mockup-06.webp';
 import troostCover from '../assets/projects/troostonline/design/light-a-star-01.webp';
 
 const colours = [
-  { name: 'Warm cream', token: '--color-cream', hex: '#FAF7F2', role: 'Page background', contrast: 'Base' },
-  { name: 'Alabaster', token: '--color-alabaster', hex: '#F3EFE8', role: 'Raised surfaces and quiet separation', contrast: 'Surface' },
-  { name: 'Espresso ink', token: '--color-ink', hex: '#231B1E', role: 'Body text', contrast: '15.8 : 1' },
-  { name: 'Velvet burgundy', token: '--color-burgundy', hex: '#591627', role: 'Display headings, primary buttons, links', contrast: '12.5 : 1' },
-  { name: 'Burgundy deep', token: '--color-burgundy-deep', hex: '#641B2E', role: 'Burgundy hover and active', contrast: '11.3 : 1' },
-  { name: 'Plum', token: '--color-plum', hex: '#5B2A63', role: 'Labels, active states, focus ring', contrast: '10.1 : 1' },
-  { name: 'Plum soft', token: '--color-plum-soft', hex: '#6E3577', role: 'Plum hover and active', contrast: '8.1 : 1' },
-  { name: 'Warm taupe', token: '--color-taupe', hex: '#5E5356', role: 'Captions and metadata', contrast: '6.9 : 1' },
-  { name: 'Champagne gold', token: '--color-gold', hex: '#C49A45', role: 'Fine details only, never text on cream', contrast: '2.4 : 1, decorative' },
+  { name: 'Deep burgundy', token: '--color-bg', hex: '#2A0C16', role: 'Page background', contrast: 'Base' },
+  { name: 'Burgundy surface', token: '--color-surface', hex: '#3A1220', role: 'Raised surfaces: footer, image backgrounds', contrast: 'Surface' },
+  { name: 'Cream text', token: '--color-text', hex: '#F6ECE6', role: 'Body text', contrast: '15.5 : 1' },
+  { name: 'Light heading', token: '--color-heading', hex: '#FFF4EC', role: 'Headings and links', contrast: '16.7 : 1' },
+  { name: 'White', token: '--color-heading-strong', hex: '#FFFFFF', role: 'Heading and link hover', contrast: '18 : 1' },
+  { name: 'Cool mint', token: '--color-accent', hex: '#A3F2E2', role: 'Labels, active states, primary button, focus', contrast: '14.1 : 1' },
+  { name: 'Mint light', token: '--color-accent-strong', hex: '#C8F8EE', role: 'Accent hover', contrast: '16 : 1' },
+  { name: 'Soft rose', token: '--color-muted', hex: '#E9C3CF', role: 'Captions and metadata', contrast: '11.3 : 1' },
 ];
 ---
 <SystemLayout title="Design system">
   <header class="container section ds-intro">
     <h1 class="display">Design system</h1>
-    <p class="lead">Every colour, font, button and detail of the portfolio, in one place, before any real page uses them. Everything here comes from your design direction. Your choices from the first review are applied: Cormorant Garamond with DM Sans, medium cut corners, sharp tiles and no italic headlines.</p>
+    <p class="lead">Every colour, font, button and detail of the portfolio, in one place, before any real page uses them. The look is direction B, chosen on 10 December 2026: Space Grotesk for everything, deep burgundy with cream text, and a cool mint accent. Buttons and tiles are square, and headlines are never italic.</p>
   </header>
 
   <section class="container section" aria-labelledby="type-title">
@@ -29,11 +28,11 @@ const colours = [
       <p class="display" data-reveal>I'm Keira, a UX/UI Designer interested in creating meaningful digital experiences.</p>
       <div class="specimen-grid">
         <div>
-          <p class="caption">Page title · serif</p>
+          <p class="caption">Page title</p>
           <p class="h1-sample">Shark</p>
         </div>
         <div>
-          <p class="caption">Section title · serif</p>
+          <p class="caption">Section title</p>
           <p class="h2-sample">Research and discovery</p>
         </div>
         <div>
@@ -161,7 +160,7 @@ const colours = [
     <div class="container">
       <h2 id="open-title">Decided</h2>
       <ul class="choices">
-        <li><strong>Fonts:</strong> Cormorant Garamond for display and section titles, DM Sans for everything else.</li>
+        <li><strong>Font:</strong> Space Grotesk for everything, bold with tight spacing for headings.</li>
         <li><strong>Headlines:</strong> upright, no italic.</li>
         <li><strong>Primary button:</strong> medium cut corners (10px).</li>
         <li><strong>Project tiles:</strong> sharp corners.</li>
@@ -179,8 +178,8 @@ const colours = [
   .specimen { display: grid; gap: var(--space-xl); margin-top: var(--space-l); }
   .specimen .display { max-width: 18ch; }
   .specimen-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); align-items: end; }
-  .h1-sample { font: var(--serif-weight) var(--text-h1) / var(--leading-display) var(--font-serif); color: var(--color-burgundy); }
-  .h2-sample { font: var(--serif-weight) var(--text-h2) / var(--leading-display) var(--font-serif); color: var(--color-burgundy); }
+  .h1-sample { font: var(--display-weight) var(--text-h1) / var(--leading-display) var(--font-display); color: var(--color-heading); }
+  .h2-sample { font: var(--display-weight) var(--text-h2) / var(--leading-display) var(--font-display); color: var(--color-heading); }
   .h3-sample { font: 600 var(--text-h3) / 1.3 var(--font-sans); }
   .specimen-grid .caption, .body-sample .caption { margin-bottom: var(--space-xs); }
   .body-sample { display: grid; gap: var(--space-s); }
@@ -201,17 +200,17 @@ const colours = [
 
   .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--gutter); }
   .detail-card { display: grid; gap: var(--space-2xs); align-content: end; min-height: 220px; padding: var(--space-l); }
-  .detail-card.cream { background: var(--color-cream); box-shadow: var(--shadow-tile); }
-  .detail-card.alabaster { background: var(--color-alabaster); }
-  .detail-card.gold-detail { background: var(--color-cream); border-top: 1px solid var(--color-gold); box-shadow: var(--shadow-tile); }
+  .detail-card.cream { background: var(--color-bg); box-shadow: var(--shadow-tile); }
+  .detail-card.alabaster { background: var(--color-surface); }
+  .detail-card.gold-detail { background: var(--color-bg); border-top: 1px solid var(--color-line); box-shadow: var(--shadow-tile); }
 
   .motion-demo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-l); }
-  .curtain { position: relative; width: min(100%, 520px); height: 140px; background: var(--color-burgundy); overflow: hidden; }
-  .curtain span { position: absolute; inset: 0; background: var(--color-cream); transform-origin: left; transition: transform var(--duration-slow) var(--ease-curtain); }
+  .curtain { position: relative; width: min(100%, 520px); height: 140px; background: var(--color-heading); overflow: hidden; }
+  .curtain span { position: absolute; inset: 0; background: var(--color-bg); transform-origin: left; transition: transform var(--duration-slow) var(--ease-curtain); }
   .curtain.open span { transform: scaleX(0); }
 
   .grid-demo { height: 160px; row-gap: 0; }
-  .grid-demo span { background: color-mix(in srgb, var(--color-plum) 10%, transparent); }
+  .grid-demo span { background: color-mix(in srgb, var(--color-accent) 10%, transparent); }
 
   .choices { display: grid; gap: var(--space-s); padding-left: 1.2em; max-width: var(--measure); }
 

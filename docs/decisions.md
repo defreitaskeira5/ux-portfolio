@@ -174,3 +174,14 @@ Written product-first, like Shark, with Light a Star as the focus and the wider 
 - A Contact page was built, then removed at Keira's request: it had no content beyond what the footer already shows on every page. This overrides the dedicated Contact page in portfolio-structure.md and design-direction.md.
 - "Contact" stays in the top menu and goes to the "Let's talk" section on Home (/#contact, /es/#contact) from every page (Keira). In the mobile menu it closes the menu first. /contact no longer exists.
 - The Home contact section is designed with the Home page (stage 11); its button to /contact was removed.
+
+## New look: direction B, "Dark and bold" (10 December 2026)
+
+Keira found the Warm Editorial Luxury look elegant but not modern, and wanted to change the whole look while keeping the layout and content. She chose direction B from three options, with a cool mint accent instead of orange. **This replaces the visual direction in design-direction.md** (palette, typography, paper grain, chamfer, gold details, champagne shimmer); where they conflict, this section wins.
+
+- Feel: bold and confident, with some playfulness. Reference for confidence and big type: dept.global (not to be copied).
+- Type: Space Grotesk (variable) for everything. Headings weight 600 with tight tracking (-0.035em). No serif and no italic headlines.
+- Colour: deep burgundy background #2a0c16, burgundy surface #3a1220, cream text #f6ece6, light headings #fff4ec, cool mint accent #a3f2e2 (labels, active states, primary button, focus, globe), soft rose #e9c3cf for captions and metadata. All text colours pass WCAG AAA on the background.
+- Removed: the paper grain, the chamfered button corner (buttons are square), gold lines (fine lines now use the mint at low opacity).
+- Tokens were renamed to describe their role (--color-bg, --color-surface, --color-text, --color-heading, --color-accent, --color-muted, --color-line, --font-display) so the code no longer refers to the old colour names.
+- Still to revisit in the new look: the Home hero (undecided), the light-blue TroostOnline mockup background, and motion (the old "golden shimmer" idea no longer applies).

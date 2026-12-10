@@ -12,12 +12,12 @@ main p + p, main p + .button, main p + a { margin-top: var(--space-s); }
 
 .placeholder {
   display: grid; place-items: center; min-height: 240px; padding: var(--space-m);
-  background: var(--color-alabaster);
-  outline: 1px dashed color-mix(in srgb, var(--color-taupe) 45%, transparent); outline-offset: -12px;
-  color: var(--color-taupe); font-size: var(--text-small); text-align: center;
+  background: var(--color-surface);
+  outline: 1px dashed color-mix(in srgb, var(--color-muted) 45%, transparent); outline-offset: -12px;
+  color: var(--color-muted); font-size: var(--text-small); text-align: center;
 }
 .placeholder.tall { min-height: clamp(300px, 45vw, 520px); }
-.placeholder-text { color: var(--color-taupe); font-size: var(--text-small); font-style: italic; }
+.placeholder-text { color: var(--color-muted); font-size: var(--text-small); font-style: italic; }
 
 .hero { display: grid; gap: var(--space-l); }
 .hero-text { display: grid; gap: var(--space-m); justify-items: start; max-width: 900px; }
@@ -33,7 +33,7 @@ main p + p, main p + .button, main p + a { margin-top: var(--space-s); }
 .case-intro dt { font-weight: 600; }
 .case-intro dd { margin: 0; }
 .case-body h2 { padding-top: var(--space-xl); }
-.case-body h2::after { content: '  (section placeholder)'; font: italic 400 var(--text-small) var(--font-sans); color: var(--color-taupe); }
+.case-body h2::after { content: '  (section placeholder)'; font: italic 400 var(--text-small) var(--font-sans); color: var(--color-muted); }
 .case-nav { display: grid; gap: var(--space-m); padding-top: var(--space-2xl); }
 .case-nav ul { padding-left: 1.2em; }
 

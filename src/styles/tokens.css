@@ -1,27 +1,30 @@
 /*
-  Design tokens: Warm Editorial Luxury & Crafted Detail.
-  Source of truth: docs/design-direction.md and docs/decisions.md.
+  Design tokens: Dark and bold (direction B, cool mint accent), chosen by Keira on 10 December 2026.
+  Source of truth: docs/decisions.md. This replaces the earlier "Warm Editorial Luxury" look.
   Change a value here and it changes everywhere.
 */
 
 :root {
-  /* Colour. Contrast ratios are against --color-cream. */
-  --color-cream: #faf7f2;      /* page background */
-  --color-alabaster: #f3efe8;  /* raised surfaces, tonal separation */
-  --color-ink: #231b1e;        /* body text, 15.8:1 */
-  --color-burgundy: #591627;   /* protagonist: display headings, primary actions, 12.5:1 */
-  --color-burgundy-deep: #641b2e; /* burgundy hover and active */
-  --color-plum: #5b2a63;       /* personal accent: labels, active states, 10.1:1 */
-  --color-plum-soft: #6e3577;  /* plum hover and active, 8.1:1 */
-  --color-gold: #c49a45;       /* fine non-text details only, 2.4:1: never for text on cream */
-  --color-taupe: #5e5356;      /* captions and metadata, 6.9:1 */
-  --color-overlay: rgb(35 27 30 / 0.74); /* project tile overlay (ink) */
+  color-scheme: dark;
 
-  /* Type families: Cormorant Garamond + DM Sans (Keira's choice, pairing B). */
-  --font-serif: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
-  --font-sans: 'DM Sans Variable', 'DM Sans', system-ui, sans-serif;
-  --serif-weight: 500;
-  --serif-scale: 1.12; /* Cormorant has a small x-height, so serif sizes run slightly larger */
+  /* Colour. Contrast ratios are against --color-bg; all text colours pass WCAG AAA. */
+  --color-bg: #2a0c16;             /* deep burgundy page background */
+  --color-surface: #3a1220;        /* raised surfaces: footer, image backgrounds */
+  --color-text: #f6ece6;           /* body text, 15.5:1 */
+  --color-heading: #fff4ec;        /* headings and links, 16.7:1 */
+  --color-heading-strong: #ffffff; /* heading and link hover */
+  --color-accent: #a3f2e2;         /* cool mint: labels, active states, primary button, focus, 14.1:1 */
+  --color-accent-strong: #c8f8ee;  /* accent hover */
+  --color-line: #a3f2e2;           /* fine lines and frames (usually mixed with transparency) */
+  --color-muted: #e9c3cf;          /* captions and metadata: a soft rose tint of the burgundy, 11.3:1 */
+  --color-overlay: rgb(20 5 10 / 0.82); /* project tile overlay */
+
+  /* Type: Space Grotesk for everything (Keira: all sans-serif). */
+  --font-display: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
+  --font-sans: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
+  --display-weight: 600;
+  --display-scale: 1;
+  --display-tracking: -0.035em;
 
   /* Type scale: fluid between small phones and wide desktops. */
   --text-label: 0.8125rem;                                   /* 13px */
@@ -29,13 +32,13 @@
   --text-body: clamp(1.0625rem, 1rem + 0.25vw, 1.125rem);    /* 17 to 18px */
   --text-lead: clamp(1.1875rem, 1.05rem + 0.55vw, 1.375rem);
   --text-h3: clamp(1.25rem, 1.12rem + 0.5vw, 1.5rem);        /* sans subsection titles */
-  --text-h2: calc(clamp(2rem, 1.5rem + 2vw, 3rem) * var(--serif-scale));
-  --text-h1: calc(clamp(2.75rem, 1.9rem + 3.6vw, 4.75rem) * var(--serif-scale));
-  --text-display: calc(clamp(3.25rem, 2rem + 5.4vw, 6rem) * var(--serif-scale));
+  --text-h2: calc(clamp(2rem, 1.5rem + 2vw, 3rem) * var(--display-scale));
+  --text-h1: calc(clamp(2.75rem, 1.9rem + 3.6vw, 4.75rem) * var(--display-scale));
+  --text-display: calc(clamp(3.25rem, 2rem + 5.4vw, 6rem) * var(--display-scale));
 
   --leading-body: 1.6;
-  --leading-display: 1.1;
-  --measure: 58ch; /* about 70 to 75 characters in DM Sans */
+  --leading-display: 1.02;
+  --measure: 60ch; /* about 70 to 75 characters in Space Grotesk */
 
   /* Layout: 12 columns on desktop, 8 on tablet, 1 on mobile. */
   --page-margin: clamp(20px, 7vw, 120px);
@@ -54,10 +57,10 @@
   --space-section: clamp(80px, 10vw, 160px);
 
   /* Architectural geometry */
-  --chamfer: 10px;   /* cut corner of primary buttons (medium, chosen by Keira), the Madrid tile nod */
+  --chamfer: 0px;    /* the cut corner of the old look is off: buttons are plain and square */
   --radius: 0;       /* everything else stays sharp, project tiles included */
 
-  /* Motion: unhurried, like a theatre curtain opening. */
+  /* Motion */
   --ease-curtain: cubic-bezier(0.65, 0, 0.35, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --duration-quick: 200ms;
@@ -65,8 +68,8 @@
   --duration-slow: 600ms;
   --reveal-distance: 16px;
 
-  /* Elevation: soft, natural, warm-tinted shadows for tiles on stone. */
-  --shadow-tile: 0 1px 2px rgb(35 27 30 / 0.06), 0 12px 32px -12px rgb(35 27 30 / 0.22);
+  /* Elevation: deep shadows for tiles and tooltips on the dark background. */
+  --shadow-tile: 0 1px 2px rgb(0 0 0 / 0.25), 0 16px 40px -14px rgb(0 0 0 / 0.6);
 }
 
 /* Motion off: the visitor's system setting or the site's own toggle. */

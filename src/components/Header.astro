@@ -66,12 +66,12 @@ const links = site.nav.map((item) => {
     position: sticky;
     top: 0;
     z-index: 50;
-    background: color-mix(in srgb, var(--color-cream) 92%, transparent);
+    background: color-mix(in srgb, var(--color-bg) 92%, transparent);
     backdrop-filter: blur(14px) saturate(1.1);
     -webkit-backdrop-filter: blur(14px) saturate(1.1);
     transition: box-shadow var(--duration) var(--ease-out), background-color var(--duration) var(--ease-out);
   }
-  .site-header.is-scrolled { box-shadow: 0 10px 30px -22px rgb(35 27 30 / 0.45); }
+  .site-header.is-scrolled { box-shadow: 0 12px 30px -20px rgb(0 0 0 / 0.7); }
   .header-inner {
     display: flex;
     align-items: center;
@@ -84,17 +84,17 @@ const links = site.nav.map((item) => {
   }
 
   .wordmark {
-    font-family: var(--font-serif);
-    font-weight: var(--serif-weight);
-    font-size: calc(1.375rem * var(--serif-scale));
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-size: calc(1.375rem * var(--display-scale));
     line-height: 1;
-    color: var(--color-burgundy);
+    color: var(--color-heading);
     text-decoration: none;
     padding-block: var(--space-xs);
     position: relative;
     z-index: 2;
   }
-  .wordmark:hover { color: var(--color-plum); }
+  .wordmark:hover { color: var(--color-accent); }
 
   .header-desktop { display: flex; align-items: center; gap: clamp(40px, 6vw, 88px); }
   .nav-links { display: flex; gap: clamp(24px, 3vw, 44px); margin: 0; padding: 0; list-style: none; }
@@ -103,20 +103,20 @@ const links = site.nav.map((item) => {
     padding-block: var(--space-xs);
     font-size: var(--text-small);
     font-weight: 500;
-    color: var(--color-ink);
+    color: var(--color-text);
     text-decoration-color: transparent;
     text-underline-offset: 0.5em;
     text-decoration-thickness: 1.5px;
   }
-  .nav-links a:hover { color: var(--color-burgundy); text-decoration-color: color-mix(in srgb, var(--color-burgundy) 40%, transparent); }
-  .nav-links a[aria-current='page'] { color: var(--color-burgundy); text-decoration-color: var(--color-plum); }
+  .nav-links a:hover { color: var(--color-heading); text-decoration-color: color-mix(in srgb, var(--color-heading) 40%, transparent); }
+  .nav-links a[aria-current='page'] { color: var(--color-heading); text-decoration-color: var(--color-accent); }
 
   /* EN | ES: smaller and set apart from the menu (docs/decisions.md). */
   .lang-switch { display: flex; align-items: center; margin: 0; padding: 0; list-style: none; font-size: var(--text-label); letter-spacing: 0.02em; }
-  .lang-switch li + li::before { content: '|'; color: color-mix(in srgb, var(--color-taupe) 50%, transparent); }
-  .lang-switch a { display: inline-block; padding: 14px 8px; color: var(--color-taupe); text-decoration: none; }
-  .lang-switch a:hover { color: var(--color-burgundy); }
-  .lang-switch a[aria-current='true'] { color: var(--color-ink); font-weight: 600; }
+  .lang-switch li + li::before { content: '|'; color: color-mix(in srgb, var(--color-muted) 50%, transparent); }
+  .lang-switch a { display: inline-block; padding: 14px 8px; color: var(--color-muted); text-decoration: none; }
+  .lang-switch a:hover { color: var(--color-heading); }
+  .lang-switch a[aria-current='true'] { color: var(--color-text); font-weight: 600; }
 
   .menu-toggle {
     display: none;
@@ -125,7 +125,7 @@ const links = site.nav.map((item) => {
     min-height: 44px;
     padding: 0 0 0 var(--space-xs);
     font: 500 var(--text-small) / 1 var(--font-sans);
-    color: var(--color-ink);
+    color: var(--color-text);
     background: none;
     border: 0;
     cursor: pointer;
@@ -146,7 +146,7 @@ const links = site.nav.map((item) => {
     justify-content: space-between;
     gap: var(--space-xl);
     padding: 120px var(--page-margin) var(--space-xl);
-    background: var(--color-cream);
+    background: var(--color-bg);
     overflow-y: auto;
     clip-path: inset(0 0 100% 0);
     transition: clip-path var(--duration-slow) var(--ease-curtain);
@@ -158,14 +158,14 @@ const links = site.nav.map((item) => {
   .menu-links a {
     display: inline-block;
     padding-block: var(--space-2xs);
-    font-family: var(--font-serif);
-    font-weight: var(--serif-weight);
-    font-size: calc(clamp(2.5rem, 9vw, 3.5rem) * var(--serif-scale));
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-size: calc(clamp(2.5rem, 9vw, 3.5rem) * var(--display-scale));
     line-height: 1.1;
-    color: var(--color-burgundy);
+    color: var(--color-heading);
     text-decoration: none;
   }
-  .menu-links a[aria-current='page'] { color: var(--color-plum); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.18em; }
+  .menu-links a[aria-current='page'] { color: var(--color-accent); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.18em; }
   .menu-footer { display: grid; gap: var(--space-s); justify-items: start; }
   .menu-footer .lang-switch { font-size: var(--text-small); }
   .menu-footer .lang-switch a { padding: 12px 10px; }

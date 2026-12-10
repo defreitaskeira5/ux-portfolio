@@ -9,8 +9,7 @@
     "check": "astro check"
   },
   "dependencies": {
-    "@fontsource-variable/dm-sans": "^5.3.1",
-    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
     "astro": "^7.4.14",
     "d3-geo": "^3.1.2",
     "topojson-client": "^3.1.0",

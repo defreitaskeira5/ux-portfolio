@@ -8,7 +8,7 @@
   padding-inline: var(--page-margin);
 }
 .section { padding-block: var(--space-section); }
-.surface { background: var(--color-alabaster); }
+.surface { background: var(--color-surface); }
 
 /* 12 columns on desktop, 8 on tablet, 1 on mobile. */
 .grid {
@@ -24,7 +24,7 @@
    The colour sits on a pseudo-element so the cut corners never clip the focus ring. */
 .button {
   --button-bg: transparent;
-  --button-fg: var(--color-burgundy);
+  --button-fg: var(--color-heading);
   position: relative;
   isolation: isolate;
   display: inline-flex;
@@ -50,7 +50,7 @@
 }
 .button:hover { color: var(--button-fg); }
 
-.button-primary { --button-bg: var(--color-burgundy); --button-fg: var(--color-cream); }
+.button-primary { --button-bg: var(--color-accent); --button-fg: var(--color-bg); }
 .button-primary::before {
   clip-path: polygon(
     var(--chamfer) 0, calc(100% - var(--chamfer)) 0, 100% var(--chamfer),
@@ -58,12 +58,12 @@
     var(--chamfer) 100%, 0 calc(100% - var(--chamfer)), 0 var(--chamfer)
   );
 }
-.button-primary:hover, .button-primary:active { --button-bg: var(--color-plum); }
+.button-primary:hover, .button-primary:active { --button-bg: var(--color-accent-strong); }
 
-/* Secondary: flat, straight edges, outlined. */
-.button-secondary { --button-fg: var(--color-burgundy); }
+/* Secondary: outlined. */
+.button-secondary { --button-fg: var(--color-heading); }
 .button-secondary::before { box-shadow: inset 0 0 0 1.5px currentColor; }
-.button-secondary:hover { --button-bg: var(--color-alabaster); --button-fg: var(--color-plum); }
+.button-secondary:hover { --button-bg: var(--color-surface); --button-fg: var(--color-accent); }
 
 .button .arrow { transition: transform var(--duration) var(--ease-out); }
 .button:hover .arrow { transform: translateX(3px); }
@@ -78,7 +78,7 @@
   font-size: var(--text-label);
   font-weight: 500;
   line-height: 1.5;
-  color: var(--color-plum);
+  color: var(--color-accent);
 }
 .labels li { white-space: nowrap; }
 
@@ -101,7 +101,7 @@
   position: relative;
   display: block;
   overflow: hidden;
-  background: var(--color-alabaster);
+  background: var(--color-surface);
   box-shadow: var(--shadow-tile);
 }
 .tile-media img {
@@ -119,7 +119,7 @@
   gap: var(--space-3xs);
   padding: clamp(var(--space-s), 3vw, var(--space-l));
   background: var(--color-overlay);
-  color: var(--color-cream);
+  color: var(--color-text);
   font-size: var(--text-small);
   opacity: 0;
   transition: opacity var(--duration) var(--ease-curtain);
@@ -134,15 +134,15 @@
 
 /* Museum-style placard beside each project on the Work page. */
 .tile-placard { display: grid; gap: var(--space-2xs); max-width: 30ch; }
-.placard-text { font-size: var(--text-small); line-height: 1.55; color: var(--color-ink); }
-.tile-placeholder .tile-placard p { font-size: var(--text-small); font-style: italic; color: var(--color-taupe); }
+.placard-text { font-size: var(--text-small); line-height: 1.55; color: var(--color-text); }
+.tile-placeholder .tile-placard p { font-size: var(--text-small); font-style: italic; color: var(--color-muted); }
 
 /* Placeholder for a project that is not ready yet. */
-.tile-empty { display: grid; place-items: center; box-shadow: none; outline: 1px dashed color-mix(in srgb, var(--color-taupe) 40%, transparent); outline-offset: -14px; color: var(--color-taupe); font-size: var(--text-small); }
-.tile-placeholder .tile-title { color: var(--color-taupe); }
-.tile-title { font-size: calc(clamp(1.625rem, 1.3rem + 1vw, 2.125rem) * var(--serif-scale)); line-height: 1.1; }
-.tile-title a { color: var(--color-ink); text-decoration: none; }
-.tile-title a:hover { color: var(--color-burgundy); }
+.tile-empty { display: grid; place-items: center; box-shadow: none; outline: 1px dashed color-mix(in srgb, var(--color-muted) 40%, transparent); outline-offset: -14px; color: var(--color-muted); font-size: var(--text-small); }
+.tile-placeholder .tile-title { color: var(--color-muted); }
+.tile-title { font-size: calc(clamp(1.625rem, 1.3rem + 1vw, 2.125rem) * var(--display-scale)); line-height: 1.1; }
+.tile-title a { color: var(--color-text); text-decoration: none; }
+.tile-title a:hover { color: var(--color-heading); }
 .tile-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 var(--space-m); }
 .tile-footer .text-link { min-height: 40px; }
 

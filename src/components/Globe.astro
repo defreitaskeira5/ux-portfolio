@@ -15,9 +15,9 @@ const byKey = Object.fromEntries(items.map((i) => [i.key, i]));
       <svg class="globe-svg" viewBox={`0 0 ${SIZE} ${SIZE}`} role="img" aria-label={label}>
         <defs>
           <radialGradient id="globe-shade" cx="38%" cy="32%" r="75%">
-            <stop offset="0%" stop-color="#fffdf9" />
-            <stop offset="70%" stop-color="#f3efe8" />
-            <stop offset="100%" stop-color="#e9e1d5" />
+            <stop offset="0%" stop-color="#4f1a2c" />
+            <stop offset="70%" stop-color="#3a1220" />
+            <stop offset="100%" stop-color="#2f0e19" />
           </radialGradient>
         </defs>
         <path class="g-sphere" d={g.sphere} fill="url(#globe-shade)" />
@@ -61,34 +61,34 @@ const byKey = Object.fromEntries(items.map((i) => [i.key, i]));
   .globe-stage { position: relative; width: min(100%, 440px); }
   .globe-svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; cursor: grab; user-select: none; }
   .globe-svg:active { cursor: grabbing; }
-  .g-grat { fill: none; stroke: color-mix(in srgb, var(--color-gold) 55%, transparent); stroke-width: 0.5; }
-  .g-land { fill: color-mix(in srgb, var(--color-burgundy) 9%, var(--color-alabaster)); stroke: color-mix(in srgb, var(--color-burgundy) 28%, transparent); stroke-width: 0.5; }
-  .g-rim { fill: none; stroke: color-mix(in srgb, var(--color-burgundy) 35%, transparent); stroke-width: 1; }
-  .g-leader { stroke: color-mix(in srgb, var(--color-ink) 45%, transparent); stroke-width: 0.75; }
+  .g-grat { fill: none; stroke: color-mix(in srgb, var(--color-line) 22%, transparent); stroke-width: 0.5; }
+  .g-land { fill: color-mix(in srgb, var(--color-accent) 16%, var(--color-surface)); stroke: color-mix(in srgb, var(--color-accent) 40%, transparent); stroke-width: 0.5; }
+  .g-rim { fill: none; stroke: color-mix(in srgb, var(--color-accent) 35%, transparent); stroke-width: 1; }
+  .g-leader { stroke: color-mix(in srgb, var(--color-text) 45%, transparent); stroke-width: 0.75; }
   .g-hit { fill: transparent; cursor: pointer; }
-  .g-dot { fill: var(--color-burgundy); stroke: var(--color-gold); stroke-width: 2; transition: r var(--duration-quick) var(--ease-out), fill var(--duration-quick) var(--ease-out); pointer-events: none; }
-  .g-label { font: 500 13px var(--font-sans); fill: var(--color-ink); pointer-events: none; paint-order: stroke; stroke: var(--color-cream); stroke-width: 3px; stroke-linejoin: round; }
-  .g-marker.is-active .g-dot { fill: var(--color-plum); r: 7; }
-  .g-marker.is-active .g-label { fill: var(--color-plum); }
+  .g-dot { fill: var(--color-accent); stroke: var(--color-bg); stroke-width: 2; transition: r var(--duration-quick) var(--ease-out), fill var(--duration-quick) var(--ease-out); pointer-events: none; }
+  .g-label { font: 500 13px var(--font-sans); fill: var(--color-text); pointer-events: none; paint-order: stroke; stroke: var(--color-bg); stroke-width: 3px; stroke-linejoin: round; }
+  .g-marker.is-active .g-dot { fill: var(--color-heading-strong); r: 7; }
+  .g-marker.is-active .g-label { fill: var(--color-accent); }
 
   .globe-tip {
     position: absolute; z-index: 1; max-width: 220px; margin: 0; padding: var(--space-2xs) var(--space-xs);
-    font-size: var(--text-small); line-height: 1.45; color: var(--color-ink);
-    background: var(--color-cream); box-shadow: var(--shadow-tile); pointer-events: none;
+    font-size: var(--text-small); line-height: 1.45; color: var(--color-text);
+    background: var(--color-bg); box-shadow: var(--shadow-tile); pointer-events: none;
     transform: translate(-50%, calc(-100% - 18px));
   }
-  .globe-hint { font-size: var(--text-small); color: var(--color-taupe); text-align: center; }
+  .globe-hint { font-size: var(--text-small); color: var(--color-muted); text-align: center; }
 
   .places { display: grid; gap: var(--space-m); margin: 0; padding: 0; list-style: none; counter-reset: place; }
-  .place { display: grid; gap: var(--space-3xs); padding-left: var(--space-s); border-left: 1px solid color-mix(in srgb, var(--color-gold) 60%, transparent); transition: border-color var(--duration-quick) var(--ease-out); }
+  .place { display: grid; gap: var(--space-3xs); padding-left: var(--space-s); border-left: 1px solid color-mix(in srgb, var(--color-line) 60%, transparent); transition: border-color var(--duration-quick) var(--ease-out); }
   .place-city {
     justify-self: start; min-height: 44px; padding: 0; background: none; border: 0; cursor: pointer;
-    font: var(--serif-weight) calc(1.625rem * var(--serif-scale)) / 1.1 var(--font-serif); color: var(--color-burgundy); text-align: left;
+    font: var(--display-weight) calc(1.625rem * var(--display-scale)) / 1.1 var(--font-display); color: var(--color-heading); text-align: left;
   }
-  .place-city:hover { color: var(--color-plum); }
+  .place-city:hover { color: var(--color-accent); }
   .place-note { font-size: var(--text-small); line-height: 1.55; max-width: 36ch; }
-  .place.is-active { border-left-color: var(--color-plum); }
-  .place.is-active .place-city { color: var(--color-plum); }
+  .place.is-active { border-left-color: var(--color-accent); }
+  .place.is-active .place-city { color: var(--color-accent); }
 
   @media (max-width: 860px) {
     .globe-block { grid-template-columns: minmax(0, 1fr); }
