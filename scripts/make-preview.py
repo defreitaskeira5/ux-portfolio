@@ -2,11 +2,15 @@
 
 Used only to publish private previews for review: links become relative and
 stylesheets are inlined, so the pages work inside a preview viewer.
+It builds the site itself with PUBLIC_SHOW_PLACEHOLDERS=true, so review-only placeholders
+(the "Project three" cards on Home) appear here but never in a normal, public build.
 Usage: python3 scripts/make-preview.py <output-folder>
 """
-import glob, os, re, shutil, sys
+import glob, os, re, shutil, subprocess, sys
 
-out = sys.argv[1]
+out = os.path.abspath(sys.argv[1])
+subprocess.run(['npx', 'astro', 'build'], check=True, stdout=subprocess.DEVNULL,
+               env={**os.environ, 'PUBLIC_SHOW_PLACEHOLDERS': 'true'})
 shutil.rmtree(out, ignore_errors=True)
 shutil.copytree('dist', out)
 os.chdir(out)

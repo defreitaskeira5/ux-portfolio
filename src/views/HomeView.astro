@@ -21,14 +21,15 @@ const featuredAlt = lang === 'es'
   : "A hand holding a phone in a dark room, showing Shark's home screen with coping cards.";
 
 // Six images circle the headline, two per project. Until there is a third project, two clearly marked
-// placeholders hold its place (Keira asked to see three projects); they must be replaced before launch.
+// placeholders hold its place, in the review preview only (Keira): a public build leaves them out.
+const showPlaceholders = import.meta.env.PUBLIC_SHOW_PLACEHOLDERS === 'true';
 const orbitSrc = await Promise.all([featuredImage, starMockup, sharkScreens, starScreen].map((src) => getImage({ src, width: 560 })));
 const morphSrc = await getImage({ src: featuredImage, width: 1600 });
 const placeholder = lang === 'es' ? { title: 'Proyecto tres', note: 'imagen provisional' } : { title: 'Project three', note: 'placeholder image' };
 const orbit = [
   { src: orbitSrc[0].src, w: 250, h: 160 }, { src: orbitSrc[1].src, w: 240, h: 150 }, { ph: 1, w: 200, h: 140 },
   { src: orbitSrc[2].src, w: 230, h: 145 }, { src: orbitSrc[3].src, w: 200, h: 152 }, { ph: 2, w: 210, h: 150 },
-];
+].filter((it) => showPlaceholders || !it.ph);
 
 // "What I do" and the About teaser: drafted from docs/about-me.md (UX/UI skills, profile). Drafts for Keira to review.
 const more = {
