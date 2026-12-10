@@ -13,8 +13,10 @@
   --color-text: #2a0c16;           /* body text, 16.7:1 */
   --color-heading: #5b0f2a;        /* burgundy headings and links, 12.6:1 */
   --color-heading-strong: #2a0c16; /* heading and link hover */
-  --color-accent: #5b0f2a;         /* burgundy: primary button, active states, focus */
+  --color-accent: #5b0f2a;         /* burgundy: active states, focus */
   --color-accent-strong: #2a0c16;  /* accent hover */
+  --color-button: #2b4bee;         /* cobalt blue: main (primary) buttons only (Keira); cream text 5.8:1, 5.8:1 on cream */
+  --color-button-strong: #1f37c4;  /* primary button hover */
   --color-rose: #ec9fb6;           /* light rose: decoration, and text on dark images only (1.9:1 on cream) */
   --color-rose-text: #c2557a;      /* deeper rose for large text on cream, 4:1 */
   --color-line: #5b0f2a;           /* fine lines and frames (mixed with transparency) */

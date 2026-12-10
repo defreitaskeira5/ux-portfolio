@@ -52,8 +52,10 @@
 }
 .button:hover { color: var(--button-fg); }
 
-.button-primary { --button-bg: var(--color-accent); --button-fg: var(--color-bg); }
-.button-primary:hover, .button-primary:active { --button-bg: var(--color-accent-strong); }
+.button-primary { --button-bg: var(--color-button); --button-fg: var(--color-bg); }
+.button-primary:hover, .button-primary:active { --button-bg: var(--color-button-strong); }
+/* A larger size for the one main call to action on a screen. */
+.button-large { min-height: 60px; padding: 0.9em 2.1em; font-size: var(--text-body); }
 .button-primary:active { transform: translateY(1px); }
 
 /* Secondary: outlined in burgundy; fills on hover. */
