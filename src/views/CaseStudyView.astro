@@ -44,3 +44,23 @@ const others = (await getProjects(lang)).filter((p) => p.slug !== project.slug &
     </div>
   </article>
 </Base>
+
+<script>
+  // Quotes dissolve in and result numbers count up (1/7, 2/7 ... 6/7) as they enter the screen.
+  // Without JavaScript or with reduced motion, everything simply shows in its final state.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('js-motion');
+    const countUp = (el: HTMLElement) => {
+      const end = Number(el.dataset.count), step = 900 / end;
+      for (let n = 1; n <= end; n++) setTimeout(() => { el.textContent = String(n); }, (n - 1) * step);
+    };
+    document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => { el.textContent = '1'; });
+    const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const el = e.target as HTMLElement;
+      if (el.dataset.count) countUp(el); else el.classList.add('is-in');
+      seen.unobserve(el);
+    }), { rootMargin: '0px 0px -15% 0px' });
+    document.querySelectorAll('.cs-quote, [data-count]').forEach((el) => seen.observe(el));
+  }
+</script>
