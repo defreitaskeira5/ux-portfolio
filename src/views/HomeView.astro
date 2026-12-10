@@ -109,6 +109,7 @@ const more = {
   </section>
 
   <section class="teaser container" aria-labelledby="teaser-title">
+    <div class="teaser-banner">
     <div class="teaser-portrait">
       <Image src={portrait} alt={more.portraitAlt} widths={[320, 480, 640, 960]} sizes="(max-width: 860px) 60vw, 26vw" loading="lazy" />
     </div>
@@ -116,6 +117,7 @@ const more = {
       <h2 id="teaser-title">{more.aboutTitle}</h2>
       <p>{more.aboutText}</p>
       <a class="teaser-link" href={localizePath('/about', lang)}>{more.aboutLink}</a>
+    </div>
     </div>
   </section>
 
@@ -175,7 +177,7 @@ const more = {
   }
   .latest-inner {
     display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--space-l);
-    padding-block: var(--space-section);
+    padding-block: var(--space-section) 0;
   }
   .latest-head { grid-column: 1 / span 8; grid-row: 1; }
   .latest-head h2 { font-size: var(--text-display); margin: 0; }
@@ -214,14 +216,21 @@ const more = {
     font-size: var(--text-small); font-weight: 500; color: var(--color-heading); line-height: 1.2;
   }
 
-  /* About teaser: portrait, two lines and a tertiary link to the About page. */
-  .teaser {
-    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--space-l);
-    align-items: center; padding-block: var(--space-section) 0;
+  /* About teaser: a rounded banner in the surface colour, with a soft rose dot field echoing the map. */
+  .teaser { padding-block: var(--space-section) 0; }
+  .teaser-banner {
+    position: relative; overflow: hidden; isolation: isolate;
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--space-l); align-items: center;
+    padding: clamp(24px, 4vw, 64px); background: var(--color-surface); border-radius: calc(var(--radius-media) * 1.5);
+  }
+  .teaser-banner::before {
+    content: ''; position: absolute; inset: 0 0 auto auto; z-index: -1; width: 55%; height: 80%; pointer-events: none;
+    background: radial-gradient(circle, rgb(236 159 182 / 0.3) 1.2px, transparent 1.7px) 0 0 / 16px 16px;
+    mask-image: radial-gradient(ellipse at top right, black, transparent 70%);
   }
   .teaser-portrait { grid-column: 1 / span 4; }
   .teaser-portrait img { display: block; width: 100%; height: auto; }
-  .teaser-text { grid-column: 6 / -1; display: grid; gap: var(--space-s); }
+  .teaser-text { grid-column: 6 / span 6; display: grid; gap: var(--space-s); }
   .teaser-text h2 { font-size: var(--text-display); margin: 0; }
   .teaser-text p { font-size: var(--text-lead); max-width: 40ch; margin: 0; }
   .teaser-link { justify-self: start; font-weight: 500; text-decoration-thickness: 1.5px; text-underline-offset: 0.3em; padding-block: 8px; }
@@ -241,7 +250,7 @@ const more = {
   @media (max-width: 860px) {
     .hero-stack { --header-height: 64px; } /* the phone header is shorter */
     .skills-list { grid-template-columns: minmax(0, 1fr); }
-    .teaser-portrait { grid-column: 1 / span 9; }
+    .teaser-portrait { grid-column: 1 / span 10; }
     .teaser-text { grid-column: 1 / -1; }
     /* short phones: keep room above the headline for the map */
     .hero { align-items: flex-end; min-height: max(calc(100svh - var(--header-height, 80px)), 720px); top: min(var(--header-height, 80px), calc(100svh - 720px)); }

@@ -216,3 +216,4 @@ Keira found the Warm Editorial Luxury look elegant but not modern, and wanted to
 - What I do wording (Keira, 10 December 2026): the three skill groups now follow the wording of about-me.md closely, with no added phrases. Tools now include Adobe Creative Cloud and Claude Code (Keira).
 - Rounded photos (Keira, 10 December 2026): every photo, mockup, video and image panel has 16px rounded corners, matching the buttons (token --radius-media). The About portrait frame follows the curve.
 - Tools as pills (Keira, 10 December 2026, trying it out): the tools line is now a "Tools" title in rose with one outlined pill per tool. Adobe Creative Cloud is one pill, without the app names.
+- Home spacing and About banner (Keira, 10 December 2026): the gaps between Latest work, What I do, About me and Let's talk are now all the same (one section space). The About teaser is a rounded banner in the surface colour with a soft rose dot field in the corner.
