@@ -242,3 +242,4 @@ Keira felt the dark burgundy and mint look read like a tech company and had no w
 - Button blue (Keira, 10 December 2026): cobalt replaced by petrol blue #1F5C78 (hover #174A61), chosen over Klein ultramarine, royal navy, periwinkle, denim and sky; cream text 6.8:1.
 - Footer (Keira, 10 December 2026): burgundy #5B0F2A background with white text; secondary lines at 82% white; links turn rose on hover.
 - Work page (Keira, 10 December 2026): the asymmetric two-column layout is replaced by one project per row: the image across the full content width (2:1 on desktop, 16:10 on tablets, 4:3 on phones), with the title, Read more, disciplines and summary underneath. The hover overlay with disciplines and dates stays.
+- Work Read more (Keira, 10 December 2026): the small text links are now outlined burgundy buttons (no arrow), filling burgundy on hover, so they are easy to spot.

@@ -33,7 +33,7 @@ const href = localizePath(`/work/${project.slug}`, lang);
       </a>
       <div class="tile-footer">
         <Heading class="tile-title"><a href={href}>{title}</a></Heading>
-        <a class="text-link" href={href} aria-label={`${t('readMoreAbout')} ${title}`}>{t('readMore')} <span aria-hidden="true">→</span></a>
+        <a class="button button-secondary tile-button" href={href} aria-label={`${t('readMoreAbout')} ${title}`}>{t('readMore')}</a>
       </div>
       <ul class="labels" aria-label={t('case.discipline')}>
         {disciplines.map((d) => <li>{d}</li>)}
