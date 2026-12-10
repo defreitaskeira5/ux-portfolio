@@ -1,0 +1,182 @@
+---
+// Home hero background: a dotted map of Europe and North Africa on which Keira's journey draws itself
+// (Madrid, Leeuwarden, Copenhagen, Amsterdam, Leeuwarden, home to Madrid). The cursor works as a lens.
+// Chosen by Keira on 10 December 2026 (docs/decisions.md). Rose is the map colour; mint stays for actions.
+import { useTranslations, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const names = lang === 'es'
+  ? { madrid: 'Madrid', leeuwarden: 'Leeuwarden', copenhagen: 'Copenhague', amsterdam: 'Ámsterdam' }
+  : { madrid: 'Madrid', leeuwarden: 'Leeuwarden', copenhagen: 'Copenhagen', amsterdam: 'Amsterdam' };
+---
+<div class="hero-map" data-hero-map data-names={JSON.stringify(names)}>
+  <canvas aria-hidden="true"></canvas>
+  <p class="visually-hidden">{t('hero.mapDescription')}</p>
+</div>
+
+<style>
+  .hero-map { position: absolute; inset: 0; overflow: hidden; }
+  .hero-map canvas { display: block; width: 100%; height: 100%; }
+</style>
+
+<script>
+  import MAP from '../data/journey-map.json';
+
+  type Pt = [number, number];
+  const root = document.querySelector<HTMLElement>('[data-hero-map]');
+  if (root) {
+    const canvas = root.querySelector('canvas')!;
+    const ctx = canvas.getContext('2d')!;
+    const names = JSON.parse(root.dataset.names || '{}');
+    const BG = '#2a0c16';
+    const DOT: Pt3 = [236, 159, 182], LINE: Pt3 = [246, 196, 210], LIGHT: Pt3 = [255, 244, 236];
+    type Pt3 = [number, number, number];
+    const rgba = (c: number[], a: number) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+    const LEG = 1500, PAUSE = 400, HOLD = 3200, FADE = 900;
+
+    const reduced = () =>
+      matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'reduced';
+
+    let W = 0, H = 0, DPR = 1, st: any = null, visible = true, start = performance.now();
+    const mouse = { x: -9999, y: -9999, active: false, sx: -9999, sy: -9999 };
+
+    function setup() {
+      W = root!.clientWidth; H = root!.clientHeight; DPR = Math.min(devicePixelRatio || 1, 2);
+      if (!W || !H) return;
+      canvas.width = W * DPR; canvas.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      const small = W < 760;
+      // stacked layouts (phones, upright tablets): the map fits in the space above the headline
+      const stacked = W < 860 || H > W * 1.05;
+      const bits = MAP.hex.split('').map((h: string) => parseInt(h, 16).toString(2).padStart(4, '0')).join('');
+      let sc: number, ax: number, ay: number;
+      if (stacked) {
+        const heading = root!.parentElement?.querySelector('h1');
+        const room = heading ? heading.getBoundingClientRect().top - root!.getBoundingClientRect().top : H * 0.4;
+        // Copenhagen is 67 map units above Madrid; keep both labels inside the room with a margin
+        sc = Math.max(1.2, Math.min(H * 0.22, room - 76) / 67);
+        ax = W * (small ? 0.32 : 0.38); ay = Math.max(60, room - 34);
+      } else {
+        // desktop: Madrid sits beside the button, so no city hides behind the headline
+        sc = Math.max(W / 192, H / 120) * 0.8; ax = W * 0.75; ay = H * 0.72;
+      }
+      const tx = ax - MAP.pos.madrid[0] * sc, ty = ay - MAP.pos.madrid[1] * sc;
+      const P = ([x, y]: Pt): Pt => [tx + x * sc, ty + y * sc];
+      const dots: Pt[] = [];
+      for (let r = 0; r < MAP.rows; r++) for (let c = 0; c < MAP.cols; c++) {
+        if (bits[r * MAP.cols + c] !== '1') continue;
+        if (small && (r % 2 || c % 2)) continue; // fewer, clearer dots on phones
+        const p = P([MAP.X0 + c * MAP.STEP + 0.5, MAP.Y0 + r * MAP.STEP + 0.5]);
+        if (p[0] > -10 && p[1] > -10 && p[0] < W + 10 && p[1] < H + 10) dots.push(p);
+      }
+      const city: Record<string, any> = {
+        madrid: { p: P(MAP.pos.madrid as Pt), lx: 12, ly: 4, align: 'left' },
+        leeuwarden: { p: P(MAP.pos.leeuwarden as Pt), lx: 0, ly: -16, align: 'center' },
+        copenhagen: { p: P(MAP.pos.copenhagen as Pt), lx: 0, ly: -14, align: 'center' },
+        amsterdam: { p: P(MAP.pos.amsterdam as Pt), lx: 12, ly: 18, align: 'left' },
+      };
+      const route = ['madrid', 'leeuwarden', 'copenhagen', 'amsterdam', 'leeuwarden', 'madrid'];
+      const legs = route.slice(0, -1).map((from, i) => {
+        const [x1, y1] = city[from].p, [x2, y2] = city[route[i + 1]].p, mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+        const dx = x2 - x1, dy = y2 - y1, len = Math.max(1, Math.hypot(dx, dy));
+        // every leg bows east, away from the headline; the way out bends gently and the way home wider
+        const bend = Math.min(150, len * (i === 0 ? 0.12 : 0.35) + (len < 60 ? 18 : 0));
+        let cx = mx - (dy / len) * bend, cy = my + (dx / len) * bend;
+        if (cx < mx) { cx = mx + (dy / len) * bend; cy = my - (dx / len) * bend; }
+        return { x1, y1, x2, y2, cx, cy, to: route[i + 1] };
+      });
+      const dot = small ? Math.max(2.2, sc * 0.6) : Math.max(2, sc * 0.38);
+      // the still map is drawn once; each frame only adds the dots under the lens
+      const base = document.createElement('canvas'); base.width = W * DPR; base.height = H * DPR;
+      const b = base.getContext('2d')!; b.setTransform(DPR, 0, 0, DPR, 0, 0);
+      b.fillStyle = rgba(DOT, 0.78);
+      for (const [x, y] of dots) { b.beginPath(); b.arc(x, y, dot / 2, 0, Math.PI * 2); b.fill(); }
+      st = { dots, city, legs, dot, base };
+      draw(performance.now());
+    }
+
+    const bez = (l: any, t: number): Pt => { const u = 1 - t; return [u * u * l.x1 + 2 * u * t * l.cx + t * t * l.x2, u * u * l.y1 + 2 * u * t * l.cy + t * t * l.y2]; };
+
+    function draw(now: number) {
+      if (!st) return;
+      const still = reduced();
+      const { dots, city, legs } = st;
+      const cycle = legs.length * (LEG + PAUSE) + HOLD + FADE;
+      const t = still ? legs.length * (LEG + PAUSE) : (now - start) % cycle;
+      const fade = still ? 1 : t > cycle - FADE ? 1 - (t - (cycle - FADE)) / FADE : 1;
+      ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
+      ctx.drawImage(st.base, 0, 0, W, H);
+
+      // the lens follows the cursor softly; nearby dots grow and brighten
+      const tgtX = mouse.active ? mouse.x : -9999, tgtY = mouse.active ? mouse.y : -9999;
+      mouse.sx += (tgtX - mouse.sx) * (mouse.sx < -5000 || tgtX < -5000 || still ? 1 : 0.18);
+      mouse.sy += (tgtY - mouse.sy) * (mouse.sy < -5000 || tgtY < -5000 || still ? 1 : 0.18);
+      const R = W < 760 ? 110 : 170;
+      if (mouse.sx > -5000) for (const [x, y] of dots) {
+        const dx = x - mouse.sx, dy = y - mouse.sy;
+        if (dx > R || dx < -R || dy > R || dy < -R) continue;
+        const dist = Math.hypot(dx, dy); if (dist >= R) continue;
+        const f = (1 - dist / R) ** 2, r = st.dot * (1 + f * 1.6);
+        const c = DOT.map((v, i) => Math.round(v + (LIGHT[i] - v) * f * 0.6));
+        ctx.fillStyle = rgba(c, 0.78 + f * 0.22); ctx.beginPath(); ctx.arc(x, y, r / 2, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // the journey: each leg draws itself, with a small light at its head
+      ctx.lineCap = 'round';
+      legs.forEach((l: any, i: number) => {
+        const p = Math.max(0, Math.min(1, (t - i * (LEG + PAUSE)) / LEG));
+        if (p <= 0) return;
+        const e = p < 0.5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2;
+        ctx.strokeStyle = rgba(LINE, 0.85 * fade); ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(l.x1, l.y1);
+        for (let k = 1; k <= 40 * e; k++) ctx.lineTo(...bez(l, k / 40));
+        ctx.lineTo(...bez(l, e)); ctx.stroke();
+        if (p < 1 && !still) {
+          const [hx, hy] = bez(l, e), g = ctx.createRadialGradient(hx, hy, 0, hx, hy, 18);
+          g.addColorStop(0, rgba(LIGHT, 0.95)); g.addColorStop(0.3, rgba(LINE, 0.6)); g.addColorStop(1, rgba(LINE, 0));
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(hx, hy, 18, 0, Math.PI * 2); ctx.fill();
+        }
+      });
+
+      // cities: Madrid is lit from the start; the others light up and pulse each time the journey arrives
+      ctx.font = '500 14px "Space Grotesk Variable", "Space Grotesk", sans-serif';
+      const arrivals: Record<string, number[]> = {};
+      legs.forEach((l: any, i: number) => { const at = i * (LEG + PAUSE) + LEG; if (t >= at) (arrivals[l.to] ||= []).push(at); });
+      for (const [key, c] of Object.entries(city) as [string, any][]) {
+        const [x, y] = c.p, times = arrivals[key] || [], on = key === 'madrid' || times.length > 0;
+        const a = on ? (key === 'madrid' ? 1 : fade * 0.65 + 0.35) : 0.35;
+        const last = times[times.length - 1];
+        if (on && !still && last !== undefined) {
+          const k = Math.min(1, (t - last) / 1200);
+          if (k < 1) { ctx.strokeStyle = rgba(LINE, (1 - k) * 0.9); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(x, y, 6 + k * 34, 0, Math.PI * 2); ctx.stroke(); }
+        }
+        ctx.fillStyle = rgba(on ? LIGHT : DOT, a); ctx.beginPath(); ctx.arc(x, y, on ? 5 : 4, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = BG; ctx.lineWidth = 2; ctx.stroke();
+        // labels nudge themselves inside the edge
+        const name = names[key], tw = ctx.measureText(name).width, off = c.align === 'center' ? tw / 2 : 0;
+        const lx = Math.min(W - 14 - (tw - off), Math.max(14 + off, x + c.lx));
+        ctx.fillStyle = rgba([246, 236, 230], a); ctx.textAlign = c.align; ctx.fillText(name, lx, y + c.ly);
+      }
+      ctx.textAlign = 'left';
+    }
+
+    function loop(now: number) {
+      if (visible && !reduced()) draw(now);
+      requestAnimationFrame(loop);
+    }
+
+    const move = (x: number, y: number) => { const r = root!.getBoundingClientRect(); mouse.x = x - r.left; mouse.y = y - r.top; mouse.active = true; if (reduced()) draw(performance.now()); };
+    const hero = root.parentElement ?? root;
+    hero.addEventListener('pointermove', (e) => move(e.clientX, e.clientY));
+    hero.addEventListener('pointerleave', () => { mouse.active = false; if (reduced()) draw(performance.now()); });
+    hero.addEventListener('touchmove', (e) => { const p = e.touches[0]; move(p.clientX, p.clientY); }, { passive: true });
+    hero.addEventListener('touchend', () => { mouse.active = false; });
+
+    new ResizeObserver(setup).observe(root);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(root);
+    // switching motion off (system or the hero toggle) shows the finished journey, still
+    new MutationObserver(() => { start = performance.now(); draw(performance.now()); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-motion'] });
+    document.fonts?.ready.then(setup); // the headline's height depends on the font
+    requestAnimationFrame(loop);
+  }
+</script>

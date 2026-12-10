@@ -185,3 +185,17 @@ Keira found the Warm Editorial Luxury look elegant but not modern, and wanted to
 - Removed: the paper grain, the chamfered button corner (buttons are square), gold lines (fine lines now use the mint at low opacity).
 - Tokens were renamed to describe their role (--color-bg, --color-surface, --color-text, --color-heading, --color-accent, --color-muted, --color-line, --font-display) so the code no longer refers to the old colour names.
 - Still to revisit in the new look: the Home hero (undecided), the light-blue TroostOnline mockup background, and motion (the old "golden shimmer" idea no longer applies).
+
+## Stage 11: Home page (10 December 2026)
+
+- Hero (Keira's choice after several prototypes, inspired by DEPT's full-screen interactive hero): a dotted map of Europe and North Africa fills the first screen behind the headline "I'm Keira, a UX/UI designer interested in creating meaningful digital experiences." with the "Check out my work" button and the "Reduce motion" text toggle.
+  - The journey draws itself in curved lines: Madrid, Leeuwarden, Copenhagen, Amsterdam, back to Leeuwarden, home to Madrid. A small light travels along each line, and each city pulses when the line arrives. It then pauses, fades and starts again.
+  - The cursor works as a lens: nearby dots grow and brighten. Touch works on phones.
+  - Map colour: rose (#ec9fb6 dots, #f6c4d2 lines), a third colour so mint stays reserved for buttons and primary actions. The map covers the real geography only (no invented land).
+  - Tried and dropped: water ripples, mint field, liquid glow, sticky notes, Madrid skyline, a character, a waving hand and a "Hi!" bubble.
+  - Desktop: headline vertically centred under the menu, map to the right with Madrid beside the button. Phones and upright tablets: the map fits itself into the space above the headline.
+  - Reduced motion (system setting or the toggle): the finished journey is shown, still. Screen readers get a short text description of the journey. The animation pauses when the hero is off screen.
+- The About globe stays (Keira: it explains the journey).
+- Latest Work: Shark as one editorial feature (mockup-01 image, title, summary, "Read more").
+- "Let's talk" (id="contact", where the Contact menu link lands): title, invitation, large email link and LinkedIn.
+- The temporary draft stylesheet (wip.css) is gone now that every page is designed; its text-rhythm rules live in base.css and the placeholder styles in components.css.

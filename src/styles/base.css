@@ -101,3 +101,8 @@ a:hover { color: var(--color-accent); text-decoration-color: currentColor; }
   animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important;
 }
 :root[data-motion='reduced'] .reveal-ready [data-reveal] { opacity: 1; transform: none; }
+
+/* Text rhythm inside pages: space under page and section titles, and between paragraphs. */
+main h1 { margin-bottom: var(--space-m); }
+main h2 { margin-bottom: var(--space-m); }
+main p + p, main p + .button, main p + a { margin-top: var(--space-s); }

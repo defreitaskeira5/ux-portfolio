@@ -22,7 +22,7 @@ const t = useTranslations(getLangFromUrl(Astro.url));
     transition: color var(--duration-quick) var(--ease-out);
   }
   .motion-toggle:hover { color: var(--color-heading); text-decoration-color: currentColor; }
-  .motion-toggle[aria-pressed='true'] { color: var(--color-accent); }
+  .motion-toggle[aria-pressed='true'] { color: var(--color-heading); text-decoration-color: currentColor; }
 </style>
 
 <script>

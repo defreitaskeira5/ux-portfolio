@@ -148,3 +148,13 @@
 
 /* Back links under the header (Work, About, Contact, case studies) */
 .back-home { padding-top: var(--space-l); font-size: var(--text-small); }
+
+/* Placeholders for content still to come (the upcoming project tile, an unwritten case study). */
+.placeholder {
+  display: grid; place-items: center; min-height: 240px; padding: var(--space-m);
+  background: var(--color-surface);
+  outline: 1px dashed color-mix(in srgb, var(--color-muted) 45%, transparent); outline-offset: -12px;
+  color: var(--color-muted); font-size: var(--text-small); text-align: center;
+}
+.placeholder.tall { min-height: clamp(300px, 45vw, 520px); }
+.placeholder-text { color: var(--color-muted); font-size: var(--text-small); font-style: italic; }

@@ -1,7 +1,10 @@
 ---
+// Home (docs/portfolio-structure.md, section 4): the journey-map hero, Latest Work (Shark) and "Let's talk".
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Placeholder from '../components/Placeholder.astro';
+import HeroMap from '../components/HeroMap.astro';
 import MotionToggle from '../components/MotionToggle.astro';
+import featuredImage from '../assets/projects/shark/mockups/mockup-01.webp';
 import { site } from '../data/site';
 import { getProjects } from '../i18n/projects';
 import { localizePath, useTranslations, type Lang } from '../i18n/ui';
@@ -9,35 +12,88 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const featured = (await getProjects(lang)).find((p) => p.slug === site.featuredProject);
+const featuredAlt = lang === 'es'
+  ? 'Una mano sujeta un móvil en una habitación oscura, con la pantalla de inicio de Shark y las tarjetas de afrontamiento.'
+  : "A hand holding a phone in a dark room, showing Shark's home screen with coping cards.";
 ---
 <Base title="Home">
   <section class="hero" aria-labelledby="hero-title">
-    <Placeholder label="Hero visual: medium and concept to be decided" tall />
-    <div class="hero-text">
+    <HeroMap lang={lang} />
+    <div class="hero-content container">
       <h1 id="hero-title">{t('hero.title')}</h1>
-      <p class="placeholder-text">[Draft wording from website-structure.md, to be refined]</p>
-      <a class="button button-primary" href={localizePath('/work', lang)}>{t('hero.cta')}</a>
-      <MotionToggle />
+      <div class="hero-actions">
+        <a class="button button-primary" href={localizePath('/work', lang)}>{t('hero.cta')}</a>
+        <MotionToggle />
+      </div>
     </div>
   </section>
 
   {featured && (
-    <section class="latest-work" aria-labelledby="latest-title">
-      <h2 id="latest-title">{t('latest.title')}</h2>
-      <div class="feature">
-        <Placeholder label={`${featured.data.title} image`} />
-        <div>
-          <h3>{featured.data.title}</h3>
-          <p>{featured.data.summary}</p>
-          <a class="read-more" href={localizePath(`/work/${featured.slug}`, lang)}>{t('readMore')}</a>
-        </div>
+    <section class="latest container" aria-labelledby="latest-title">
+      <p class="latest-label" id="latest-title">{t('latest.title')}</p>
+      <figure class="latest-image">
+        <Image src={featuredImage} alt={featuredAlt} widths={[640, 960, 1280, 1600]} sizes="(max-width: 860px) 100vw, 58vw" loading="lazy" />
+      </figure>
+      <div class="latest-text">
+        <h2>{featured.data.title}</h2>
+        <p>{featured.data.summary}</p>
+        <a class="latest-link" href={localizePath(`/work/${featured.slug}`, lang)}>
+          {t('readMore')}<span class="visually-hidden"> {featured.data.title}</span> <span aria-hidden="true">→</span>
+        </a>
       </div>
     </section>
   )}
 
-  <section class="contact-section" id="contact" aria-labelledby="home-contact-title">
-    <h2 id="home-contact-title">{t('contact.title')}</h2>
-    <p class="placeholder-text">[Short, warm invitation: to be written]</p>
-    <p class="contact-links"><a href={`mailto:${site.email}`}>{site.email}</a> <a href={site.linkedin} rel="noopener">LinkedIn</a></p>
+  <section class="talk container" id="contact" aria-labelledby="talk-title">
+    <h2 id="talk-title">{t('contact.title')}</h2>
+    <p class="talk-invite">{t('contact.invite')}</p>
+    <div class="talk-links">
+      <a class="talk-email" href={`mailto:${site.email}`}>{site.email}</a>
+      <a class="talk-linkedin" href={site.linkedin} rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+    </div>
   </section>
 </Base>
+
+<style>
+  /* Hero: the map fills the first screen; the headline sits on top of it. */
+  .hero { position: relative; min-height: calc(100svh - var(--header-height, 80px)); display: flex; align-items: center; overflow: hidden; }
+  .hero-content { position: relative; z-index: 1; width: 100%; padding-block: var(--space-xl); pointer-events: none; }
+  .hero h1 {
+    max-width: 15ch; font-size: clamp(2.5rem, 0.9rem + 6.1vw, 7.25rem); line-height: 0.96; letter-spacing: -0.045em;
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-s) var(--space-l); margin-top: var(--space-l); pointer-events: auto; }
+
+  /* Latest work: one editorial feature, not a copy of the Work page. */
+  .latest {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--space-m);
+    align-items: end; padding-block: var(--space-section) var(--space-xl);
+  }
+  .latest-label { grid-column: 1 / -1; font-size: var(--text-label); font-weight: 500; color: var(--color-muted); }
+  .latest-image { grid-column: 1 / span 7; margin: 0; overflow: hidden; }
+  .latest-image img { display: block; width: 100%; height: auto; transition: transform var(--duration-slow) var(--ease-out); }
+  .latest-text { grid-column: 9 / -1; display: grid; gap: var(--space-s); padding-bottom: var(--space-xs); }
+  .latest-text h2 { font-size: var(--text-h1); }
+  .latest-text p { max-width: 34ch; }
+  .latest-link { justify-self: start; font-weight: 500; }
+  .latest:has(.latest-text a:hover) .latest-image img { transform: scale(1.02); }
+
+  /* Let's talk: where the Contact link in the menu lands. */
+  .talk { display: grid; gap: var(--space-m); padding-block: var(--space-section); scroll-margin-top: var(--space-l); }
+  .talk h2 { font-size: var(--text-display); }
+  .talk-invite { font-size: var(--text-lead); max-width: 40ch; }
+  .talk-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-s) var(--space-xl); margin-top: var(--space-s); }
+  .talk-email {
+    font: var(--display-weight) clamp(1.75rem, 1.1rem + 2.6vw, 3.5rem) / 1.1 var(--font-display); letter-spacing: var(--display-tracking);
+    color: var(--color-heading); overflow-wrap: anywhere;
+    text-decoration-thickness: 2px; text-underline-offset: 0.18em; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  }
+  .talk-email:hover { text-decoration-color: currentColor; }
+  .talk-linkedin { font-size: var(--text-lead); font-weight: 500; }
+
+  @media (max-width: 860px) {
+    /* short phones: keep room above the headline for the map */
+    .hero { align-items: flex-end; min-height: max(calc(100svh - var(--header-height, 80px)), 720px); }
+    .hero-content { padding-bottom: clamp(48px, 9vh, 96px); }
+    .latest-image, .latest-text { grid-column: 1 / -1; }
+  }
+</style>
