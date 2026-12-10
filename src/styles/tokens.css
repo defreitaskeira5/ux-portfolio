@@ -57,6 +57,7 @@
   --space-section: clamp(80px, 10vw, 160px);
 
   /* Architectural geometry */
+  --radius-media: 16px; /* photos, mockups and image panels: rounded like the buttons (Keira) */
   --radius-button: 16px; /* buttons: rounded 16px corners (Keira) */
   --radius: 0;       /* everything else stays sharp, project tiles included */
 

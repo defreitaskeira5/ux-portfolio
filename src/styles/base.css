@@ -102,3 +102,6 @@ a:hover { color: var(--color-accent); text-decoration-color: currentColor; }
 main h1 { margin-bottom: var(--space-m); }
 main h2 { margin-bottom: var(--space-m); }
 main p + p, main p + .button, main p + a { margin-top: var(--space-s); }
+
+/* Photos, mockups and videos have rounded corners, matching the buttons (Keira, 10 December 2026). */
+main img, main video { border-radius: var(--radius-media); }

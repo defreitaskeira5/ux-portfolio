@@ -82,7 +82,7 @@ const copy = {
   .about-portrait { grid-column: 1 / span 5; position: relative; }
   /* A fine gold frame around the photo, with an even gap: one crafted detail, nothing more. */
   .about-portrait::before {
-    content: ''; position: absolute; inset: -12px;
+    content: ''; position: absolute; inset: -12px; border-radius: calc(var(--radius-media) + 12px);
     border: 1px solid color-mix(in srgb, var(--color-line) 70%, transparent); pointer-events: none;
   }
   .about-portrait img { position: relative; display: block; width: 100%; height: auto; }

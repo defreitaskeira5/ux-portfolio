@@ -62,7 +62,7 @@ main > article.cs { padding-block: 0 var(--space-section); }
 .cs-feature-text h3 { font-size: var(--text-h3, 1.5rem); margin: 0; }
 .cs-feature-text p { max-width: 34ch; }
 .cs-feature-step { font-size: var(--text-label); font-weight: 500; color: var(--color-accent); }
-.cs-feature-media { grid-column: 5 / -1; margin: 0; display: grid; place-items: center; background: var(--color-surface); padding: clamp(16px, 4vw, 56px); }
+.cs-feature-media { grid-column: 5 / -1; margin: 0; border-radius: var(--radius-media); display: grid; place-items: center; background: var(--color-surface); padding: clamp(16px, 4vw, 56px); }
 .cs-feature-media img { width: 100%; height: auto; }
 .cs-feature-narrow .cs-feature-media img { width: auto; max-width: 100%; max-height: min(72vh, 680px); }
 
