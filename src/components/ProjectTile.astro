@@ -33,7 +33,6 @@ const href = localizePath(`/work/${project.slug}`, lang);
       </a>
       <div class="tile-footer">
         <Heading class="tile-title"><a href={href}>{title}</a></Heading>
-        <a class="button button-secondary tile-button" href={href} aria-label={`${t('readMoreAbout')} ${title}`}>{t('readMore')}</a>
       </div>
       <ul class="labels" aria-label={t('case.discipline')}>
         {disciplines.map((d) => <li>{d}</li>)}
@@ -43,6 +42,7 @@ const href = localizePath(`/work/${project.slug}`, lang);
     <!-- What the project is, in a sentence or two, under the image. Dates live in the hover overlay. -->
     <div class="tile-placard">
       <p class="placard-text">{summary}</p>
+      <a class="button button-secondary tile-button" href={href} aria-label={`${t('readMoreAbout')} ${title}`}>{t('readMore')}</a>
     </div>
   </article>
 )}
