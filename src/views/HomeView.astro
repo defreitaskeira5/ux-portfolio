@@ -255,6 +255,8 @@ const more = {
     overflow-wrap: anywhere; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em;
     text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
   }
+  .talk-link { transition: color var(--duration-quick) var(--ease-out); }
+  .talk-link:hover { color: var(--color-accent); }
   .talk-link:hover span { text-decoration-color: currentColor; }
   .talk-icon { flex: none; width: 0.9em; height: 0.9em; color: #ec9fb6; }
 
