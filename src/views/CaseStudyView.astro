@@ -51,7 +51,7 @@ const others = (await getProjects(lang)).filter((p) => p.slug !== project.slug &
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
     document.documentElement.classList.add('js-motion');
     const countUp = (el: HTMLElement) => {
-      const end = Number(el.dataset.count), step = 900 / end;
+      const end = Number(el.dataset.count), step = 1800 / end; // slow enough to follow each number
       for (let n = 1; n <= end; n++) setTimeout(() => { el.textContent = String(n); }, (n - 1) * step);
     };
     document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => { el.textContent = '1'; });
@@ -60,7 +60,7 @@ const others = (await getProjects(lang)).filter((p) => p.slug !== project.slug &
       const el = e.target as HTMLElement;
       if (el.dataset.count) countUp(el); else el.classList.add('is-in');
       seen.unobserve(el);
-    }), { rootMargin: '0px 0px -15% 0px' });
+    }), { rootMargin: '0px 0px -20% 0px' });
     document.querySelectorAll('.cs-quote, [data-count]').forEach((el) => seen.observe(el));
   }
 </script>
