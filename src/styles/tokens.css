@@ -57,7 +57,7 @@
   --space-section: clamp(80px, 10vw, 160px);
 
   /* Architectural geometry */
-  --chamfer: 0px;    /* the cut corner of the old look is off: buttons are plain and square */
+  --radius-button: 16px; /* buttons: rounded (16px) and bevelled (Keira) */
   --radius: 0;       /* everything else stays sharp, project tiles included */
 
   /* Motion */

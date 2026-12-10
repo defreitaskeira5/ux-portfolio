@@ -199,3 +199,4 @@ Keira found the Warm Editorial Luxury look elegant but not modern, and wanted to
 - Latest Work: Shark as one editorial feature (mockup-01 image, title, summary, "Read more").
 - "Let's talk" (id="contact", where the Contact menu link lands): title, invitation, large email link and LinkedIn.
 - The temporary draft stylesheet (wip.css) is gone now that every page is designed; its text-rhythm rules live in base.css and the placeholder styles in components.css.
+- Buttons (Keira, 10 December 2026): rounded 16px corners (chosen over 12px) and bevelled, with a light top edge, a darker mint lip and a soft drop shadow. They sink by 1px when pressed. The square, chamfer-free buttons of the first dark version are replaced; project tiles stay sharp.
