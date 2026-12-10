@@ -54,11 +54,11 @@ const copy = {
   <BackHome lang={lang} />
   <div class="about container">
     <section class="about-intro" aria-labelledby="about-title">
+      <h1 id="about-title">{t('about.title')}</h1>
       <div class="about-portrait">
-        <Image src={portrait} alt={copy.portraitAlt} widths={[400, 640, 960, 1280]} sizes="(max-width: 860px) 80vw, 36vw" loading="eager" />
+        <Image src={portrait} alt={copy.portraitAlt} widths={[400, 640, 960, 1280]} sizes="(max-width: 860px) 60vw, 26vw" loading="eager" />
       </div>
       <div class="about-text">
-        <h1 id="about-title">{t('about.title')}</h1>
         <p class="about-lead">{copy.lead}</p>
         {copy.body.map((p) => <p>{p}</p>)}
         <a class="button button-primary about-cv" href={site.cv} download>{t('about.cv')}</a>
@@ -78,16 +78,17 @@ const copy = {
 <style>
   .about { padding-block: clamp(32px, 4.5vw, 72px) var(--space-section); display: grid; gap: var(--space-section); }
 
-  .about-intro { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--space-xl); align-items: start; }
-  .about-portrait { grid-column: 1 / span 5; position: relative; }
+  .about-intro { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--space-l); align-items: start; }
+  /* Title on top across the page, then a smaller portrait beside the text (Keira). */
+  .about-intro h1 { grid-column: 1 / -1; font-size: var(--text-display); margin: 0; }
+  .about-portrait { grid-column: 1 / span 4; position: relative; max-width: 300px; }
   /* A fine gold frame around the photo, with an even gap: one crafted detail, nothing more. */
   .about-portrait::before {
     content: ''; position: absolute; inset: -12px; border-radius: calc(var(--radius-media) + 12px);
     border: 1px solid color-mix(in srgb, var(--color-line) 70%, transparent); pointer-events: none;
   }
   .about-portrait img { position: relative; display: block; width: 100%; height: auto; }
-  .about-text { grid-column: 7 / span 6; display: grid; gap: var(--space-s); align-content: start; padding-top: var(--space-xs); }
-  .about-text h1 { font-size: var(--text-display); margin: 0 0 var(--space-xs); }
+  .about-text { grid-column: 6 / span 7; display: grid; gap: var(--space-s); align-content: start; }
   .about-lead { font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem); line-height: 1.45; max-width: 30ch; }
   .about-text p:not(.about-lead) { max-width: var(--measure); }
   .about-cv { justify-self: start; margin-top: var(--space-s); }
@@ -101,7 +102,7 @@ const copy = {
   @media (max-width: 1024px) {
   }
   @media (max-width: 860px) {
-    .about-portrait { grid-column: 1 / span 10; max-width: 420px; }
+    .about-portrait { grid-column: 1 / span 10; max-width: 320px; }
     .about-text { grid-column: 1 / -1; }
   }
 </style>
