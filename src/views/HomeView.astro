@@ -42,7 +42,7 @@ const featuredAlt = lang === 'es'
         <div class="latest-head">
           <h2 id="latest-title">{t('latest.title')}</h2>
         </div>
-        <a class="button button-secondary latest-all" href={localizePath('/work', lang)}>{t('latest.viewAll')}</a>
+        <a class="latest-all" href={localizePath('/work', lang)}>{t('latest.viewAll')}</a>
         <figure class="latest-image">
           <Image src={featuredImage} alt={featuredAlt} widths={[640, 960, 1280, 1600]} sizes="(max-width: 860px) 100vw, 58vw" loading="lazy" />
         </figure>
@@ -111,7 +111,14 @@ const featuredAlt = lang === 'es'
   }
   .latest-head { grid-column: 1 / span 8; grid-row: 1; }
   .latest-head h2 { font-size: var(--text-display); margin: 0; }
-  .latest-all { grid-column: 9 / -1; grid-row: 1; justify-self: end; align-self: center; }
+  /* Tertiary action: an underlined text link. */
+  .latest-all {
+    grid-column: 9 / -1; grid-row: 1; justify-self: end; align-self: center;
+    font-weight: 500; text-decoration-thickness: 1.5px; text-underline-offset: 0.3em; padding-block: 8px;
+  }
+  /* Read more: outlined, in mint. */
+  .latest-link { --button-fg: var(--color-accent); }
+  .latest-link:hover { --button-fg: var(--color-accent-strong); }
   .latest-image { grid-column: 1 / -1; margin: 0; overflow: hidden; }
   .latest-image img {
     display: block; width: 100%; height: auto; aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 55%;
