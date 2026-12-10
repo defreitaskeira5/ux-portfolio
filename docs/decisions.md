@@ -255,3 +255,4 @@ Keira felt the dark burgundy and mint look read like a tech company and had no w
 - About intro (Keira, 10 December 2026): the "About" title now sits on top across the page; the portrait (max 300px wide) and the text sit side by side underneath. On phones the portrait is max 320px wide.
 - Home section title (Keira, 10 December 2026): "Latest work" renamed to "Featured work" (ES "Proyecto destacado"), so it stays true when newer projects are added.
 - Work tiles (Keira, 10 December 2026): Read more now sits under the description (title, labels, description, button).
+- TroostOnline cover (Keira, 10 December 2026): the thumbnail is now the two-browser Light a Star mockup on light blue (light-a-star-mockup.webp), on Work and in the Next project card.
