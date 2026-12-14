@@ -261,3 +261,4 @@ Keira felt the dark burgundy and mint look read like a tech company and had no w
 - Hero button (Keira, 14 December 2026): "Check out my work" now opens the Work page (ES /es/work) instead of scrolling to Featured work.
 - Work page heading (Keira, 14 December 2026): "My work" (ES "Mi trabajo"). The menu item stays "Work".
 - Shark film (Keira, 14 December 2026): the video now has a cover: a soft dark veil over the poster with a large rose play button and a "Play video 0:56" label (ES "Ver vídeo 0:56"); pressing it plays the film with the normal controls. Caption: "Shark in 56 seconds" (ES "Shark en 56 segundos"). Without JavaScript the browser controls show as before.
+- Shark film, YouTube style (Keira, 14 December 2026): replaces the rose play cover. A 16:9 black player (max 960px wide), a dark rounded-rectangle play button that turns rose on hover, a "0:56" badge in the corner, and the title "Shark in 56 seconds" underneath.
