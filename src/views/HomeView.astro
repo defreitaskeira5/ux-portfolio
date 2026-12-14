@@ -83,7 +83,7 @@ const more = {
             {t('hero.after') !== '.' && <>{' '}{t('hero.after')}</>}
           </span>
         </h1>
-        <a class="button button-primary button-large" href="#latest" data-to-latest>{t('hero.cta')}</a>
+        <a class="button button-primary button-large" href={localizePath('/work', lang)}>{t('hero.cta')}</a>
       </section>
 
       {featured && (
@@ -254,13 +254,6 @@ const more = {
       requestAnimationFrame(frame);
     };
     requestAnimationFrame(frame);
-    // "Check out my work" goes to the end of the gathering, where Latest work is fully shown
-    document.querySelector('[data-to-latest]')?.addEventListener('click', (e) => {
-      e.preventDefault();
-      const top = parseFloat(getComputedStyle(stage).top) || 0;
-      const extra = parseFloat(hero.style.paddingBottom) || 0;
-      window.scrollTo({ top: hero.offsetTop - top + hero.offsetHeight - extra - stage.clientHeight, behavior: 'smooth' });
-    });
   }
 </script>
 
