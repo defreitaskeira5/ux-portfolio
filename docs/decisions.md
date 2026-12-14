@@ -256,3 +256,4 @@ Keira felt the dark burgundy and mint look read like a tech company and had no w
 - Home section title (Keira, 10 December 2026): "Latest work" renamed to "Featured work" (ES "Proyecto destacado"), so it stays true when newer projects are added.
 - Work tiles (Keira, 10 December 2026): Read more now sits under the description (title, labels, description, button).
 - TroostOnline cover (Keira, 10 December 2026): the thumbnail is now the two-browser Light a Star mockup on light blue (light-a-star-mockup.webp), on Work and in the Next project card.
+- Portrait (Keira, 14 December 2026): replaced with Keira's own selfie, cropped to 4:5 with her face centred; the TV in the background (top right) is softly blurred and darkened so it does not distract. Used on About and in the Home About me section. Alt text: "smiling, in a selfie at home".
