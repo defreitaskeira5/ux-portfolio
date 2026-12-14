@@ -7,20 +7,20 @@
 :root {
   color-scheme: light;
 
-  /* Colour. Contrast ratios are against --color-bg (#F9F6EE). */
-  --color-bg: #f9f6ee;             /* warm cream page background */
+  /* Colour. Contrast ratios are against --color-bg (#FFFFFF). */
+  --color-bg: #ffffff;             /* white page background (Keira, 14 December 2026) */
   --color-surface: #f4dde3;        /* blush: bands, footer, image backgrounds */
-  --color-text: #2a0c16;           /* body text, 16.7:1 */
-  --color-heading: #5b0f2a;        /* burgundy headings and links, 12.6:1 */
+  --color-text: #2a0c16;           /* body text, 18.1:1 */
+  --color-heading: #5b0f2a;        /* burgundy headings and links, 13.6:1 */
   --color-heading-strong: #2a0c16; /* heading and link hover */
   --color-accent: #5b0f2a;         /* burgundy: active states, focus */
   --color-accent-strong: #2a0c16;  /* accent hover */
-  --color-button: #1f5c78;         /* petrol blue: main (primary) buttons only (Keira); cream text 6.8:1, 6.8:1 on cream */
-  --color-button-strong: #174a61;  /* primary button hover */
+  --color-button: var(--color-rose-text); /* the headline's rose, on main (primary) buttons (Keira); white text 4.9:1 */
+  --color-button-strong: #9c3a5d;  /* primary button hover */
   --color-rose: #ec9fb6;           /* light rose: decoration, and text on dark images only (1.9:1 on cream) */
-  --color-rose-text: #c2557a;      /* deeper rose for large text on cream, 4:1 */
+  --color-rose-text: #b84a70;      /* deeper rose: the rotating headline word and the main buttons, 4.9:1 on white */
   --color-line: #5b0f2a;           /* fine lines and frames (mixed with transparency) */
-  --color-muted: #6e4a56;          /* captions and metadata, 7:1 */
+  --color-muted: #6e4a56;          /* captions and metadata, 7.6:1 */
   --color-overlay: rgb(42 12 22 / 0.82); /* project tile overlay */
 
   /* Type: Helvetica / San Francisco Display (Keira). Macs and iPhones show SF, other systems Helvetica or Arial. */

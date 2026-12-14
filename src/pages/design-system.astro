@@ -6,20 +6,19 @@ import sharkCover from '../assets/projects/shark/mockups/mockup-06.webp';
 import troostCover from '../assets/projects/troostonline/design/light-a-star-01.webp';
 
 const colours = [
-  { name: 'Cream', token: '--color-bg', hex: '#F9F6EE', role: 'Page background', contrast: 'Base' },
+  { name: 'White', token: '--color-bg', hex: '#FFFFFF', role: 'Page background', contrast: 'Base' },
   { name: 'Blush', token: '--color-surface', hex: '#F4DDE3', role: 'Bands, footer, image backgrounds', contrast: 'Surface' },
   { name: 'Ink', token: '--color-text', hex: '#2A0C16', role: 'Body text, link hover', contrast: '16.7 : 1' },
   { name: 'Burgundy', token: '--color-heading', hex: '#5B0F2A', role: 'Headings, links, focus', contrast: '12.6 : 1' },
-  { name: 'Petrol blue', token: '--color-button', hex: '#1F5C78', role: 'Main (primary) buttons only', contrast: '6.8 : 1' },
-  { name: 'Rose', token: '--color-rose', hex: '#EC9FB6', role: 'Decoration, and text on dark images only', contrast: '1.9 : 1 (not for text on cream)' },
-  { name: 'Deep rose', token: '--color-rose-text', hex: '#C2557A', role: 'Large text on cream: the rotating headline word', contrast: '4 : 1' },
+    { name: 'Rose', token: '--color-rose', hex: '#EC9FB6', role: 'Decoration, and text on dark images only', contrast: '1.9 : 1 (not for text on cream)' },
+  { name: 'Deep rose', token: '--color-rose-text', hex: '#B84A70', role: 'The rotating headline word and the main buttons', contrast: '4.9 : 1' },
   { name: 'Muted', token: '--color-muted', hex: '#6E4A56', role: 'Captions and metadata', contrast: '7 : 1' },
 ];
 ---
 <SystemLayout title="Design system">
   <header class="container section ds-intro">
     <h1 class="display">Design system</h1>
-    <p class="lead">Every colour, font, button and detail of the portfolio, in one place, before any real page uses them. The look was chosen on 10 December 2026: Helvetica / San Francisco Display, a warm cream background with burgundy and rose. Buttons and photos have 16px rounded corners, and headlines are never italic.</p>
+    <p class="lead">Every colour, font, button and detail of the portfolio, in one place, before any real page uses them. The look was chosen on 10 December 2026: Helvetica / San Francisco Display, a white background with burgundy and rose. Buttons and photos have 16px rounded corners, and headlines are never italic.</p>
   </header>
 
   <section class="container section" aria-labelledby="type-title">
@@ -162,7 +161,7 @@ const colours = [
       <ul class="choices">
         <li><strong>Font:</strong> Helvetica / San Francisco Display for everything, bold with tight spacing for headings.</li>
         <li><strong>Headlines:</strong> upright, no italic.</li>
-        <li><strong>Buttons:</strong> 16px rounded corners, flat; primary filled petrol blue, secondary outlined burgundy.</li>
+        <li><strong>Buttons:</strong> 16px rounded corners, flat; primary filled deep rose, secondary outlined burgundy.</li>
         <li><strong>Photos and mockups:</strong> 16px rounded corners.</li>
       </ul>
     </div>
