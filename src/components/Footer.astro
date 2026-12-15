@@ -4,16 +4,19 @@ import { getLangFromUrl, useTranslations } from '../i18n/ui';
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const year = new Date().getFullYear();
+const { contact = true } = Astro.props;
 ---
-<!-- Footer option C (Keira): the thanks in the serif, the invitation in the sans serif, centred. -->
+<!-- Footer: thanks, invitation and contact, centred. On Home the contact list is left out, as Let's talk sits right above. -->
 <footer class="site-footer">
   <div class="footer-inner">
     <p class="footer-thanks">{t('footer.thanks')}</p>
     <p class="footer-invite">{t('footer.invite')}</p>
-    <ul class="footer-contact">
-      <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-      <li><a href={site.linkedin} rel="noopener">LinkedIn</a></li>
-    </ul>
+    {contact && (
+      <ul class="footer-contact">
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><a href={site.linkedin} rel="noopener">LinkedIn</a></li>
+      </ul>
+    )}
     <p class="footer-legal">© {year} {site.name}. {t('footer.rights')}</p>
   </div>
 </footer>

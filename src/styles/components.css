@@ -123,7 +123,7 @@
   opacity: 0;
   transition: opacity var(--duration) var(--ease-curtain);
 }
-.overlay-disciplines { display: flex; flex-wrap: wrap; gap: 0.15em 1.1em; font-weight: 500; }
+.overlay-cta { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--text-h3); letter-spacing: -0.02em; }
 @media (hover: hover) {
   .tile:hover .tile-overlay, .tile:focus-within .tile-overlay { opacity: 1; }
   .tile:hover .tile-media img { transform: scale(1.02); }

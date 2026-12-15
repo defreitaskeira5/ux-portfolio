@@ -263,3 +263,11 @@ Keira felt the dark burgundy and mint look read like a tech company and had no w
 - Shark film (Keira, 14 December 2026): the video now has a cover: a soft dark veil over the poster with a large rose play button and a "Play video 0:56" label (ES "Ver vídeo 0:56"); pressing it plays the film with the normal controls. Caption: "Shark in 56 seconds" (ES "Shark en 56 segundos"). Without JavaScript the browser controls show as before.
 - Shark film, YouTube style (Keira, 14 December 2026): replaces the rose play cover. A 16:9 black player (max 960px wide), a dark rounded-rectangle play button that turns rose on hover, a "0:56" badge in the corner, and the title "Shark in 56 seconds" underneath.
 - About portrait (Keira, 15 December 2026): the thin frame around the photo is removed; the photo keeps its rounded corners.
+- Expert review pass (Keira gave permission to apply the feedback, 15 December 2026):
+  - Case studies: paragraphs, step text and captions capped at a comfortable 72 characters per line; titles, images and quotes stay full width.
+  - Motion: "More about me" waves three times when it first comes into view, then rests. The circling images move for a minute and then ease to a stop. Moving content no longer runs forever.
+  - Home: the pinned hero is shorter (220svh instead of 260svh), so Featured work arrives sooner. The footer on Home leaves out the email and LinkedIn, which Let's talk shows right above.
+  - Tool pills no longer change on hover, since they are not clickable.
+  - Work hover overlay: shows the dates and "View project →" instead of repeating the discipline labels shown under the image.
+  - Preview-only "Project three" cards: smaller text so it fits on phones.
+  - Kept as decided by Keira: Back to Home links, the "coming soon" tile, the headline wording.

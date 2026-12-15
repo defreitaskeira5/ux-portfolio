@@ -63,7 +63,7 @@ const more = {
   },
 }[lang];
 ---
-<Base title="Home">
+<Base title="Home" footerContact={false}>
   <div class="hero" data-hero>
     <div class="hero-stage">
       <div class="orbit" aria-hidden="true">
@@ -174,6 +174,13 @@ const more = {
     }, 2600);
   }
 
+  // "More about me" waves three times when it first comes into view.
+  const waveBtn = document.querySelector<HTMLElement>('.teaser-button');
+  if (waveBtn && !reduced && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { waveBtn.classList.add('is-waving'); io.disconnect(); } }, { threshold: 0.6 });
+    io.observe(waveBtn);
+  }
+
   // The work circles the headline slowly (one turn every two minutes). Scrolling gathers it into a stack,
   // the Shark image grows into the Latest work card, and then the card's text plays in by itself.
   const hero = document.querySelector<HTMLElement>('[data-hero]');
@@ -205,7 +212,9 @@ const more = {
       const p = clamp((window.scrollY - (hero.offsetTop - top)) / Math.max(1, hero.offsetHeight - extra - H));
       const g = ease(clamp(p / 0.5)), m = ease(clamp((p - 0.45) / 0.45)), landed = m >= 1;
       const sc = small ? 0.55 : 1;
-      const turn = ((now - start) / PERIOD) * Math.PI * 2;
+      // circles slowly for a minute, then eases to a rest
+      const tt = Math.min((now - start) / 1000, 75), spin = tt < 60 ? tt : 60 + 15 * Math.sin(((tt - 60) / 15) * Math.PI / 2) * (2 / Math.PI);
+      const turn = ((spin * 1000) / PERIOD) * Math.PI * 2;
       items.forEach((el, i) => {
         // a rounded-square path, so the corners keep clear of the headline; clockwise on screen
         const a = -Math.PI / 2 + (i / items.length) * Math.PI * 2 + turn;
@@ -260,7 +269,7 @@ const more = {
 <style>
   /* Hero: a tall scroll area with a pinned stage under the header. Without motion, everything simply stacks. */
   .hero { --header: 80px; position: relative; }
-  .hero.is-animated { height: calc(260svh - var(--header)); box-sizing: content-box; }
+  .hero.is-animated { height: calc(220svh - var(--header)); box-sizing: content-box; }
   .hero-stage { position: relative; }
   .is-animated .hero-stage { position: sticky; top: var(--header); height: calc(100svh - var(--header)); }
   /* only the circling images are clipped; Latest work may run past the pinned area on short screens */
@@ -275,7 +284,7 @@ const more = {
     display: grid; place-items: center; text-align: center; background-color: var(--color-surface);
     color: var(--color-heading); font-size: var(--text-small); font-weight: 600; box-shadow: inset 0 0 0 1.5px rgb(91 15 42 / 0.18);
   }
-  .orbit-placeholder small { display: block; margin-top: 2px; font-size: var(--text-label); font-weight: 500; color: var(--color-muted); }
+  .orbit-placeholder small { display: block; margin-top: 2px; font-size: 0.85em; font-weight: 500; color: var(--color-muted); }
 
   .hero-intro { position: relative; z-index: 5; min-height: calc(100svh - var(--header)); display: grid; place-content: center; justify-items: center; gap: var(--space-l); padding: var(--space-xl) var(--page-margin); text-align: center; }
   .is-animated .hero-intro { position: absolute; inset: 0; min-height: 0; will-change: opacity, transform; }
@@ -342,15 +351,16 @@ const more = {
   .skills-tools ul { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
   .skills-tools li {
     padding: 8px 16px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px rgb(91 15 42 / 0.22);
-    font-size: var(--text-small); font-weight: 600; line-height: 1.2; transition: background-color var(--duration-quick), color var(--duration-quick);
+    font-size: var(--text-small); font-weight: 600; line-height: 1.2;
   }
-  .skills-tools li:hover { background: var(--color-heading); color: var(--color-bg); }
 
   /* About teaser: on the page background like the other sections */
   .teaser { padding-top: var(--space-section); }
   .teaser-banner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--space-l); align-items: center; }
-  /* "More about me" gives a little wiggle every few seconds, like a wave hello; it stops on hover and focus */
-  .teaser-button { margin-top: var(--space-xs); animation: wiggle 4s var(--ease-out) 1.5s infinite; transform-origin: 50% 60%; }
+  /* "More about me" gives a little wiggle, like a wave hello; it stops on hover and focus */
+  .teaser-button { margin-top: var(--space-xs); transform-origin: 50% 60%; }
+  /* three rounds once the section is on screen, then it rests (moving content should not run forever) */
+  .teaser-button.is-waving { animation: wiggle 4s var(--ease-out) 0.6s 3; }
   .teaser-button:hover, .teaser-button:focus-visible { animation: none; }
   /* left, right, left, right, then a pause before it repeats */
   @keyframes wiggle {

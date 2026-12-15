@@ -27,8 +27,8 @@ const href = localizePath(`/work/${project.slug}`, lang);
                  style={`object-position: ${coverPosition}`} loading="lazy" />
         )}
         <span class="tile-overlay">
-          <span class="overlay-disciplines">{disciplines.map((d) => <span>{d}</span>)}</span>
           <span class="overlay-year">{period ?? year}</span>
+          <span class="overlay-cta">{t('case.viewProject')} <span aria-hidden="true">→</span></span>
         </span>
       </a>
       <div class="tile-footer">

@@ -10,13 +10,15 @@ import '../styles/components.css';
 interface Props {
   title: string;
   description?: string;
+  /** Hide the footer's email and LinkedIn where the page already shows them (Home's Let's talk). */
+  footerContact?: boolean;
 }
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const defaultDescription = lang === 'es'
   ? 'Portfolio de Keira de Freitas, diseñadora UX/UI en Madrid.'
   : 'Portfolio of Keira de Freitas, UX/UI Designer in Madrid.';
-const { title, description = defaultDescription } = Astro.props;
+const { title, description = defaultDescription, footerContact = true } = Astro.props;
 const homeTitle = lang === 'es' ? 'Keira de Freitas | Diseñadora UX/UI' : 'Keira de Freitas | UX/UI Designer';
 const fullTitle = title === 'Home' ? homeTitle : `${title} | Keira de Freitas`;
 ---
@@ -38,6 +40,6 @@ const fullTitle = title === 'Home' ? homeTitle : `${title} | Keira de Freitas`;
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    <Footer />
+    <Footer contact={footerContact} />
   </body>
 </html>
