@@ -8,6 +8,7 @@ import Gallery from '../../components/case/Gallery.astro';
 import Feature from '../../components/case/Feature.astro';
 import Quote from '../../components/case/Quote.astro';
 import Video from '../../components/case/Video.astro';
+import { withBase } from '../../i18n/ui';
 
 import opening from '../../assets/projects/shark/mockups/mockup-07.webp';
 import inHand from '../../assets/projects/shark/mockups/mockup-01.webp';
@@ -26,7 +27,7 @@ import creation from '../../assets/projects/shark/final/home-and-card-creation.w
 import prompts from '../../assets/projects/shark/final/coping-card-prompts.webp';
 import reflection from '../../assets/projects/shark/final/reflection.webp';
 ---
-<Video src="/media/shark/shark-film.mp4" poster="/media/shark/shark-film-poster.webp" label="Un vídeo corto que recorre la app Shark"
+<Video src={withBase("/media/shark/shark-film.mp4")} poster={withBase("/media/shark/shark-film-poster.webp")} label="Un vídeo corto que recorre la app Shark"
   caption="Shark en 56 segundos" duration="0:56" play="Ver vídeo" />
 
 <Figure size="full" src={opening} class="cs-opening"

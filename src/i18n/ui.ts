@@ -109,18 +109,31 @@ export function useTranslations(lang: Lang) {
   return (key: UiKey): string => ui[lang][key] ?? ui[defaultLang][key];
 }
 
+// The folder the site is served from: '' locally, '/ux-portfolio' on GitHub Pages.
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+// '/cv/file.pdf' -> '/ux-portfolio/cv/file.pdf' when the site lives in a folder.
+export function withBase(path: string): string {
+  return path.startsWith('/') ? BASE + path : path;
+}
+
+function stripBase(pathname: string): string {
+  return BASE && pathname.startsWith(BASE) ? pathname.slice(BASE.length) || '/' : pathname;
+}
+
 // '/work' -> '/es/work' for Spanish, unchanged for English.
 export function localizePath(path: string, lang: Lang): string {
-  if (lang === defaultLang) return path;
-  return path === '/' ? '/es/' : `/es${path}`;
+  if (lang === defaultLang) return withBase(path);
+  return withBase(path === '/' ? '/es/' : `/es${path}`);
 }
 
 // The same page in the other language: '/es/work/shark/' <-> '/work/shark/'.
 export function switchLangPath(pathname: string, target: Lang): string {
-  const base = pathname.replace(/^\/es(?=\/|$)/, '') || '/';
-  return localizePath(base, target);
+  const page = stripBase(pathname).replace(/^\/es(?=\/|$)/, '') || '/';
+  return localizePath(page, target);
 }
 
 export function getLangFromUrl(url: URL): Lang {
-  return url.pathname === '/es' || url.pathname.startsWith('/es/') ? 'es' : 'en';
+  const p = stripBase(url.pathname);
+  return p === '/es' || p.startsWith('/es/') ? 'es' : 'en';
 }

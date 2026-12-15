@@ -5,7 +5,7 @@ import BackHome from '../components/BackHome.astro';
 import Globe from '../components/Globe.astro';
 import portrait from '../assets/about/portrait.webp';
 import { site } from '../data/site';
-import { useTranslations, type Lang } from '../i18n/ui';
+import { useTranslations, withBase, type Lang } from '../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
@@ -61,7 +61,7 @@ const copy = {
       <div class="about-text">
         <p class="about-lead">{copy.lead}</p>
         {copy.body.map((p) => <p>{p}</p>)}
-        <a class="button button-primary about-cv" href={site.cv} download>{t('about.cv')}</a>
+        <a class="button button-primary about-cv" href={withBase(site.cv)} download>{t('about.cv')}</a>
       </div>
     </section>
 
