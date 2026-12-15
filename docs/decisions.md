@@ -272,3 +272,4 @@ Keira felt the dark burgundy and mint look read like a tech company and had no w
   - Preview-only "Project three" cards: smaller text so it fits on phones.
   - Kept as decided by Keira: Back to Home links, the "coming soon" tile, the headline wording.
 - Hosting (Keira, 15 December 2026): the site goes live on GitHub Pages at the free address defreitaskeira5.github.io/ux-portfolio, published as it is now. A small publisher in .github/workflows/deploy.yml rebuilds and publishes the site every time main changes. Links and files are prefixed with the /ux-portfolio folder only in that build, so moving to her own domain later is a small settings change.
+- Contact (Keira, 15 December 2026): WhatsApp removed from Let's talk. Email and LinkedIn remain.
